@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/ethlg_quart_de_lune.mp3-47d305e3d56104ec8d8e1666d4b8bd97.mp3str"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/lune/ethlg_quart_de_lune.mp3"
+dest_files=[ "res://.import/ethlg_quart_de_lune.mp3-47d305e3d56104ec8d8e1666d4b8bd97.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

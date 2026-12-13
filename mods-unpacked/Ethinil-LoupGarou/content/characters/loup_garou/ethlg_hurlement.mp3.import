@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/ethlg_hurlement.mp3-113be754ed108a265a0908db7d0eaf49.mp3str"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/ethlg_hurlement.mp3"
+dest_files=[ "res://.import/ethlg_hurlement.mp3-113be754ed108a265a0908db7d0eaf49.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

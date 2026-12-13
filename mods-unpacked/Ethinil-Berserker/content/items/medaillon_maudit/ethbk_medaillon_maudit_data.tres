@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=9 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/items/medaillon_maudit/ethbk_medaillon_maudit_icon.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/items/medaillon_maudit/ethbk_medaillon_maudit_effet_1.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/items/medaillon_maudit/ethbk_medaillon_maudit_effet_2.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/items/medaillon_maudit/ethbk_medaillon_maudit_effet_3.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/items/medaillon_maudit/ethbk_medaillon_maudit_effet_4.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/items/medaillon_maudit/ethbk_medaillon_maudit_effet_5.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/items/medaillon_maudit/ethbk_medaillon_maudit_effet_6.tres" type="Resource" id=8]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_ethbk_medaillon_maudit"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "ITEM_ETHBK_MEDAILLON_MAUDIT"
+tier = 1
+value = 55
+effects = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+max_nb = -1
+item_appearances = [  ]
+tags = [ "stat_crit_chance", "stat_lifesteal" ]
+minimum_difficulty = 0

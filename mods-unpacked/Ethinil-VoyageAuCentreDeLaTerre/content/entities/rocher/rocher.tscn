@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://entities/units/neutral/tree_jungle.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/entities/rocher/rocher_stats.tres" type="Resource" id=2]
+[ext_resource path="res://entities/units/neutral/rock.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/entities/rocher/rocher.gd" type="Script" id=4]
+
+[node name="Rocher" instance=ExtResource( 1 )]
+script = ExtResource( 4 )
+stats = ExtResource( 2 )
+aim_shape_path = NodePath("")
+number_of_hits_before_dying = 12
+
+[node name="Sprite" parent="Animation" index="0"]
+texture = ExtResource( 3 )
+
+[editable path="Hurtbox"]

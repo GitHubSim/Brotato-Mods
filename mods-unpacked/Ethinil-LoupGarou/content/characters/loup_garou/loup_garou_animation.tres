@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/animations/ethtr_animation_images.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/ethlg_metamorphose.png" type="Texture" id=2]
+
+[resource]
+script = ExtResource( 1 )
+sheet = ExtResource( 2 )
+columns = 12
+rows = 1
+sequence = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 10, 9 ]
+weights = [ 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.5, 1.0, 1.0, 14.0, 1.0, 1.0, 1.5 ]
+start_at = 0.0
+end_at = 1.0
+frame_scale = 1.0
+frame_offset = Vector2( 0, 0 )
+hide_potato = true

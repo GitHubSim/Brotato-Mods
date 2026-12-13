@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/son/ethtr_son_charge.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/son/ethsg_concentration_douce.ogg" type="AudioStream" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/son/ethsg_concentration_forte.ogg" type="AudioStream" id=3]
+
+[resource]
+script = ExtResource( 1 )
+soft_loop = ExtResource( 2 )
+strong_loop = ExtResource( 3 )
+volume_min = -5.0
+volume_max = 4.0
+pitch_min = 0.95
+pitch_max = 1.1
+fade_time = 0.15
+follow_time = 0.25
+bus = "Sound"

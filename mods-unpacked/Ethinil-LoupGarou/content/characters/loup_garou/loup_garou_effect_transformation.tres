@@ -1,0 +1,40 @@
+[gd_resource type="Resource" load_steps=18 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/ethtr_effet_transformation.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_lune.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_fin_vague.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_forme_stats.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_forme_fusion.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_indicateur.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_cinematique.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_forme_brouillard.tres" type="Resource" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_barbe.png" type="Texture" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_bouche.png" type="Texture" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_yeux.png" type="Texture" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_cheveux.png" type="Texture" id=12]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup/loup_garou_loup_vide.png" type="Texture" id=13]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup/loup_garou_loup_museau.png" type="Texture" id=14]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup/loup_garou_loup_yeux.png" type="Texture" id=15]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup/loup_garou_loup_poils.png" type="Texture" id=16]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_forme_classes.tres" type="Resource" id=17]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "EFFECT_ETHLG_TRANSFORMATION"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+transformation_name = "loup_garou"
+text_color = 2
+theme_color = Color( 0.721569, 0.439216, 0.247059, 1 )
+trigger = ExtResource( 2 )
+return_trigger = ExtResource( 3 )
+end_of_wave_margin = 5.0
+cinematic = ExtResource( 7 )
+form_effects = [ ExtResource( 17 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 8 ) ]
+face_human_form = [ ExtResource( 9 ), ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ) ]
+face_transformed = [ ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ) ]
+indicator = ExtResource( 6 )

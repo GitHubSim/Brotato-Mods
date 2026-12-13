@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/mg_transformation.mp3-6219225b89d2ee3b726f4a3917f0f09e.mp3str"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-MagicalGirl/content/transformation/mg_transformation.mp3"
+dest_files=[ "res://.import/mg_transformation.mp3-6219225b89d2ee3b726f4a3917f0f09e.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

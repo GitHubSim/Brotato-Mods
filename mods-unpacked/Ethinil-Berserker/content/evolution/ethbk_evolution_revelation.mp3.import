@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/ethbk_evolution_revelation.mp3-044148b528f7ea042c29a2094000a603.mp3str"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-Berserker/content/evolution/ethbk_evolution_revelation.mp3"
+dest_files=[ "res://.import/ethbk_evolution_revelation.mp3-044148b528f7ea042c29a2094000a603.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

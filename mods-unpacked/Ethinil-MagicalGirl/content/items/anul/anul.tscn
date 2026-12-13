@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://entities/units/pet/ratzilla/ratzilla.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/items/anul/anul.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/items/anul/anul_corps.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/items/anul/mg_anul_cible.gd" type="Script" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/items/anul/anul_stats.tres" type="Resource" id=5]
+
+[node name="Anul" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+stats = ExtResource( 5 )
+
+[node name="trail" parent="Animation/Viewport/offset/Node2D" index="0"]
+visible = false
+
+[node name="body" parent="Animation/Viewport/offset" index="2"]
+texture = ExtResource( 3 )
+
+[node name="eyes" parent="Animation/Viewport/offset" index="3"]
+visible = false
+
+[node name="TargetBehavior" parent="." index="6"]
+script = ExtResource( 4 )
+pet_id = "ethmg_anul"
+exclude_elite_and_boss_target = false
+
+[node name="blink_animation" parent="." index="12"]
+autoplay = ""

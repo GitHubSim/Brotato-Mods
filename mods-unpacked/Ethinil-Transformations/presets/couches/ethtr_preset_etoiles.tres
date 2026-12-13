@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_etoiles.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/images/ethtr_placeholder_etincelle.png" type="Texture" id=2]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 12
+texture = ExtResource( 2 )
+count = 30
+colors = [ Color( 1, 1, 1, 1 ), Color( 1, 0.75, 0.9, 1 ), Color( 1, 0.95, 0.65, 1 ), Color( 0.8, 0.88, 1, 1 ), Color( 0.88, 0.75, 1, 1 ) ]
+area = Vector2( 900, 520 )
+size_min = 0.2
+size_max = 0.65
+speed_min = 4.0
+speed_max = 9.0
+appear_min = 0.05
+appear_max = 0.6
+fall = 0.2

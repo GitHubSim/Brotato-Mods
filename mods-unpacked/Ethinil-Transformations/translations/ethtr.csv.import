@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+
+[deps]
+
+files=[ "res://mods-unpacked/Ethinil-Transformations/translations/ethtr.en.translation", "res://mods-unpacked/Ethinil-Transformations/translations/ethtr.fr.translation" ]
+
+source_file="res://mods-unpacked/Ethinil-Transformations/translations/ethtr.csv"
+dest_files=[ "res://mods-unpacked/Ethinil-Transformations/translations/ethtr.en.translation", "res://mods-unpacked/Ethinil-Transformations/translations/ethtr.fr.translation" ]
+
+[params]
+
+compress=true
+delimiter=0

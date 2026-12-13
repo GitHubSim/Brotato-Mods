@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_gerbe.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/images/ethtr_placeholder_etincelle.png" type="Texture" id=2]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 101
+texture = ExtResource( 2 )
+count_long = 30
+count_short = 18
+lifetime = 0.7
+speed = 650.0
+damping = 700.0
+size = 0.45
+color_start = Color( 1, 1, 1, 1 )
+color_middle = Color( 1, 0.95, 0.5, 1 )
+color_end = Color( 0.6, 0.8, 1, 0 )
+hue_variation = 0.05
+additive = true

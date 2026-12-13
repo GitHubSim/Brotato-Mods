@@ -1,0 +1,56 @@
+[gd_resource type="Resource" load_steps=10 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/indicateur/ethtr_indicateur.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/jauge/ethsg_jauge_cadre.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/jauge/ethsg_jauge_case.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/jauge/ethsg_jauge_case_brillance.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/jauge/ethsg_jauge_chiffres.png" type="Texture" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/jauge/ethsg_jauge_fissure.png" type="Texture" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/jauge/ethsg_jauge_alerte.png" type="Texture" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/ethsg_bip_alerte.wav" type="AudioStream" id=8]
+
+[sub_resource type="Gradient" id=1]
+offsets = PoolRealArray( 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 )
+colors = PoolColorArray( 0.004, 0.992, 0.996, 1, 0.012, 0.988, 0.976, 1, 0.031, 0.984, 0.855, 1, 0.267, 0.98, 0.62, 1, 0.69, 0.98, 0.239, 1, 0.898, 0.988, 0.082, 1, 0.976, 0.992, 0.059, 1, 0.996, 0.992, 0.051, 1, 0.996, 0.965, 0.024, 1, 1.0, 0.859, 0.02, 1, 0.996, 0.639, 0.012, 1 )
+
+[resource]
+script = ExtResource( 1 )
+mode = 2
+images = [  ]
+fill_image = null
+fill_direction = 0
+fill_steps = 0
+background = null
+background_opacity = 0.05
+frame = ExtResource( 2 )
+segment_image = ExtResource( 3 )
+segment_shine = ExtResource( 4 )
+segment_count = 20
+segment_position = Vector2( 189.74, 103.5 )
+segment_step = Vector2( 13.207, 0 )
+segment_gradient = SubResource( 1 )
+show_icon = true
+icon_center = Vector2( 121.82, 130.81 )
+icon_size = 89.8
+icon_face_rank = 0
+counter_values = [ 5, 400, 1000, 1800, 3000, 5500, 9000 ]
+counter_digits = ExtResource( 5 )
+counter_digit_count = 4
+counter_position = Vector2( 313.37, 162.43 )
+counter_spacing = 30.187
+max_image = ExtResource( 6 )
+max_blink_time = 1.2
+alert_image = ExtResource( 7 )
+alert_blink_speed = 2.0
+alert_sound = ExtResource( 8 )
+alert_sound_volume = -8.0
+size = Vector2( 260, 124 )
+anchor = 1
+gap = 12.0
+offset = Vector2( 0, 0 )
+coop_offset = Vector2( 84, 0 )
+while_transformed = 0
+pulse_amplitude = 0.2
+pulse_speed = 1.5
+transformed_tint = Color( 1, 1, 1, 1 )
+tint_with_tier_color = false

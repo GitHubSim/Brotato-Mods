@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/ethsg_concentration_forte.ogg-14d53780353f6ca6cf0bfb5c2777f0c4.oggstr"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/son/ethsg_concentration_forte.ogg"
+dest_files=[ "res://.import/ethsg_concentration_forte.ogg-14d53780353f6ca6cf0bfb5c2777f0c4.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

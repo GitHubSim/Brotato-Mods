@@ -1,0 +1,11 @@
+keys,en,fr
+CHARACTER_VACDLT_MINEUR,Miner,Mineur
+WEAPON_VACDLT_PIOCHE,Pickaxe,Pioche
+ITEM_VACDLT_LAMPE_FRONTALE,Headlamp,Lampe frontale
+ITEM_VACDLT_CASQUE_MINEUR,Hard Hat,Casque de chantier
+ITEM_SET_VACDLT,Journey to the Center of the Earth,Voyage au Centre de la Terre
+EFFECT_VACDLT_ROCHERS,"Trees are replaced by rocks: no fruit or crates, only plenty of materials in return","Les arbres sont remplacés par des rochers : ni fruits ni caisses, uniquement de nombreux matériaux en contrepartie"
+EFFECT_VACDLT_MINAGE,Armor-piercing: this weapon ignores armor.,Perce-armure : cette arme ignore l'armure.
+EFFECT_VACDLT_FILON,"Drops a gold nugget (5 materials) every {0} enemies killed during the wave","Fait tomber une pépite d'or (5 matériaux) tous les {0} ennemis tués pendant la vague"
+EFFECT_VACDLT_CONE,"In the fog, lights a cone ahead of you ({0}% of your vision radius)","Dans le brouillard, éclaire un cône devant vous ({0} % de votre rayon de vision)"
+WEAPON_CLASS_VACDLT_FRUCTUEUSE,Fruitful,Fructueuse

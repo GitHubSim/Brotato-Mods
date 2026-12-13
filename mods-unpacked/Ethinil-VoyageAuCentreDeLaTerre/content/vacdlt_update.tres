@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://global/update_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/extension/vacdlt_icone.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/vacdlt_item_set.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/extension/vacdlt_logo.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/extension/vacdlt_banniere.png" type="Texture" id=5]
+
+[resource]
+script = ExtResource( 1 )
+id = "ethinil_vacdlt"
+name = "ITEM_SET_VACDLT"
+item_set = ExtResource( 3 )
+update_type = 1
+icon = ExtResource( 2 )
+color = Color( 0.878431, 0.698039, 0.0823529, 1 )
+baner_logo = ExtResource( 4 )
+baner_illu = ExtResource( 5 )

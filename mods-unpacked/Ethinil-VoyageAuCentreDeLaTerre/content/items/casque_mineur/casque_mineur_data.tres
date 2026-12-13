@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/items/casque_mineur/casque_chantier_icon.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/items/casque_mineur/casque_mineur_effect_1.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/items/casque_mineur/casque_mineur_effect_2.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/items/casque_mineur/casque_mineur_effect_3.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/items/casque_mineur/casque_chantier_appearance.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_vacdlt_casque_mineur"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "ITEM_VACDLT_CASQUE_MINEUR"
+tier = 0
+value = 20
+effects = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+max_nb = -1
+item_appearances = [ ExtResource( 6 ) ]
+tags = [ "stat_armor", "stat_engineering" ]
+minimum_difficulty = 0

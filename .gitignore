@@ -1,0 +1,30 @@
+# =============================================================================
+#  Dépôt PUBLIC des mods Brotato d'Ethinil.
+#
+#  Le dossier BroMod contient le code DÉCOMPILÉ de Brotato : il appartient au
+#  studio du jeu et ne doit JAMAIS être publié. Ce fichier marche donc en
+#  « liste blanche » : on ignore TOUT, puis on ré-autorise seulement nos mods.
+#
+#  Lecture : « / » au début = à la racine de BroMod ; « * » = n'importe quoi ;
+#  « ! » = exception (ne pas ignorer). Git lit les lignes dans l'ordre : la
+#  dernière règle qui correspond à un fichier gagne.
+# =============================================================================
+
+# 1. Tout ignorer à la racine (jeu décompilé, .import, export, Refs4Mods...)
+/*
+
+# 2. ...sauf ces fichiers du dépôt lui-même
+!/.gitignore
+!/.gitattributes
+!/README.md
+
+# 3. ...et le dossier des mods, mais SEULEMENT les nôtres :
+#    on ré-autorise le dossier, on ignore tout son contenu, puis on
+#    ré-autorise chaque dossier qui commence par « Ethinil- ».
+!/mods-unpacked/
+/mods-unpacked/*
+!/mods-unpacked/Ethinil-*/
+
+# 4. Fichiers parasites de Windows, même dans nos mods
+Thumbs.db
+desktop.ini

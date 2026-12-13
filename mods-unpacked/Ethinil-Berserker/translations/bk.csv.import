@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+
+[deps]
+
+files=[ "res://mods-unpacked/Ethinil-Berserker/translations/bk.en.translation", "res://mods-unpacked/Ethinil-Berserker/translations/bk.fr.translation" ]
+
+source_file="res://mods-unpacked/Ethinil-Berserker/translations/bk.csv"
+dest_files=[ "res://mods-unpacked/Ethinil-Berserker/translations/bk.en.translation", "res://mods-unpacked/Ethinil-Berserker/translations/bk.fr.translation" ]
+
+[params]
+
+compress=true
+delimiter=0

@@ -1,0 +1,22 @@
+keys,en,fr
+ETHQ_OBJECTIF,[c=quete]Objective:[/c],[c=quete]Objectif :[/c]
+ETHQ_RECOMPENSE,[c=quete]Reward:[/c],[c=quete]Récompense :[/c]
+ETHQ_ACCOMPLIE,Completed!,Accomplie !
+ETHQ_PAS_ACCOMPLIE,Not completed yet,Pas encore accomplie
+ETHQ_QUETE_ACCOMPLIE,Quest {0} completed!,Quête {0} accomplie !
+ETHQ_AUCUNE,No quest,Aucune quête
+ETHQ_AUCUNE_DESC,You set off without a quest.,Vous partez sans quête.
+ETHQ_CHASSEUR,Headhunter,Chasseur de têtes
+ETHQ_CHASSEUR_CITATION,"[quote]""The only good alien is a dead alien.""[/quote]","[quote]« Un bon alien est un alien mort. »[/quote]"
+ETHQ_OBJ_TUER,Kill {0} enemies.,Éliminez {0} ennemis.
+ETHQ_CUEILLETTE,Wild Harvest,Cueillette sauvage
+ETHQ_CUEILLETTE_CITATION,"[quote]""A healthy mind in a healthy potato.""[/quote]","[quote]« Un esprit sain dans une patate saine. »[/quote]"
+ETHQ_OBJ_ARBRES,Cut down {0} trees.,Abattez {0} arbres.
+ETHQ_INTOUCHABLE,Untouchable,Intouchable
+ETHQ_INTOUCHABLE_CITATION,"[quote]""U Can't Touch This""[/quote] [img]res://mods-unpacked/Ethinil-Quests/content/icones/ethq_note.png[/img]","[quote]« U Can't Touch This »[/quote] [img]res://mods-unpacked/Ethinil-Quests/content/icones/ethq_note.png[/img]"
+ETHQ_OBJ_SANS_DEGATS,Survive a wave without taking damage (dodges don't count as damage).,Survivez à une vague sans subir de dégâts (les esquives ne comptent pas).
+ETHQ_QUETE,Quest,Quête
+ETHQ_PROPRIETAIRE,Quest designed for:,Quête prévue pour :
+ETHQ_INDISPONIBLE,This quest is not available for this character.,Cette quête n'est pas disponible pour ce personnage.
+ETHQ_PS_ADAPTE,The character has been adapted so that they can still follow this quest.,Le personnage a été adapté pour pouvoir tout de même suivre cette quête.
+ETHQ_INDISPONIBLE_COURT,Unavailable,Indisponible

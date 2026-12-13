@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+
+[deps]
+
+files=[ "res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/translations/ethmc.en.translation", "res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/translations/ethmc.fr.translation" ]
+
+source_file="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/translations/ethmc.csv"
+dest_files=[ "res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/translations/ethmc.en.translation", "res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/translations/ethmc.fr.translation" ]
+
+[params]
+
+compress=true
+delimiter=0

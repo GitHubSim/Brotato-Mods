@@ -1,0 +1,36 @@
+[gd_resource type="Resource" load_steps=12 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/effects/mg_effet_transformation.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_declencheur.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_eyes.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_mouth.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_yeux_serieux.png" type="Texture" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_bouche_serieuse.png" type="Texture" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_vide.png" type="Texture" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_jupe.png" type="Texture" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_fin_vague.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/transformation/mg_cinematique.tres" type="Resource" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_forme_stats.tres" type="Resource" id=11]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "EFFECT_ETHMG_TRANSFORMATION"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+transformation_name = "magical_girl"
+text_color = 2
+theme_color = Color( 1, 0.541176, 0.768627, 1 )
+trigger = ExtResource( 2 )
+return_trigger = ExtResource( 9 )
+end_of_wave_margin = 5.0
+postpone_to_next_wave = false
+cinematic = ExtResource( 10 )
+form_effects = [ ExtResource( 11 ) ]
+face_human_form = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 7 ) ]
+face_transformed = [ ExtResource( 5 ), ExtResource( 6 ), ExtResource( 8 ) ]
+stats_malus = [  ]
+valeurs_malus = [  ]

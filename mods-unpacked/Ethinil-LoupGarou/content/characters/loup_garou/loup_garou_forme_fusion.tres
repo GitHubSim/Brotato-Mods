@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/formes/ethtr_forme_fusion.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/weapons/griffes_bestiales/griffe_bestiale_droite_data.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/weapons/griffes_bestiales/griffe_bestiale_gauche_data.tres" type="Resource" id=3]
+
+[resource]
+script = ExtResource( 1 )
+weapons = [ ExtResource( 2 ), ExtResource( 3 ) ]
+groups = [ "4,5,6", "1,2,3" ]
+power = 130.0
+damage_rule = 0
+scaling_rule = 0
+attack_speed_rule = 1
+crit_chance_rule = 1
+crit_damage_rule = 1
+range_rule = 1
+lifesteal_rule = 0
+knockback_rule = 4
+keep_effects = true
+allow_weapon_swap = true
+excluded_effect_keys = [ "break_on_hit" ]
+show_in_inventory = true
+absorb_classes = true

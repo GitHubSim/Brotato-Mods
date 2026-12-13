@@ -1,0 +1,73 @@
+[gd_resource type="Resource" load_steps=42 format=2]
+
+[ext_resource path="res://items/characters/character_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_icon.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_eyes_appearance.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_mouth_appearance.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_effect_elementaire.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_effect_gain_elementaire.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_effect_gain_melee.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_effect_gain_distance.tres" type="Resource" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_effect_gain_ingenierie.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_effect_transformation.tres" type="Resource" id=12]
+[ext_resource path="res://weapons/ranged/wand/1/wand_data.tres" type="Resource" id=13]
+[ext_resource path="res://weapons/melee/torch/1/torch_data.tres" type="Resource" id=14]
+[ext_resource path="res://weapons/melee/plank/1/plank_data.tres" type="Resource" id=15]
+[ext_resource path="res://weapons/ranged/taser/1/taser_data.tres" type="Resource" id=16]
+[ext_resource path="res://weapons/melee/lightning_shiv/1/lightning_shiv_data.tres" type="Resource" id=17]
+[ext_resource path="res://weapons/ranged/icicle/1/icicle_data.tres" type="Resource" id=18]
+[ext_resource path="res://weapons/ranged/smg/1/smg_data.tres" type="Resource" id=19]
+[ext_resource path="res://weapons/ranged/double_barrel_shotgun/1/double_barrel_shotgun_data.tres" type="Resource" id=20]
+[ext_resource path="res://weapons/ranged/molotov/1/molotov_data.tres" type="Resource" id=21]
+[ext_resource path="res://weapons/ranged/blowgun/1/blowgun_data.tres" type="Resource" id=22]
+[ext_resource path="res://weapons/ranged/sticky_grenade/1/sticky_grenade_data.tres" type="Resource" id=23]
+[ext_resource path="res://weapons/ranged/pan_flute/1/pan_flute_data.tres" type="Resource" id=24]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/sceptre/1/sceptre_data.tres" type="Resource" id=26]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_nose_appearance.tres" type="Resource" id=27]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_hair_back_appearance.tres" type="Resource" id=28]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_hair_front_appearance.tres" type="Resource" id=29]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_diadem_appearance.tres" type="Resource" id=30]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_jupe_appearance.tres" type="Resource" id=31]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_texte_civil.tres" type="Resource" id=32]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_effect_vitesse.tres" type="Resource" id=34]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_pv_max.tres" type="Resource" id=40]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_regen.tres" type="Resource" id=41]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_vol_de_vie.tres" type="Resource" id=42]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_degats.tres" type="Resource" id=43]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_elementaire.tres" type="Resource" id=44]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_vitesse_attaque.tres" type="Resource" id=45]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_critique.tres" type="Resource" id=46]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_portee.tres" type="Resource" id=47]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_armure.tres" type="Resource" id=48]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_esquive.tres" type="Resource" id=49]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/malus/magical_girl_malus_chance.tres" type="Resource" id=50]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "character_ethmg_magical_girl"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "CHARACTER_ETHMG_MAGICAL_GIRL"
+tier = 0
+value = 1
+effects = [ ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 32 ), ExtResource( 40 ), ExtResource( 41 ), ExtResource( 42 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 45 ), ExtResource( 46 ), ExtResource( 47 ), ExtResource( 48 ), ExtResource( 49 ), ExtResource( 50 ), ExtResource( 34 ), ExtResource( 12 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+max_nb = -1
+item_appearances = [ ExtResource( 28 ), ExtResource( 4 ), ExtResource( 27 ), ExtResource( 3 ), ExtResource( 29 ), ExtResource( 30 ), ExtResource( 31 ) ]
+tags = [  ]
+minimum_difficulty = 0
+wanted_tags = [ "stat_elemental_damage", "ethmg_couple", "ethmg_magical_girl" ]
+banned_item_groups = [ "melee_damage", "ranged_damage", "melee_and_ranged_damage" ]
+banned_items = [  ]
+banned_upgrades = [ "upgrade_melee_damage", "upgrade_ranged_damage" ]
+banned_meca_stats = [ "stat_melee_damage", "stat_ranged_damage" ]
+starting_weapons = [ ExtResource( 26 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ), ExtResource( 17 ), ExtResource( 18 ), ExtResource( 19 ), ExtResource( 20 ), ExtResource( 21 ), ExtResource( 22 ), ExtResource( 23 ), ExtResource( 24 ) ]
+starting_items = [  ]
+required_item_set = ""

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_onde_choc.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/images/ethtr_placeholder_anneau.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/images/ethtr_placeholder_lueur.png" type="Texture" id=3]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 99
+texture = ExtResource( 2 )
+glow = ExtResource( 3 )
+color_source = 2
+color = Color( 1, 1, 1, 1 )
+at = -1.0
+count = 2
+delay = 0.12
+duration = 0.6
+size_start = 40.0
+size_end = 420.0
+perspective = 0.38
+ground_offset = Vector2( 0, 30 )
+opacity = 0.9
+glow_size = 130.0
+glow_duration = 0.5

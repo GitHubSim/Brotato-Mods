@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_glissement.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/images/ethtr_placeholder_katana.png" type="Texture" id=2]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 101
+image = ExtResource( 2 )
+opacity = 1.0
+size = 0.14
+rotation_degrees = 0.0
+flip_h = false
+enter_from = 0
+motion = 1
+target = 0
+target_offset = Vector2( 0, 0 )
+start_at = 0.12
+arrive_at = 0.5
+transition = 4
+easing = 1
+exit_mode = 2
+exit_at = 0.8
+exit_duration = 0.12
+glow = 1.0

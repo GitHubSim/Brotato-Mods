@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_flash.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 102
+color = Color( 1, 1, 1, 1 )
+opacity = 0.9
+at = -1.0
+rise = 0.03
+fall = 0.35

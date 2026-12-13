@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/ethq_quete.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/quetes/chasseur/ethq_chasseur_icone.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/quetes/chasseur/ethq_chasseur_citation.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/quetes/chasseur/ethq_chasseur_objectif.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/quetes/chasseur/ethq_chasseur_recompense.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/quetes/chasseur/ethq_chasseur_statut.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_ethq_chasseur"
+unlocked_by_default = true
+can_be_looted = false
+icon = ExtResource( 2 )
+name = "ETHQ_CHASSEUR"
+tier = 0
+value = 1
+effects = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ) ]
+tracking_text = ""
+is_lockable = false
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+max_nb = 1
+item_appearances = [  ]
+tags = [  ]
+minimum_difficulty = 0
+excluded_characters = [  ]
+skip_weapon_selection = false

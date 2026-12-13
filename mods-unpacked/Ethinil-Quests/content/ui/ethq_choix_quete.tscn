@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://ui/menus/run/weapon_selection.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/ui/ethq_choix_quete.gd" type="Script" id=2]
+
+[node name="WeaponSelection" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+add_random_element = true

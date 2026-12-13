@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/effects/mg_effet_rose_ecarlate.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/rose_ecarlate/rose_ecarlate_riposte_stats.tres" type="Resource" id=2]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "EFFECT_ETHMG_RIPOSTE_ECARLATE"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+stats_riposte = ExtResource( 2 )
+vitesse_bonus = 10
+vitesse_duree = 2.0
+charme_critique = 10

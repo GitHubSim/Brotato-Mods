@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/ethmc_son_marteau.ogg-2eb38ace1fa10484a2a8963ac3bdfa89.oggstr"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/cinematique/ethmc_son_marteau.ogg"
+dest_files=[ "res://.import/ethmc_son_marteau.ogg-2eb38ace1fa10484a2a8963ac3bdfa89.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

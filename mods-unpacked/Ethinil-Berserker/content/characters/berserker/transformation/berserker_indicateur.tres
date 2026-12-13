@@ -1,0 +1,58 @@
+[gd_resource type="Resource" load_steps=20 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/indicateur/ethtr_indicateur.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_duree_selon_stat.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_1.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_2.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_3.png" type="Texture" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_4.png" type="Texture" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_5.png" type="Texture" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_6.png" type="Texture" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_7.png" type="Texture" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_plein_8.png" type="Texture" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_1.png" type="Texture" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_2.png" type="Texture" id=12]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_3.png" type="Texture" id=13]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_4.png" type="Texture" id=14]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_5.png" type="Texture" id=15]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_6.png" type="Texture" id=16]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_7.png" type="Texture" id=17]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge/ethbk_jauge_vide_8.png" type="Texture" id=18]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+stat = "stat_crit_chance"
+value_at_0 = 2.0
+value_at_100 = 6.0
+step = 25.0
+use_limits = true
+min_value = 2.0
+max_value = 5.0
+
+[resource]
+script = ExtResource( 1 )
+mode = 2
+images = [  ]
+fill_direction = 0
+fill_steps = 0
+background_opacity = 0.0
+segment_count = 4
+segment_position = Vector2( 0, 0 )
+segment_step = Vector2( 96, 0 )
+segment_images = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 10 ) ]
+segment_empty_images = [ ExtResource( 11 ), ExtResource( 12 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ), ExtResource( 17 ), ExtResource( 18 ) ]
+segment_count_by_stat = SubResource( 1 )
+segment_partial_fill = true
+dim_during_tiers = [ "fatigue" ]
+dim_color = Color( 0.45, 0.42, 0.45, 1 )
+show_icon = false
+size = Vector2( 275, 48 )
+anchor = 1
+gap = 12.0
+offset = Vector2( 0, 0 )
+coop_offset = Vector2( 84, 0 )
+while_transformed = 2
+pulse_amplitude = 0.2
+pulse_speed = 1.5
+transformed_tint = Color( 1, 1, 1, 1 )
+tint_with_tier_color = false

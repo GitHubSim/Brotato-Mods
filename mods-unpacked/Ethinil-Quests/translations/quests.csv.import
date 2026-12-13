@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+
+[deps]
+
+files=[ "res://mods-unpacked/Ethinil-Quests/translations/quests.en.translation", "res://mods-unpacked/Ethinil-Quests/translations/quests.fr.translation" ]
+
+source_file="res://mods-unpacked/Ethinil-Quests/translations/quests.csv"
+dest_files=[ "res://mods-unpacked/Ethinil-Quests/translations/quests.en.translation", "res://mods-unpacked/Ethinil-Quests/translations/quests.fr.translation" ]
+
+[params]
+
+compress=true
+delimiter=0

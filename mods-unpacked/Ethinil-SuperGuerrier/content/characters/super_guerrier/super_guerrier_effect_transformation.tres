@@ -1,0 +1,41 @@
+[gd_resource type="Resource" load_steps=13 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/ethtr_effet_transformation.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/ethsg_cheveux.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_palier_1.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_palier_2.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_palier_3.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_palier_4.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_palier_5.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_palier_6.tres" type="Resource" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/super_guerrier_indicateur.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_preset_aura_ki.tres" type="Resource" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/levitation/ethtr_preset_levitation.tres" type="Resource" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/super_guerrier_son_concentration.tres" type="Resource" id=12]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "EFFECT_ETHSG_CONCENTRATION"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+transformation_name = "super_guerrier"
+theme_color = Color( 1, 0.82, 0.24, 1 )
+text_color = 2
+text_args = [ "+10", "+3", "+2", "+2" ]
+text_arg_signs = [ 1, 1, 1, 1 ]
+trigger = null
+return_trigger = null
+end_of_wave_margin = 0.5
+cinematic = null
+form_effects = [  ]
+face_human_form = [ ExtResource( 2 ) ]
+face_transformed = [  ]
+tiers = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ) ]
+indicator = ExtResource( 9 )
+aura = ExtResource( 10 )
+levitation = ExtResource( 11 )
+charge_sound = ExtResource( 12 )

@@ -1,0 +1,35 @@
+{
+	"name": "VoyageAuCentreDeLaTerre",
+	"namespace": "Ethinil",
+	"version_number": "0.1.0",
+	"description": "[EN] Journey to the Center of the Earth - early preview (work in progress): the Miner and 8R0-DR1LL (a mining mecha to repair), the Pickaxe, the Hard Hat and the Headlamp. Requires the Abyssal Terrors and Primal Dread DLCs. A new zone and more characters, weapons and items are coming. [FR] Voyage au Centre de la Terre - avant-première (en cours de développement) : le Mineur et 8R0-DR1LL (un mecha de minage à réparer), la Pioche, le Casque de chantier et la Lampe frontale. Nécessite les DLC Abyssal Terrors et Primal Dread. Une nouvelle zone et d'autres personnages, armes et objets arrivent.",
+	"website_url": "",
+	"dependencies": [
+		"Ethinil-BrotatoTweakSuite",
+		"Ethinil-Quests"
+	],
+	"extra": {
+		"godot": {
+			"authors": [
+				"Ethinil"
+			],
+			"optional_dependencies": [],
+			"compatible_game_version": [
+				"1.2.0.3"
+			],
+			"compatible_mod_loader_version": [
+				"6.3.0"
+			],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": [
+				"Characters",
+				"Weapons",
+				"Items"
+			],
+			"config_schema": {},
+			"description_rich": "",
+			"image": null
+		}
+	}
+}

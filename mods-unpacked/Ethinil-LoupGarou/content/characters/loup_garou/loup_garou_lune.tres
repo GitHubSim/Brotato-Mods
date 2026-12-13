@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_declencheur_jauge_temps.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/lune/ethlg_quart_de_lune.mp3" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+seconds_per_step = 10.0
+step_count = 4
+starting_step = 0
+keep_between_waves = true
+reset_mode = 1
+seconds_per_tree = 1.0
+trees_while_transformed = true
+step_sound = ExtResource( 2 )
+step_sound_lead = 1.25
+step_sound_volume_db = 7.0
+step_sound_music_duck_db = -7.0
+step_sound_music_duck_seconds = 3.0

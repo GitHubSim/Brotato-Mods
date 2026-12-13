@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/ui/ethbk_fond_dore.shader" type="Shader" id=1]
+
+[resource]
+shader = ExtResource( 1 )
+shader_param/top_color = Color( 1, 0.922, 0.471, 0.95 )
+shader_param/bottom_color = Color( 0.961, 0.667, 0.078, 0.95 )
+shader_param/shine_color = Color( 1, 0.98, 0.78, 0.7 )
+shader_param/shine_width = 0.12
+shader_param/shine_period = 2.5
+shader_param/shine_duration = 0.8
+shader_param/corner_radius = 0.06

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-BrotatoTweakSuite/signature/ethsig_palette.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+colors = {
+"quote": Color( 0.890196, 0.803922, 0.721569, 1 ), "parchment": Color( 0.890196, 0.803922, 0.721569, 1 ), "character": Color( 1, 0.541176, 0.768627, 1 ), "curse": Color( 0.792157, 0.380392, 1, 1 )
+}

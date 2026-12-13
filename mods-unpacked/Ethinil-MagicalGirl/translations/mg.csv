@@ -1,0 +1,26 @@
+keys,en,fr
+CHARACTER_ETHMG_MAGICAL_GIRL,Magical Girl,Magical Girl
+ITEM_SET_MG,Magical Girl,Magical Girl
+EFFECT_ETHMG_CIVIL,"[c=character]Civilian form:[/c] You are an innocent young potato who goes to middle school, your base stats are low.","[c=character]En civil :[/c] Vous êtes une jeune patate innocente qui va au collège, vos stats de base sont faibles."
+EFFECT_ETHMG_TRANSFORMATION,"[c=character]Transformation:[/c] You transform halfway through each wave (1 s earlier for every 2 [tr=STAT_SPEED], later if it is negative): your penalties disappear and turn into bonuses half as strong until the end of the wave, and your weapons pierce 1 more enemy!","[c=character]Transformation :[/c] Vous vous transformez à mi-vague (1 s plus tôt par tranche de 2 [tr=STAT_SPEED], plus tard si elle est négative) : vos malus disparaissent pour se changer en bonus moitié moins forts jusqu'à la fin de la vague, et vos armes transpercent 1 ennemi de plus !"
+WEAPON_ETHMG_SCEPTRE,Scepter,Sceptre
+ITEM_ETHMG_CRISTAL_STELLAIRE,Star Crystal,Cristal stellaire
+EFFECT_ETHMG_PURIFICATION,"[c=character]Purification:[/c] every {0} seconds ({1} for a transformed Magical Girl), emits a wave of light that destroys nearby enemy projectiles.","[c=character]Purification :[/c] toutes les {0} secondes ({1} pour une Magical Girl transformée), émet une onde lumineuse qui détruit les projectiles ennemis proches."
+EFFECT_ETHMG_MIRACLE_STELLAIRE,"[c=character]Stellar miracle:[/c] at the end of each wave, gain +2 permanent [tr=STAT_MAX_HP] for every 50 HP healed during the wave (max +6 per wave).","[c=character]Miracle stellaire :[/c] à la fin de chaque vague, +2 [tr=STAT_MAX_HP] permanents par tranche de 50 PV soignés pendant la vague (6 maximum par vague)."
+EFFECT_ETHMG_FARDEAU_CRISTAL,[c=character]Burden of the crystal:[/c],[c=character]Fardeau du cristal :[/c]
+WEAPON_ETHMG_ROSE,Rose,Rose
+EFFECT_ETHMG_ROSE_COUPLE,[c=character]Magical Girl and Scarlet Rose:[/c] roses pierce 1 enemy,[c=character]Magical Girl et Rose Écarlate :[/c] les roses transpercent 1 ennemi
+CHARACTER_ETHMG_ROSE_ECARLATE,Scarlet Rose,Rose Écarlate
+EFFECT_ETHMG_RIPOSTE_ECARLATE,"[c=character]Scarlet riposte:[/c] every time you dodge, you answer with a rose thrown at the nearest enemy.","[c=character]Riposte écarlate :[/c] à chaque esquive, vous répondez d'une rose lancée sur l'ennemi le plus proche."
+EFFECT_ETHMG_PAS_DE_DANSE,[c=character]Dance step:[/c] each dodge gives you +10 [tr=STAT_SPEED] for 2 seconds.,[c=character]Pas de danse :[/c] chaque esquive vous donne +10 [tr=STAT_SPEED] pendant 2 secondes.
+EFFECT_ETHMG_COUP_DE_GRACE,[c=character]Coup de grâce:[/c] your critical hits have a 10% chance to charm the enemy.,[c=character]Coup de grâce :[/c] vos coups critiques ont 10 % de chance de charmer l'ennemi.
+EFFECT_ETHMG_COQUET,[c=character]Vain:[/c] you would rather lose a wave than let anyone touch your cape or your hair! (Hats and wings are invisible),[c=character]Coquet :[/c] vous préférez perdre une vague plutôt qu'on touche à votre cape ou à votre coiffure ! (Les chapeaux et les ailes sont invisibles)
+ITEM_ETHMG_MONTRE_COEUR,Heart Watch,Montre-cœur
+EFFECT_ETHMG_MONTRE_TEMPS,"Once per wave, when your HP drops to {0}% or less, enemies are slowed by {1}% for {2} seconds.","Une fois par vague, quand vos PV tombent à {0} % ou moins, les ennemis sont ralentis de {1} % pendant {2} secondes."
+EFFECT_ETHMG_MONTRE_SAUVETAGE,[c=character]Magical Girl and Scarlet Rose:[/c] your partner rushes in and fights by your side with 6 weapons for 5 seconds.,[c=character]Magical Girl et Rose Écarlate :[/c] votre partenaire accourt et combat à vos côtés avec 6 armes pendant 5 secondes.
+ITEM_ETHMG_ANUL,Astra,Astra
+EFFECT_ETHMG_ANUL_FAMILIER,"Summons Astra, a lucky cat who deals {0} ({1}) damage. She goes after loot aliens first, then elites and bosses.","Invoque Astra, une chatte porte-bonheur qui inflige {0} ({1}) dégâts. Elle s'attaque d'abord aux aliens à butin, puis aux élites et aux boss."
+CHAL_ETHMG_TRANSFORMATIONS,Heart of a Heroine,Cœur d'héroïne
+CHAL_ETHMG_TRANSFORMATIONS_DESC,Transform {0} times (all runs combined): {2},Se transformer {0} fois (toutes parties confondues) : {2}
+EFFECT_ETHMG_SCEPTRE_FRISBEE,"[c=character]Magical Girl affinity:[/c] when she is transformed, shoots glowing frisbees that bounce 1 more time","[c=character]Affinité avec Magical Girl :[/c] quand elle est transformée, tire des frisbees lumineux qui ricochent 1 fois de plus"
+EFFECT_ETHMG_SCEPTRE_CITATION,"[quote]“Astral Frisbee, act now!”[/quote]","[quote]« Frisbee astral, agis tout de suite ! »[/quote]"

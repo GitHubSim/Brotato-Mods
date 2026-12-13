@@ -1,0 +1,34 @@
+{
+	"name": "BrotatoTweakSuite",
+	"namespace": "Ethinil",
+	"version_number": "0.1.0",
+	"description": "[EN] Brotato Tweak Suite (BTS): small interface improvements in one mod. Signature: named colors, real italics, quotes and animated text in description lines. Compact Classes: weapons with more than 3 classes no longer crash the game when hovered and get a compact class table. Adds no content. Replaces the former Signature and CompactClasses mods. [FR] Brotato Tweak Suite (BTS) : petites améliorations d'interface réunies en un seul mod. Signature : couleurs nommées, vrai italique, citations et texte animé dans les lignes de description. Compact Classes : les armes de plus de 3 classes ne font plus planter le jeu au survol et ont un tableau compact des classes. N'ajoute aucun contenu. Remplace les anciens mods Signature et CompactClasses.",
+	"website_url": "",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": [
+				"Ethinil"
+			],
+			"optional_dependencies": [],
+			"compatible_game_version": [
+				"1.2.0.3"
+			],
+			"compatible_mod_loader_version": [
+				"6.3.0"
+			],
+			"incompatibilities": [
+				"Ethinil-Signature",
+				"Ethinil-CompactClasses"
+			],
+			"load_before": [],
+			"tags": [
+				"Library",
+				"UI"
+			],
+			"config_schema": {},
+			"description_rich": "",
+			"image": null
+		}
+	}
+}

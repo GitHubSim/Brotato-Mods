@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+
+[deps]
+
+files=[ "res://mods-unpacked/Ethinil-MagicalGirl/translations/mg.en.translation", "res://mods-unpacked/Ethinil-MagicalGirl/translations/mg.fr.translation" ]
+
+source_file="res://mods-unpacked/Ethinil-MagicalGirl/translations/mg.csv"
+dest_files=[ "res://mods-unpacked/Ethinil-MagicalGirl/translations/mg.en.translation", "res://mods-unpacked/Ethinil-MagicalGirl/translations/mg.fr.translation" ]
+
+[params]
+
+compress=true
+delimiter=0

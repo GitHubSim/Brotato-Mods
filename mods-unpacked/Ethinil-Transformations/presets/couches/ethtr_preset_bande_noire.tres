@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_bande.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 11
+color = Color( 0, 0, 0, 1 )
+opacity = 0.9
+orientation = 0
+thickness = 0.2
+target = 0
+target_offset = Vector2( 0, 0 )
+open_at = 0.05
+open_duration = 0.08
+close_at = 0.85
+close_duration = 0.1
+edge_color = Color( 1, 1, 1, 0.6 )
+edge_width = 0.004

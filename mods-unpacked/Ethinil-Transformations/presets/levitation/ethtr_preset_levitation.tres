@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/levitation/ethtr_levitation.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+lock_pickup_range = true
+radius_per_tier = [ 1.333, 1.5, 1.667, 1.833, 2.0, 2.167, 2.333 ]
+add_weapon_range = true
+lift_consumables = true
+lift_height = 70.0
+speed_min = 14.0
+speed_max = 40.0
+delay_max = 2.5
+fall_speed = 260.0
+float_amount = 2.0
+scale_at_top = 1.0
+shadow_size = 13.0
+shadow_min = 0.25
+shadow_color = Color( 0, 0, 0, 0.45 )

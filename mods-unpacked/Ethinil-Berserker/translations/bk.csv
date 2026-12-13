@@ -1,0 +1,41 @@
+keys,en,fr
+CHARACTER_ETHBK_BERSERKER,Berserker,Berserker
+EFFECT_ETHBK_RAGE,"[c=berserker]Rage:[/c] Killing enemies fills your rage gauge. Rage lasts from {0} to {1} seconds and the exhaustion that follows from {2} to {3} seconds, depending on your [tr=STAT_CRIT_CHANCE]. When rage takes over, you abandon all reason and hurl yourself into the heart of the fray in a cyclone of death.","[c=berserker]Rage :[/c] Tuer des ennemis remplit votre jauge de rage. La rage dure de {0} à {1} secondes et la fatigue qui s'ensuit de {2} à {3} secondes, selon votre [tr=STAT_CRIT_CHANCE]. Quand la rage prend le dessus, vous abandonnez toute raison et vous vous jetez au cœur de la mêlée dans un cyclone de mort."
+WEAPON_ETHBK_SOULREAVER,Soulreaver,Faucheuse d'âmes
+ETHBK_EVOLUTION,Evolution,Évolution
+ETHBK_CANCEL,Cancel,Annuler
+ETHBK_CONFIRM,Confirm,Confirmer
+ETHBK_SOULREAVER_LORE,"[quote]“Forged in the depths of hell, this demon axe holds an entity with an insatiable appetite. It grants you ever-growing power in exchange for a share of your own vitality. Feed it, and it will make you stronger.”[/quote]","[quote]« Forgée dans les profondeurs des enfers, cette hache-démon renferme une entité à l'appétit insatiable. Elle vous offre une puissance grandissante en échange d'une part de votre propre vitalité. Nourrissez-la, et elle décuplera votre force. »[/quote]"
+ETHBK_BERSERKER_QUOTE,[quote]“[tornade][tremble]FeEeEeEd MeEeEeE!!![/tremble][/tornade]”[/quote],[quote]« [tornade][tremble]NoUrRiIiIiS-mOiIiIi !!![/tremble][/tornade] »[/quote]
+ETHBK_CURSED,[c=curse]Cursed[/c],[c=curse]Maudite[/c]
+EFFECT_ETHBK_STARTING_WEAPON,"[c=berserker]Chosen:[/c] You start with the Soulreaver, the Insatiable.","[c=berserker]Élu :[/c] Vous commencez avec la Faucheuse d'âmes, l'Insatiable."
+EFFECT_ETHBK_PACT,"[c=berserker]Pact:[/c] The demon axe lends you its life essence: the [tr=TIER_LEGENDARY] class does not reduce your [tr=STAT_MAX_HP]. It collects its debt in [tr=STAT_MAX_HP] at the end of each wave, with ever heavier interest. Moreover, no enemy can kill you: only it has that right. Every blow that would be lethal is added to its debt.","[c=berserker]Pacte :[/c] La hache-démon vous prête son essence vitale : la classe [tr=TIER_LEGENDARY] ne réduit pas vos [tr=STAT_MAX_HP]. Elle prélève sa dette en [tr=STAT_MAX_HP] à la fin de chaque vague, avec des intérêts de plus en plus lourds. De plus, aucun ennemi ne peut vous tuer, seule elle en a le droit. Chaque coup qui vous serait mortel s'ajoute à sa dette."
+EFFECT_ETHBK_INSATIABLE,"[c=berserker]Insatiable:[/c] It claims your [tr=STAT_LIFESTEAL] and devours the souls of the enemies it slays: the greater your [tr=STAT_LIFESTEAL], the more it feasts.","[c=berserker]Insatiable :[/c] Elle s'approprie votre [tr=STAT_LIFESTEAL] et dévore l'âme des ennemis qu'elle abat : plus votre [tr=STAT_LIFESTEAL] est grand, plus elle s'en repaît."
+ETHBK_EVOLUTION_TITLE,Feed the demon axe,Nourrir la hache-démon
+ETHBK_EVOLUTION_SOULS,Souls absorbed: {0} / {1},Âmes absorbées : {0} / {1}
+ETHBK_EVOLUTION_COST,{0} {3},{0} {3}
+ETHBK_EVOLUTION_LETHAL,The demon axe would devour you whole: you do not have enough {0}.,La hache-démon vous dévorerait entièrement : vous n'avez pas assez de {0}.
+ETHBK_SATED,SATED,REPUE
+ETHBK_INSATIABLE,INSATIABLE,INSATIABLE
+ETHBK_SOULREAVER_INSATIABLE,[c=berserker]Insatiable:[/c] The demon axe craves souls.,[c=berserker]Insatiable :[/c] La hache-démon réclame des âmes.
+ETHBK_SOULREAVER_APAISEE,"[quote]“Sated, the demon axe slumbers and leaves you be… for now.”[/quote]","[quote]« Repue, la hache-démon sommeille et vous laisse tranquille… pour l'instant. »[/quote]"
+EFFECT_ETHBK_SATED,"[c=berserker]Sated:[/c] Once appeased, its curse is lifted: no more interest, and your [tr=STAT_LIFESTEAL] is yours again.","[c=berserker]Repue :[/c] Une fois apaisée, sa malédiction se lève : plus d'intérêts, et votre [tr=STAT_LIFESTEAL] vous revient."
+EFFECT_ETHBK_FATIGUE,"[c=berserker]Fatigue:[/c] When your rage subsides, exhaustion overwhelms you: [color=red]-10[/color] [tr=STAT_SPEED], [color=red]-20[/color] [tr=STAT_ATTACK_SPEED], [color=red]-20[/color] [tr=STAT_DODGE] and [color=red]-10[/color] [tr=STAT_ARMOR]. Your rage gauge stays locked until you catch your breath.","[c=berserker]Fatigue :[/c] Quand votre rage retombe, l'épuisement vous terrasse : [color=red]-10[/color] [tr=STAT_SPEED], [color=red]-20[/color] [tr=STAT_ATTACK_SPEED], [color=red]-20[/color] [tr=STAT_DODGE] et [color=red]-10[/color] [tr=STAT_ARMOR]. Votre jauge de rage reste bloquée tant que vous n'avez pas repris votre souffle."
+WEAPON_ETHBK_SOULREAVER_1,Soulreaver,Faucheuse d'âmes
+EFFECT_ETHBK_CURSED_START,You start with {0} cursed {1},Vous commencez avec {0} {1} maudite
+ITEM_ETHBK_MEDAILLON_MAUDIT,Cursed Medallion,Médaillon maudit
+ETHBK_EVOLUTION_COMPLETE,Complete,Compléter
+ETHBK_EVOLUTION_BLOCKED,Not enough {0}: the next bite would kill you.,Pas assez de {0} : la prochaine morsure vous tuerait.
+ETHBK_EVOLUTION_SOULS_TITLE,Souls absorbed:,Âmes absorbées :
+ETHBK_EVOLUTION_RISK,At your own risk...,À vos risques et périls...
+ETHBK_EVOLUTION_COST_COMPLETE,{0} {1} + {2} {1} for the missing souls,{0} {1} + {2} {1} pour les âmes manquantes
+ETHBK_EVOLUTION_COST_SOULS,{0} {1} − {2} extra souls = {3} {1},{0} {1} − {2} âmes en trop = {3} {1}
+ETHBK_EVOLUTION_FREE,free,gratuit
+ETHBK_EVOLUTION_COST_TITLE,Price:,Prix :
+ETHBK_SOULREAVER_ESSENCE,"[c=berserker]Borrowed essence:[/c] The [tr=TIER_LEGENDARY] class does not reduce your [tr=STAT_MAX_HP], but at a cost.","[c=berserker]Essence prêtée :[/c] La classe [tr=TIER_LEGENDARY] ne réduit pas vos [tr=STAT_MAX_HP], mais à un coût."
+EFFECT_ETHBK_START_TEXT,You start with the cursed Soulreaver.,Vous commencez avec la Faucheuse d'âmes maudite.
+ETHBK_QUEST_AXE,Demon Axe,Hache-démon
+ETHBK_QUEST_OBJECTIVE,Appease the Soulreaver.,Apaisez la Faucheuse d'âmes.
+ETHBK_QUEST_REWARD,The curse is lifted and your fate is yours once more.,La malédiction est levée et votre destin vous appartient à nouveau.
+ETHBK_EVOLUTION_COST_DETAIL_MISSING,({0} base + {1} missing),({0} fixes + {1} manquants)
+ETHBK_EVOLUTION_COST_DETAIL_EXTRA,({0} base − {1} extra souls),({0} fixes − {1} âmes en trop)

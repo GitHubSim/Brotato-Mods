@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/ethq_effet_recompense.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_droides/ethmc_quete_droides_gain_pieces.tres" type="Resource" id=2]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "ETHMC_QUETE_DROIDES_RECOMPENSE"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 2
+custom_args = [  ]
+rewards = [ ExtResource( 2 ) ]

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=9 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/cinematique/ethtr_cinematique.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/couches/ethtr_preset_voile_sombre.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/couches/ethtr_preset_faisceaux_tourbillon.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/couches/ethtr_preset_onde_choc.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/couches/ethtr_preset_flash_blanc.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/animations/ethtr_preset_envol_blanc.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/ethsg_transformation.mp3" type="AudioStream" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/couches/ethtr_preset_tremblement.tres" type="Resource" id=8]
+
+[resource]
+script = ExtResource( 1 )
+pause = true
+long_duration = 2.2
+short_duration = 1.0
+long_version = 2
+switch_point = 0.6
+jingle = ExtResource( 7 )
+jingle_at = 0.0
+layers = [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 8 ) ]
+potato_animation = ExtResource( 6 )
+potato_z = 100

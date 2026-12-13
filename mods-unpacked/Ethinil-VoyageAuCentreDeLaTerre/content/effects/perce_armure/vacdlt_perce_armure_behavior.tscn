@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/effects/perce_armure/vacdlt_perce_armure_behavior.gd" type="Script" id=1]
+
+[node name="VacdltPerceArmureBehavior" type="Node2D"]
+script = ExtResource( 1 )

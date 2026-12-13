@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/formes/ethtr_forme_stats.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+human_form_stats = [ "stat_max_hp", "stat_hp_regeneration", "stat_lifesteal", "stat_percent_damage", "stat_elemental_damage", "stat_attack_speed", "stat_crit_chance", "stat_range", "stat_armor", "stat_dodge", "stat_luck", "stat_speed" ]
+human_form_values = [ -5, -3, -10, -20, -5, -20, -10, -20, -3, -10, -5, -12 ]
+transformed_stats = [ "stat_max_hp", "stat_hp_regeneration", "stat_lifesteal", "stat_percent_damage", "stat_elemental_damage", "stat_attack_speed", "stat_crit_chance", "stat_range", "stat_armor", "stat_dodge", "stat_luck", "stat_speed", "piercing" ]
+transformed_values = [ 3, 2, 5, 10, 3, 10, 5, 10, 2, 5, 3, 6, 1 ]

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/ethtr_palier.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/transformation/berserker_rage_jauge.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/transformation/berserker_rage_duree.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/transformation/berserker_rage_stats.tres" type="Resource" id=4]
+
+[resource]
+script = ExtResource( 1 )
+tier_name = "rage"
+color = Color( 0.86, 0.16, 0.16, 1 )
+trigger = ExtResource( 2 )
+form_effects = [ ExtResource( 4 ) ]
+face = [  ]
+cinematic = null
+return_trigger = ExtResource( 3 )
+then_tier = 2
+keep_between_waves = false

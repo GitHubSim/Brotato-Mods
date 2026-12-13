@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/cinematique/ethtr_cinematique.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/couches/ethtr_preset_flash_blanc.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/animations/ethtr_preset_pop.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/ethsg_transformation.mp3" type="AudioStream" id=4]
+
+[resource]
+script = ExtResource( 1 )
+pause = true
+long_duration = 2.2
+short_duration = 1.0
+long_version = 3
+switch_point = 0.4
+jingle = ExtResource( 4 )
+jingle_at = 0.0
+layers = [ ExtResource( 2 ) ]
+potato_animation = ExtResource( 3 )
+potato_z = 100

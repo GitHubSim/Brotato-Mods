@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_declencheur_jauge_temps.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_duree_selon_stat.gd" type="Script" id=2]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+stat = "stat_crit_chance"
+value_at_0 = 5.0
+value_at_100 = 1.0
+step = 25.0
+use_limits = true
+min_value = 2.0
+max_value = 5.0
+
+[resource]
+script = ExtResource( 1 )
+seconds_per_step = 5.0
+step_count = 1
+starting_step = 0
+keep_between_waves = false
+reset_mode = 1
+seconds_per_step_by_stat = SubResource( 1 )

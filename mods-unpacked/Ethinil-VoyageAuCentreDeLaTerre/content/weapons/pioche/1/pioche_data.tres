@@ -1,0 +1,35 @@
+[gd_resource type="Resource" load_steps=10 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/pioche/pioche_icon.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/pioche/pioche.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/pioche/1/pioche_stats.tres" type="Resource" id=4]
+[ext_resource path="res://items/sets/tool/tool_set_data.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/pioche/1/pioche_effect_minage.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/pioche/2/pioche_2_data.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/pioche/1/pioche_effect_filon.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/vacdlt_fructueuse_set_data.tres" type="Resource" id=10]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_vacdlt_pioche_1"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "WEAPON_VACDLT_PIOCHE"
+tier = 0
+value = 18
+effects = [ ExtResource( 6 ), ExtResource( 9 ) ]
+tracking_text = ""
+is_lockable = true
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+weapon_id = "weapon_vacdlt_pioche"
+type = 0
+sets = [ ExtResource( 5 ), ExtResource( 10 ) ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )
+upgrades_into = ExtResource( 7 )

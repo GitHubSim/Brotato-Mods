@@ -1,0 +1,40 @@
+[gd_resource type="Resource" load_steps=11 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/effects/mg_effet_montre_coeur.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/rose_ecarlate/rose_ecarlate_data.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/rose/4/rose_4_stats.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/rose/rose.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/items/montre_coeur/mg_apparition_rose_ecarlate.mp3" type="AudioStream" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_data.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/sceptre/4/sceptre_4_stats.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/sceptre/sceptre_4.png" type="Texture" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/projectiles/mg_frisbee.tscn" type="PackedScene" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/transformation/mg_transformation.mp3" type="AudioStream" id=10]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "EFFECT_ETHMG_MONTRE_TEMPS"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+seuil_pv = 30
+ralentissement = 50
+duree_ralenti = 3.0
+duree_sauvetage = 5.0
+id_magical_girl = "character_ethmg_magical_girl"
+id_rose_ecarlate = "character_ethmg_rose_ecarlate"
+fiche_rose_ecarlate = ExtResource( 2 )
+stats_rose = ExtResource( 3 )
+image_rose = ExtResource( 4 )
+jingle_rose_ecarlate = ExtResource( 5 )
+percage_rose = 1
+fiche_magical_girl = ExtResource( 6 )
+stats_sceptre = ExtResource( 7 )
+image_sceptre = ExtResource( 8 )
+scene_frisbee = ExtResource( 9 )
+percage_frisbee = 3
+couleur_frisbee = Color( 1, 0.35, 0.7, 1 )
+jingle_magical_girl = ExtResource( 10 )

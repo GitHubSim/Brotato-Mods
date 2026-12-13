@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/ethmc_son_cle.ogg-e182cb5b877dbb16490be3567aaf83ee.oggstr"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/cinematique/ethmc_son_cle.ogg"
+dest_files=[ "res://.import/ethmc_son_cle.ogg-e182cb5b877dbb16490be3567aaf83ee.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

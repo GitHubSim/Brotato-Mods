@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=2]
+
+[ext_resource path="res://weapons/weapon.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_soulreaver_4.png" type="Texture" id=2]
+[ext_resource path="res://weapons/shooting_behaviors/melee_weapon_shooting_behavior.gd" type="Script" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_soulreaver.gd" type="Script" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_trainee_sang.gd" type="Script" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_bande_trainee.gd" type="Script" id=6]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 59.0, 49.0 )
+
+[sub_resource type="CircleShape2D" id=2]
+resource_local_to_scene = true
+radius = 72.4431
+
+[sub_resource type="Gradient" id=3]
+offsets = PoolRealArray( 0, 0.4, 1 )
+colors = PoolColorArray( 1, 0.08, 0.12, 1, 0.8, 0, 0.06, 1, 0.51, 0, 0.04, 1 )
+
+[sub_resource type="Resource" id=10]
+script = ExtResource( 6 )
+center = 0.07
+half_width = 0.06
+life = 0.55
+wave_amplitude = 0.55
+wave_frequency = 11.0
+wave_phase = 0.4
+
+[sub_resource type="Resource" id=11]
+script = ExtResource( 6 )
+center = 0.7
+half_width = 0.15
+life = 0.85
+wave_amplitude = 0.55
+wave_frequency = 9.0
+wave_phase = 3.1
+
+[sub_resource type="Resource" id=12]
+script = ExtResource( 6 )
+center = 0.94
+half_width = 0.05
+life = 0.5
+wave_amplitude = 0.55
+wave_frequency = 13.0
+wave_phase = 5.0
+
+[node name="Soulreaver4" instance=ExtResource( 1 )]
+script = ExtResource( 4 )
+
+[node name="TraineeSang" type="Node2D" parent="." index="0"]
+script = ExtResource( 5 )
+bands = [ SubResource( 10 ), SubResource( 11 ), SubResource( 12 ) ]
+lifetime = 0.32
+blade_start = Vector2( 46.5, -41.0 )
+blade_end = Vector2( 59.8, 41.0 )
+blade_samples = 13
+colors = SubResource( 3 )
+
+[node name="Sprite" parent="." index="1"]
+position = Vector2( -7, 1 )
+scale = Vector2( 0.84, 0.84 )
+texture = ExtResource( 2 )
+offset = Vector2( 23.0, 0 )
+
+[node name="Hitbox" parent="Sprite" index="0"]
+position = Vector2( 32, 0 )
+
+[node name="Collision" parent="Sprite/Hitbox" index="0"]
+position = Vector2( 21.0, 0 )
+shape = SubResource( 1 )
+
+[node name="Muzzle" parent="Sprite" index="1"]
+position = Vector2( 106, 0 )
+
+[node name="CollisionShape2D" parent="Range" index="0"]
+shape = SubResource( 2 )
+
+[node name="ShootingBehavior" parent="." index="5"]
+script = ExtResource( 3 )
+
+[editable path="Sprite/Hitbox"]

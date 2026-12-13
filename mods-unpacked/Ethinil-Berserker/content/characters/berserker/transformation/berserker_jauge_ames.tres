@@ -1,0 +1,28 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge_ames/ethbk_indicateur_ames.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge_ames/ethbk_jauge_ames_vide.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge_ames/ethbk_jauge_ames_plein.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/jauge_ames/ethbk_jauge_ames_cadre.png" type="Texture" id=4]
+[ext_resource path="res://resources/fonts/actual/base/font_26_outline.tres" type="DynamicFont" id=5]
+[ext_resource path="res://resources/fonts/actual/base/font_26_outline_thick.tres" type="DynamicFont" id=6]
+
+[resource]
+script = ExtResource( 1 )
+size = Vector2( 275, 117 )
+anchor = 1
+gap = 14.0
+while_transformed = 0
+tint_with_tier_color = false
+show_icon = false
+empty_image = ExtResource( 2 )
+lava_image = ExtResource( 3 )
+frame_image = ExtResource( 4 )
+lava_start = 0.319
+lava_end = 0.838
+word_area = Rect2( 0.319, 0.376, 0.519, 0.239 )
+word_font = ExtResource( 5 )
+word_color = Color( 1, 0.95, 0.85, 1 )
+debt_area = Rect2( 0.832, 0.319, 0.133, 0.313 )
+debt_font = ExtResource( 6 )
+debt_color = Color( 1, 1, 1, 1 )

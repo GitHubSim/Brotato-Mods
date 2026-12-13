@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_duree_selon_stat.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+stat = "stat_speed"
+value_at_0 = 0.0
+value_at_100 = 50.0
+step = 2.0
+allow_negative = true
+use_limits = false
+min_value = 0.0
+max_value = 100.0

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/indicateur/ethtr_indicateur.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/lune/ethlg_lune_quart.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/lune/ethlg_lune_demi.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/lune/ethlg_lune_trois_quart.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/lune/ethlg_lune_pleine.png" type="Texture" id=5]
+
+[resource]
+script = ExtResource( 1 )
+mode = 0
+images = [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ) ]
+fill_image = null
+fill_direction = 0
+fill_steps = 0
+background = ExtResource( 5 )
+background_opacity = 0.1
+size = Vector2( 72, 72 )
+anchor = 10
+gap = 12.0
+offset = Vector2( 0, 0 )
+coop_offset = Vector2( 84, 0 )
+while_transformed = 1
+pulse_amplitude = 0.2
+pulse_speed = 1.5
+transformed_tint = Color( 1, 1, 1, 1 )

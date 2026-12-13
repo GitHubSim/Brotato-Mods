@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_glissement.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/images/ethtr_placeholder_eclair.png" type="Texture" id=2]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 90
+image = ExtResource( 2 )
+opacity = 1.0
+size = 0.7
+rotation_degrees = 0.0
+flip_h = false
+enter_from = 2
+motion = 1
+target = 1
+target_offset = Vector2( 0.047, -0.33 )
+start_at = 0.2
+arrive_at = 0.32
+transition = 0
+easing = 1
+exit_mode = 1
+exit_at = 0.5
+exit_duration = 0.25
+glow = 1.5

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/ethtr_palier.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_concentration_4.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/paliers/super_guerrier_stats_4.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/cheveux/ethsg_cheveux_5_gris.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/super_guerrier_cinematique_longue.tres" type="Resource" id=5]
+
+[resource]
+script = ExtResource( 1 )
+tier_name = "palier_4_gris"
+color = Color( 0.62, 0.62, 0.72, 1 )
+trigger = ExtResource( 2 )
+form_effects = [ ExtResource( 3 ) ]
+face = [ ExtResource( 4 ) ]
+cinematic = ExtResource( 5 )
+aura_color = Color( 0.1, 0.1, 0.13, 1 )
+aura_outline_color = Color( 0.86, 0.84, 1, 0.75 )
+aura_outline_size = 1.15
+aura_size = 1.64

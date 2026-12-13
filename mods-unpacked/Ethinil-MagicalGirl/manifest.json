@@ -1,0 +1,35 @@
+{
+	"name": "MagicalGirl",
+	"namespace": "Ethinil",
+	"version_number": "0.1.0",
+	"description": "[EN] Magical Girl - work in progress. Requires the Abyssal Terrors and Primal Dread DLCs. [FR] Magical Girl - en cours de développement. Nécessite les DLC Abyssal Terrors et Primal Dread.",
+	"website_url": "",
+	"dependencies": [
+		"Ethinil-Transformations",
+		"Ethinil-BrotatoTweakSuite"
+	],
+	"extra": {
+		"godot": {
+			"authors": [
+				"Ethinil"
+			],
+			"optional_dependencies": [],
+			"compatible_game_version": [
+				"1.2.0.3"
+			],
+			"compatible_mod_loader_version": [
+				"6.3.0"
+			],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": [
+				"Characters",
+				"Weapons",
+				"Items"
+			],
+			"config_schema": {},
+			"description_rich": "",
+			"image": null
+		}
+	}
+}

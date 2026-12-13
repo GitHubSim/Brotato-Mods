@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/ethmc_son_soudure.ogg-46700cd8f0c06baede5b0e5d0ae1cd44.oggstr"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/cinematique/ethmc_son_soudure.ogg"
+dest_files=[ "res://.import/ethmc_son_soudure.ogg-46700cd8f0c06baede5b0e5d0ae1cd44.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

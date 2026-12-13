@@ -1,0 +1,28 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_declencheur_jauge_kills.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_duree_selon_stat.gd" type="Script" id=2]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+stat = "stat_crit_chance"
+value_at_0 = 2.0
+value_at_100 = 6.0
+step = 25.0
+use_limits = true
+min_value = 2.0
+max_value = 5.0
+
+[resource]
+script = ExtResource( 1 )
+mode = 1
+kills_to_fill = 50
+elite_kill_value = 10
+decay_delay = 2.0
+decay_per_second = 0.05
+keep_between_waves = false
+drain_seconds = 8.0
+refill_per_kill = 0.05
+max_refill = 0.5
+drain_seconds_by_stat = SubResource( 1 )
+refill_seconds_per_kill = 0.1

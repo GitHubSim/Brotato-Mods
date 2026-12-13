@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/animations/ethtr_animation_tweens.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+spin_style = 1
+turns_long = 3
+turns_short = 1
+rise_height = 14.0
+flash_color = Color( 4, 4, 4, 1 )
+whitening_end = 0.5
+growth = 1.3
+pop_duration = 0.15

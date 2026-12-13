@@ -1,0 +1,39 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/teleportation/ethsg_effet_teleportation.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-SuperGuerrier/content/characters/super_guerrier/ethsg_teleportation.wav" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "ETHSG_TELEPORTATION"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+color = Color( 1, 1, 1, 0 )
+cooldown = 1.0
+min_distance = 250.0
+max_distance = 450.0
+candidates = 10
+wall_distance = 200.0
+wall_penalty = 150.0
+danger_distance = 120.0
+arena_margin = 60.0
+sound = ExtResource( 2 )
+sound_volume = 0.0
+pitch_variation = 0.1
+volume_variation = 2.0
+base_color = Color( 0, 0, 0, 1 )
+streak_count = 8
+streak_min_length = 25.0
+streak_max_length = 75.0
+streak_min_width = 1.5
+streak_max_width = 3.5
+streak_move_distance = 20.0
+streak_spread = Vector2( 22, 30 )
+white_core = true
+vanish_time = 0.28
+appear_time = 0.2
+hidden_time = 0.3

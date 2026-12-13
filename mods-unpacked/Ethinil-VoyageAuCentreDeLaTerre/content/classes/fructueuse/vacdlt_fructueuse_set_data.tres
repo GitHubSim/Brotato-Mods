@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=12 format=2]
+
+[ext_resource path="res://items/sets/set_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/2/vacdlt_fructueuse_2_effet_1.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/2/vacdlt_fructueuse_2_effet_2.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/3/vacdlt_fructueuse_3_effet_1.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/3/vacdlt_fructueuse_3_effet_2.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/4/vacdlt_fructueuse_4_effet_1.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/4/vacdlt_fructueuse_4_effet_2.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/5/vacdlt_fructueuse_5_effet_1.tres" type="Resource" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/5/vacdlt_fructueuse_5_effet_2.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/6/vacdlt_fructueuse_6_effet_1.tres" type="Resource" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/6/vacdlt_fructueuse_6_effet_2.tres" type="Resource" id=11]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "set_vacdlt_fructueuse"
+name = "WEAPON_CLASS_VACDLT_FRUCTUEUSE"
+set_bonuses = [ [ ExtResource( 2 ), ExtResource( 3 ) ], [ ExtResource( 4 ), ExtResource( 5 ) ], [ ExtResource( 6 ), ExtResource( 7 ) ], [ ExtResource( 8 ), ExtResource( 9 ) ], [ ExtResource( 10 ), ExtResource( 11 ) ] ]

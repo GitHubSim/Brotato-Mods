@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+
+[deps]
+
+files=[ "res://mods-unpacked/Ethinil-SuperGuerrier/translations/sg.en.translation", "res://mods-unpacked/Ethinil-SuperGuerrier/translations/sg.fr.translation" ]
+
+source_file="res://mods-unpacked/Ethinil-SuperGuerrier/translations/sg.csv"
+dest_files=[ "res://mods-unpacked/Ethinil-SuperGuerrier/translations/sg.en.translation", "res://mods-unpacked/Ethinil-SuperGuerrier/translations/sg.fr.translation" ]
+
+[params]
+
+compress=true
+delimiter=0

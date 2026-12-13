@@ -1,0 +1,38 @@
+[gd_resource type="Resource" load_steps=10 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/aura/ethtr_aura.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_flammes_derriere.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_flammes_derriere_coeur.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_flammes_devant.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_flammes_devant_coeur.png" type="Texture" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_flammeches.png" type="Texture" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_onde.png" type="Texture" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_eclairs.png" type="Texture" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/presets/aura/ethtr_aura_eclairs_coeur.png" type="Texture" id=9]
+
+[resource]
+script = ExtResource( 1 )
+flames = true
+sparks = true
+wave = true
+lightning = true
+base_color = Color( 0.92, 0.94, 1, 1 )
+follow_tier_color = true
+visible_when = 0
+grow_with_gauge = true
+min_intensity = 0.2
+min_scale = 0.85
+fade_speed = 4.0
+opacity = 0.7
+frames = 8
+fps = 11.0
+offset = Vector2( 0, -10 )
+size = 1.0
+flames_behind = ExtResource( 2 )
+flames_behind_core = ExtResource( 3 )
+flames_front = ExtResource( 4 )
+flames_front_core = ExtResource( 5 )
+sparks_image = ExtResource( 6 )
+wave_image = ExtResource( 7 )
+lightning_image = ExtResource( 8 )
+lightning_core = ExtResource( 9 )

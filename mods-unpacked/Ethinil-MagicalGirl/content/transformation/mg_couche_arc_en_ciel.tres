@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/couches/ethtr_couche_eventail.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/transformation/mg_arc_en_ciel.png" type="Texture" id=2]
+
+[resource]
+script = ExtResource( 1 )
+z_index = 11
+texture = ExtResource( 2 )
+length = 560.0
+offset = Vector2( 0, 35 )
+growth_end = 0.3
+wave_amount = 0.05
+wave_speed = 1.7
+glow = 0.9
+opacity = 0.95
+fade_in = 0.15
+fade_out = 0.2

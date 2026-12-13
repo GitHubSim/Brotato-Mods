@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/ethtr_palier.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/transformation/berserker_fatigue_duree.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/characters/berserker/transformation/berserker_fatigue_stats.tres" type="Resource" id=3]
+
+[resource]
+script = ExtResource( 1 )
+tier_name = "fatigue"
+color = Color( 0.55, 0.55, 0.6, 1 )
+trigger = null
+form_effects = [ ExtResource( 3 ) ]
+face = [  ]
+cinematic = null
+return_trigger = ExtResource( 2 )
+then_tier = 0
+keep_between_waves = false

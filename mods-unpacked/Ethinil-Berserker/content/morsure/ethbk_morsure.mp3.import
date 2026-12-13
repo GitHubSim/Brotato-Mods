@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/ethbk_morsure.mp3-5782819d23e0677b53258177b2771e49.mp3str"
+
+[deps]
+
+source_file="res://mods-unpacked/Ethinil-Berserker/content/morsure/ethbk_morsure.mp3"
+dest_files=[ "res://.import/ethbk_morsure.mp3-5782819d23e0677b53258177b2771e49.mp3str" ]
+
+[params]
+
+loop=false
+loop_offset=0

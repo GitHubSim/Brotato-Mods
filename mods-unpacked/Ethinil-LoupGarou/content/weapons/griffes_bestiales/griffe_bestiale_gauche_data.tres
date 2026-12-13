@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/weapons/griffes_bestiales/griffe_bestiale_gauche.tscn" type="PackedScene" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/weapons/griffes_bestiales/griffe_bestiale_stats.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/weapons/griffes_bestiales/ethlg_griffe_gauche_icone.png" type="Texture" id=4]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ethlg_griffe_bestiale_gauche"
+unlocked_by_default = false
+can_be_looted = false
+icon = ExtResource( 4 )
+name = "WEAPON_ETHLG_GRIFFE_GAUCHE"
+tier = 0
+value = 0
+effects = [  ]
+tracking_text = ""
+is_lockable = false
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+weapon_id = "weapon_ethlg_griffe_bestiale"
+type = 0
+sets = [  ]
+scene = ExtResource( 2 )
+stats = ExtResource( 3 )

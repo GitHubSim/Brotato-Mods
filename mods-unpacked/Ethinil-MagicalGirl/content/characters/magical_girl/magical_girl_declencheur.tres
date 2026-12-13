@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Transformations/content/declencheurs/ethtr_declencheur_moment_vague.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/characters/magical_girl/magical_girl_avance_selon_stat.tres" type="Resource" id=2]
+
+[resource]
+script = ExtResource( 1 )
+moment = 0.5
+seconds_earlier_by_stat = ExtResource( 2 )
+earliest_second = 5.0
