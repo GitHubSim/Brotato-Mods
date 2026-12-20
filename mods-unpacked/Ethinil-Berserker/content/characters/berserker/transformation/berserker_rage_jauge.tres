@@ -7,14 +7,19 @@
 script = ExtResource( 2 )
 stat = "stat_crit_chance"
 value_at_0 = 40.0
-value_at_100 = 80.0
+value_at_100 = 120.0
 step = 25.0
+use_limits = true
+min_value = 40.0
+max_value = 100.0
 
 [resource]
 script = ExtResource( 1 )
 mode = 0
 kills_to_fill = 40
 elite_kill_value = 10
+use_enemy_value = true
+max_enemy_value = 3
 decay_delay = 2.0
 decay_per_second = 0.05
 keep_between_waves = false

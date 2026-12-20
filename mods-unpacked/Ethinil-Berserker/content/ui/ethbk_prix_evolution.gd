@@ -62,6 +62,22 @@ static func maj(l: Label, e: Dictionary) -> void:
 const TAILLE_MIN = 14   # en dessous, le texte devient illisible
 
 
+# La largeur VRAIMENT visible à droite de « gauche ». Le cadre (le contenu
+# d'une zone qui défile) peut être plus large que ce qu'on voit : la zone
+# qui défile (ScrollContainer), ou un parent qui coupe ce qui dépasse
+# (Clip Content), cache le reste. On prend le bord droit le plus à gauche
+# parmi ces parents. (Unity : un RectMask2D sur la ScrollView.)
+static func largeur_visible(cadre: Control, gauche: float) -> float:
+	var droite = cadre.get_global_rect().end.x
+	var p = cadre.get_parent()
+	while p != null:
+		if p is Control and (p is ScrollContainer or p.rect_clip_content):
+			droite = min(droite, p.get_global_rect().end.x)
+		p = p.get_parent()
+	# Un petit écart, pour ne pas coller au bord
+	return droite - 6.0 - (cadre.rect_global_position.x + gauche)
+
+
 # Une copie de la police à la bonne taille, posée sur le Label. Gardée tant
 # que la taille ne change pas (pas de nouvelle copie à chaque mise à jour).
 static func police_de_taille(l: Label, taille: int) -> Font:

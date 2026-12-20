@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/ethbk_effet_classe_ajoutee.gd" type="Script" id=1]
+[ext_resource path="res://items/sets/blade/blade_set_data.tres" type="Resource" id=2]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "EFFECT_ETHBK_CLASSE_AJOUTEE"
+value = 0
+custom_key = ""
+storage_method = 0
+effect_sign = 2
+custom_args = [  ]
+classe = ExtResource( 2 )

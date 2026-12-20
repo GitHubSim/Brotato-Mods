@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=21 format=2]
+[gd_resource type="Resource" load_steps=22 format=2]
 
 [ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
 [ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_soulreaver_2_icon.png" type="Texture" id=2]
@@ -10,9 +10,7 @@
 [ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/2/ethbk_soulreaver_2_silex_fantome.tres" type="Resource" id=23]
 [ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_soulreaver_lore.tres" type="Resource" id=7]
 [ext_resource path="res://items/sets/blade/blade_set_data.tres" type="Resource" id=10]
-[ext_resource path="res://items/sets/blunt/blunt_set_data.tres" type="Resource" id=11]
 [ext_resource path="res://items/sets/ethereal/ethereal_set_data.tres" type="Resource" id=12]
-[ext_resource path="res://items/sets/explosive/explosive_set_data.tres" type="Resource" id=13]
 [ext_resource path="res://items/sets/fire/fire_set_data.tres" type="Resource" id=14]
 [ext_resource path="res://items/sets/heavy/heavy_set_data.tres" type="Resource" id=15]
 [ext_resource path="res://items/sets/legendary/legendary_set_data.tres" type="Resource" id=16]
@@ -20,6 +18,9 @@
 [ext_resource path="res://items/sets/musical/musical_set_data.tres" type="Resource" id=18]
 [ext_resource path="res://items/sets/precise/precise_set_data.tres" type="Resource" id=19]
 [ext_resource path="res://items/sets/primitive/primitive_set_data.tres" type="Resource" id=20]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_soulreaver_non_meca.tres" type="Resource" id=8]
+[ext_resource path="res://items/sets/blunt/blunt_set_data.tres" type="Resource" id=24]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/2/ethbk_soulreaver_2_armure.tres" type="Resource" id=25]
 
 [resource]
 script = ExtResource( 1 )
@@ -30,7 +31,7 @@ icon = ExtResource( 2 )
 name = "WEAPON_ETHBK_SOULREAVER"
 tier = 1
 value = 60
-effects = [ ExtResource( 21 ), ExtResource( 6 ), ExtResource( 23 ), ExtResource( 5 ), ExtResource( 7 ) ]
+effects = [ ExtResource( 21 ), ExtResource( 6 ), ExtResource( 23 ), ExtResource( 25 ), ExtResource( 5 ), ExtResource( 8 ), ExtResource( 7 ) ]
 tracking_text = ""
 is_lockable = true
 unlock_codex_descr_after_get_it = 1
@@ -40,6 +41,6 @@ is_meca = false
 is_mutant = false
 weapon_id = "weapon_ethbk_soulreaver"
 type = 0
-sets = [ ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ), ExtResource( 17 ), ExtResource( 18 ), ExtResource( 19 ), ExtResource( 20 ) ]
+sets = [ ExtResource( 10 ), ExtResource( 24 ), ExtResource( 12 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ), ExtResource( 17 ), ExtResource( 18 ), ExtResource( 19 ), ExtResource( 20 ) ]
 scene = ExtResource( 3 )
 stats = ExtResource( 4 )

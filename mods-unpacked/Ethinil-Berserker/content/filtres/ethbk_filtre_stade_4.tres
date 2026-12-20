@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/ethin_filtre.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+filter = 5
+filter_strength = 1.0
+tint_color = Color( 1, 0.55, 0.55, 1 )
+blood = 1.0

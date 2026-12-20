@@ -65,6 +65,8 @@ func _ready() -> void:
 	# 2) Le bouton
 	ethbk_bouton = load(ETHBK_SCENE_BOUTON).instance()
 	ethbk_bouton.text_key = "ETHBK_EVOLUTION"
+	# Il pulse dès qu'on peut évoluer (assez d'âmes, ou en complétant)
+	ethbk_bouton.pulse_when_enabled = true
 	# ScrollSizeContainer est un simple Control : ses enfants se placent
 	# librement (pas de rangement automatique comme dans un Container)
 	zone._scroll_size_container.add_child(ethbk_bouton)
@@ -125,7 +127,7 @@ func ethbk_placer_bouton() -> void:
 		var origine = cadre.rect_global_position
 		gauche = r.position.x - origine.x + r.size.x + ecart
 		centre_y = r.position.y - origine.y + r.size.y / 2.0
-	var largeur = cadre.rect_size.x - gauche
+	var largeur = ETHBK_PRIX.largeur_visible(cadre, gauche)
 	if largeur <= 0:
 		return
 	# Le bouton et son prix, l'un sous l'autre (content/ui/ethbk_prix_evolution.gd)

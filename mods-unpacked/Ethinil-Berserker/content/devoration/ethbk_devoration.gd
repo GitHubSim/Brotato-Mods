@@ -26,7 +26,8 @@ extends Node2D
 #  l'a déjà réduite à presque rien, et l'ennemi n'est pas encore rangé dans
 #  la réserve (le jeu le réutilise à 1 s) : il ne réapparaîtra pas caché.
 #
-#  Stade 5 (hache apaisée) : les éclats sont dorés, comme des âmes libérées.
+#  Stade 5 (hache apaisée) : les éclats et l'éclair de la hache sont dorés,
+#  comme des âmes libérées.
 # =============================================================================
 
 const ETHBK_EVOLUTION = preload("res://mods-unpacked/Ethinil-Berserker/content/ethbk_evolution.gd")
@@ -183,7 +184,11 @@ func _process(delta: float) -> void:
 		_lueurs[ref] = max(0.0, _lueurs[ref] - delta * 3.0)
 		if arme != null and is_instance_valid(arme):
 			var l = _lueurs[ref]
-			arme.sprite.self_modulate = Color(1.0 + l, 1.0 + l * 0.4, 1.0 + l * 0.3)
+			# Stade 5 (apaisée) : éclair doré ; avant : éclair rouge-orangé
+			if ETHBK_EVOLUTION.etat(arme.player_index).dernier:
+				arme.sprite.self_modulate = Color(1.0 + l, 1.0 + l * 0.85, 1.0 + l * 0.35)
+			else:
+				arme.sprite.self_modulate = Color(1.0 + l, 1.0 + l * 0.4, 1.0 + l * 0.3)
 		if _lueurs[ref] <= 0.0:
 			_lueurs.erase(ref)
 	update()

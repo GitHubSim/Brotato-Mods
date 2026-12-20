@@ -109,11 +109,14 @@ func afficher(_p: float) -> void:
 	_ames_lave.value = lerp(r.lava_start, r.lava_end, part) if part > 0.0 else 0.0
 	if _ames_mot.text != mot:
 		_ames_mot.text = mot
-	# Le rond : la morsure de fin de vague, calculée comme dans
-	# extensions/main.gd (numéro de la vague + dette des coups mortels)
+	# Le rond : la morsure de fin de vague, calculée EXACTEMENT comme dans
+	# extensions/main.gd : la même fonction (prix_morsure : vague × 1,stade,
+	# arrondi au-dessus) + la dette des coups mortels. Une seule formule,
+	# appelée aux deux endroits : ils ne peuvent plus se contredire.
 	var dette = ""
 	if e.a_hache and not e.dernier:
-		dette = str(RunData.current_wave + ETHBK_EVOLUTION.dette(_player_index))
+		var stade = ETHBK_EVOLUTION.stade(ETHBK_EVOLUTION.hache(_player_index))
+		dette = str(ETHBK_EVOLUTION.prix_morsure(RunData.current_wave, stade) + ETHBK_EVOLUTION.dette(_player_index))
 	if _ames_dette.text != dette:
 		_ames_dette.text = dette
 	# Un coup mortel vient d'être absorbé : la dette a grossi -> pulse

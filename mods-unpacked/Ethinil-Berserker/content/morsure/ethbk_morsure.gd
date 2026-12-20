@@ -298,8 +298,10 @@ func _mordre(v: Dictionary) -> void:
 	if not is_instance_valid(joueur):
 		return
 	var ui = _main._players_ui[v.p]
-	# Dans les données de la partie (comme le prix de l'évolution)
-	RunData.remove_stat(Keys.stat_max_hp_hash, v.prix, v.p)
+	# Dans les données de la partie (comme le prix de l'évolution). v.prix
+	# est en PV Max AFFICHÉS : on retire la part « de base » qui fait perdre
+	# exactement ça, gain de PV Max compris (pv_max_de_base)
+	RunData.remove_stat(Keys.stat_max_hp_hash, ETHBK_EVOLUTION_MORSURE.pv_max_de_base(v.p, v.prix), v.p)
 	# La dette de sang de la vague est payée avec cette morsure
 	ETHBK_EVOLUTION_MORSURE.remettre_dette_a_zero(v.p)
 	# Ce qu'elle a croqué remplit sa jauge d'âmes (pas si la morsure tue)

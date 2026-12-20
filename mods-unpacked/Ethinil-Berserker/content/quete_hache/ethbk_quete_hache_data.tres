@@ -42,5 +42,6 @@ excluded_characters = [ "character_arms_dealer", "character_druid", "character_c
 owner_characters = [ "character_ethbk_berserker" ]
 required_weapon = 1
 skip_weapon_selection = true
+epic = true
 completed_icon = null
 conditions = [ ExtResource( 7 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 10 ), ExtResource( 17 ) ]

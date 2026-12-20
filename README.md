@@ -16,12 +16,7 @@ All mods require the **Abyssal Terrors** and **Primal Dread** DLCs, and all char
 | [Super Warrior](mods-unpacked/Ethinil-SuperGuerrier) | A bare-handed fighter who powers up by standing still | Transformations, BTS | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855875452) |
 | [Magical Girl](mods-unpacked/Ethinil-MagicalGirl) | An elemental character who transforms mid-wave, with her partner the Scarlet Rose | Transformations, BTS | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855917541) |
 | [Journey to the Center of the Earth](mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre) | Early preview of an underground expansion: the Miner, the Pilot and his drones, the epic quest 8R0-DR1LL (a mining mecha to repair), the Pickaxe and more | Quests, BTS | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3843802839) |
-
-### Work in progress
-
-| Mod | What it is |
-|---|---|
-| [Berserker](mods-unpacked/Ethinil-Berserker) | A character fueled by rage and a soul-eating axe |
+| [Berserker](mods-unpacked/Ethinil-Berserker) | A melee character who flies into rage, and the epic quest Demon Axe: a cursed axe that feeds on souls | Transformations, Quests, Interlude, BTS | *coming soon* |
 
 ## For players
 

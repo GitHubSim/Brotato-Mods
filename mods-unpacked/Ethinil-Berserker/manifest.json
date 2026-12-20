@@ -2,12 +2,13 @@
 	"name": "Berserker",
 	"namespace": "Ethinil",
 	"version_number": "0.1.0",
-	"description": "[EN] Berserker - work in progress. [FR] Berserker - en cours de développement.",
+	"description": "[EN] Berserker: a melee character who flies into a rage by killing enemies, then collapses from exhaustion. With the epic quest Demon Axe (any compatible character can take it), wield the Soulreaver, a cursed axe that feeds on souls, evolves over 5 stages and takes its due in Max HP at the end of every wave. Also: the Cursed Medallion. Requires the Abyssal Terrors and Primal Dread DLCs, Transformations, Quests, Interlude and Brotato Tweak Suite. [FR] Berserker : un personnage de mêlée qui entre en rage en tuant des ennemis, puis s'effondre d'épuisement. Avec la quête épique Hache-démon (tout personnage compatible peut la prendre), maniez la Faucheuse d'âmes, une hache maudite qui se nourrit d'âmes, évolue sur 5 stades et se paie en PV Max à chaque fin de vague. Aussi : le Médaillon maudit. Nécessite les DLC Abyssal Terrors et Primal Dread, Transformations, Quests, Interlude et Brotato Tweak Suite.",
 	"website_url": "",
 	"dependencies": [
 		"Ethinil-Transformations",
 		"Ethinil-BrotatoTweakSuite",
-		"Ethinil-Quests"
+		"Ethinil-Quests",
+		"Ethinil-Interlude"
 	],
 	"extra": {
 		"godot": {
@@ -24,7 +25,9 @@
 			"incompatibilities": [],
 			"load_before": [],
 			"tags": [
-				"Characters"
+				"Characters",
+				"Weapons",
+				"Items"
 			],
 			"config_schema": {},
 			"description_rich": "",

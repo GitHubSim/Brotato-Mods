@@ -9,8 +9,8 @@ ETHBK_SOULREAVER_LORE,"[quote]“Forged in the depths of hell, this demon axe ho
 ETHBK_BERSERKER_QUOTE,[quote]“[tornade][tremble]FeEeEeEd MeEeEeE!!![/tremble][/tornade]”[/quote],[quote]« [tornade][tremble]NoUrRiIiIiS-mOiIiIi !!![/tremble][/tornade] »[/quote]
 ETHBK_CURSED,[c=curse]Cursed[/c],[c=curse]Maudite[/c]
 EFFECT_ETHBK_STARTING_WEAPON,"[c=berserker]Chosen:[/c] You start with the Soulreaver, the Insatiable.","[c=berserker]Élu :[/c] Vous commencez avec la Faucheuse d'âmes, l'Insatiable."
-EFFECT_ETHBK_PACT,"[c=berserker]Pact:[/c] The demon axe lends you its life essence: the [tr=TIER_LEGENDARY] class does not reduce your [tr=STAT_MAX_HP]. It collects its debt in [tr=STAT_MAX_HP] at the end of each wave, with ever heavier interest. Moreover, no enemy can kill you: only it has that right. Every blow that would be lethal is added to its debt.","[c=berserker]Pacte :[/c] La hache-démon vous prête son essence vitale : la classe [tr=TIER_LEGENDARY] ne réduit pas vos [tr=STAT_MAX_HP]. Elle prélève sa dette en [tr=STAT_MAX_HP] à la fin de chaque vague, avec des intérêts de plus en plus lourds. De plus, aucun ennemi ne peut vous tuer, seule elle en a le droit. Chaque coup qui vous serait mortel s'ajoute à sa dette."
-EFFECT_ETHBK_INSATIABLE,"[c=berserker]Insatiable:[/c] It claims your [tr=STAT_LIFESTEAL] and devours the souls of the enemies it slays: the greater your [tr=STAT_LIFESTEAL], the more it feasts.","[c=berserker]Insatiable :[/c] Elle s'approprie votre [tr=STAT_LIFESTEAL] et dévore l'âme des ennemis qu'elle abat : plus votre [tr=STAT_LIFESTEAL] est grand, plus elle s'en repaît."
+EFFECT_ETHBK_PACT,"[c=berserker]Pact:[/c] The axe lends you its life: the [tr=TIER_LEGENDARY] class does not reduce your [tr=STAT_MAX_HP], and no enemy can kill you: every lethal blow is added to its debt. At the end of each wave, it takes its due in [tr=STAT_MAX_HP], with interest (1 [tr=STAT_MAX_HP] = 1 soul).","[c=berserker]Pacte :[/c] La hache vous prête sa vie : la classe [tr=TIER_LEGENDARY] ne réduit pas vos [tr=STAT_MAX_HP], et aucun ennemi ne peut vous tuer : chaque coup mortel s'ajoute à sa dette. À chaque fin de vague, elle se paie en [tr=STAT_MAX_HP], avec intérêts (1 [tr=STAT_MAX_HP] = 1 âme)."
+EFFECT_ETHBK_INSATIABLE,"[c=berserker]Insatiable:[/c] Your [tr=STAT_LIFESTEAL] no longer heals you. Instead, each enemy killed by the axe has that chance to give it 1 soul (10% [tr=STAT_LIFESTEAL] = 10% chance per enemy killed).","[c=berserker]Insatiable :[/c] Votre [tr=STAT_LIFESTEAL] ne vous soigne plus. À la place, chaque ennemi tué par la hache a autant de chances de lui donner 1 âme (10 % de [tr=STAT_LIFESTEAL] = 10 % de chances par ennemi tué)."
 ETHBK_EVOLUTION_TITLE,Feed the demon axe,Nourrir la hache-démon
 ETHBK_EVOLUTION_SOULS,Souls absorbed: {0} / {1},Âmes absorbées : {0} / {1}
 ETHBK_EVOLUTION_COST,{0} {3},{0} {3}
@@ -20,7 +20,7 @@ ETHBK_INSATIABLE,INSATIABLE,INSATIABLE
 ETHBK_SOULREAVER_INSATIABLE,[c=berserker]Insatiable:[/c] The demon axe craves souls.,[c=berserker]Insatiable :[/c] La hache-démon réclame des âmes.
 ETHBK_SOULREAVER_APAISEE,"[quote]“Sated, the demon axe slumbers and leaves you be… for now.”[/quote]","[quote]« Repue, la hache-démon sommeille et vous laisse tranquille… pour l'instant. »[/quote]"
 EFFECT_ETHBK_SATED,"[c=berserker]Sated:[/c] Once appeased, its curse is lifted: no more interest, and your [tr=STAT_LIFESTEAL] is yours again.","[c=berserker]Repue :[/c] Une fois apaisée, sa malédiction se lève : plus d'intérêts, et votre [tr=STAT_LIFESTEAL] vous revient."
-EFFECT_ETHBK_FATIGUE,"[c=berserker]Fatigue:[/c] When your rage subsides, exhaustion overwhelms you: [color=red]-10[/color] [tr=STAT_SPEED], [color=red]-20[/color] [tr=STAT_ATTACK_SPEED], [color=red]-20[/color] [tr=STAT_DODGE] and [color=red]-10[/color] [tr=STAT_ARMOR]. Your rage gauge stays locked until you catch your breath.","[c=berserker]Fatigue :[/c] Quand votre rage retombe, l'épuisement vous terrasse : [color=red]-10[/color] [tr=STAT_SPEED], [color=red]-20[/color] [tr=STAT_ATTACK_SPEED], [color=red]-20[/color] [tr=STAT_DODGE] et [color=red]-10[/color] [tr=STAT_ARMOR]. Votre jauge de rage reste bloquée tant que vous n'avez pas repris votre souffle."
+EFFECT_ETHBK_FATIGUE,"[c=berserker]Fatigue:[/c] When your rage subsides, exhaustion overwhelms you: [color=red]-10[/color] [tr=STAT_SPEED], [color=red]-20[/color] [tr=STAT_ATTACK_SPEED], [color=red]-20[/color] [tr=STAT_DODGE] and [color=red]-5[/color] [tr=STAT_ARMOR]. Your rage gauge stays locked until you catch your breath.","[c=berserker]Fatigue :[/c] Quand votre rage retombe, l'épuisement vous terrasse : [color=red]-10[/color] [tr=STAT_SPEED], [color=red]-20[/color] [tr=STAT_ATTACK_SPEED], [color=red]-20[/color] [tr=STAT_DODGE] et [color=red]-5[/color] [tr=STAT_ARMOR]. Votre jauge de rage reste bloquée tant que vous n'avez pas repris votre souffle."
 WEAPON_ETHBK_SOULREAVER_1,Soulreaver,Faucheuse d'âmes
 EFFECT_ETHBK_CURSED_START,You start with {0} cursed {1},Vous commencez avec {0} {1} maudite
 ITEM_ETHBK_MEDAILLON_MAUDIT,Cursed Medallion,Médaillon maudit
@@ -28,6 +28,7 @@ ETHBK_EVOLUTION_COMPLETE,Complete,Compléter
 ETHBK_EVOLUTION_BLOCKED,Not enough {0}: the next bite would kill you.,Pas assez de {0} : la prochaine morsure vous tuerait.
 ETHBK_EVOLUTION_SOULS_TITLE,Souls absorbed:,Âmes absorbées :
 ETHBK_EVOLUTION_RISK,At your own risk...,À vos risques et périls...
+ETHBK_EVOLUTION_HP_LEFT,"If you evolve now, you will start the next wave with {0} {1}.","Si vous évoluez maintenant, vous commencerez la prochaine vague avec {0} {1}."
 ETHBK_EVOLUTION_COST_COMPLETE,{0} {1} + {2} {1} for the missing souls,{0} {1} + {2} {1} pour les âmes manquantes
 ETHBK_EVOLUTION_COST_SOULS,{0} {1} − {2} extra souls = {3} {1},{0} {1} − {2} âmes en trop = {3} {1}
 ETHBK_EVOLUTION_FREE,free,gratuit
@@ -36,6 +37,29 @@ ETHBK_SOULREAVER_ESSENCE,"[c=berserker]Borrowed essence:[/c] The [tr=TIER_LEGEND
 EFFECT_ETHBK_START_TEXT,You start with the cursed Soulreaver.,Vous commencez avec la Faucheuse d'âmes maudite.
 ETHBK_QUEST_AXE,Demon Axe,Hache-démon
 ETHBK_QUEST_OBJECTIVE,Appease the Soulreaver.,Apaisez la Faucheuse d'âmes.
-ETHBK_QUEST_REWARD,The curse is lifted and your fate is yours once more.,La malédiction est levée et votre destin vous appartient à nouveau.
+ETHBK_QUEST_REWARD,"The curse is lifted: your [tr=STAT_LIFESTEAL] heals you again, and your fate is yours once more.","La malédiction est levée : votre [tr=STAT_LIFESTEAL] vous soigne à nouveau, et votre destin vous appartient."
 ETHBK_EVOLUTION_COST_DETAIL_MISSING,({0} base + {1} missing),({0} fixes + {1} manquants)
 ETHBK_EVOLUTION_COST_DETAIL_EXTRA,({0} base − {1} extra souls),({0} fixes − {1} âmes en trop)
+EFFECT_ETHBK_ARMES_ANIMEES,"You can't equip weapons whose strike follows an animation ([tr=WEAPON_FLAIL], [tr=WEAPON_WHIP]…)","Vous ne pouvez pas équiper d'armes dont la frappe suit une animation ([tr=WEAPON_FLAIL], [tr=WEAPON_WHIP]…)"
+EFFECT_ETHBK_STAT_FIGEE,"Your {1} is locked at {0}: items can't change it","Votre {1} est figée à {0} : les objets ne la changent pas"
+EFFECT_ETHBK_STAT_FIGEE_PAR_VAGUE,"Your {1} is locked: {2} per wave (currently {0}). Items can't change it","Votre {1} est figée : {2} par vague (actuellement {0}). Les objets ne la changent pas"
+EFFECT_ETHBK_GAIN_PAR_VAGUE,"{2} modifications are increased by {0}% per wave (currently +{1}%)","Les modifications de {2} sont augmentées de {0} % par vague (actuellement +{1} %)"
+EFFECT_ETHBK_CLASSE_AJOUTEE,"All your weapons also belong to the {0} class","Toutes vos armes font aussi partie de la classe {0}"
+EFFECT_ETHBK_STAT_PAR_VAGUE,"+{0} {2} per wave (currently +{1})","+{0} {2} par vague (actuellement +{1})"
+ETHBK_NOT_MECHANIZABLE,Cannot be mechanized.,Ne peut pas être mécanisée.
+ETHBK_MECHANIZABLE,Can be mechanized.,Peut être mécanisée.
+ETHBK_INTRO_N1,"A barely audible whisper draws you through the ruins.","Un murmure, à peine audible, vous attire à travers les ruines."
+ETHBK_INTRO_N2,"On a pile of bones lies a strange axe. A red glow throbs in its blade, like a heartbeat.","Sur un tas d'ossements repose une étrange hache. Une lueur rouge bat au cœur de sa lame, comme un pouls."
+ETHBK_INTRO_D1,"Who could have left behind a weapon of such quality?","Qui a bien pu abandonner une arme d'une telle qualité ?"
+ETHBK_INTRO_N3,"Without a second thought, you grab it with both hands.","Sans hésiter, vous la saisissez à deux mains."
+ETHBK_INTRO_D2,"[tornade][tremble]At last… A new bearer![/tremble][/tornade]","[tornade][tremble]Enfin… Un nouveau porteur ![/tremble][/tornade]"
+ETHBK_INTRO_D3,"A talking axe?!","Une hache qui parle ?!"
+ETHBK_INTRO_D4,"[tornade][tremble]Kneel before me, mortal![/tremble][/tornade]","[tornade][tremble]Ploie devant moi, mortel ![/tremble][/tornade]"
+ETHBK_INTRO_D5,"I bow to no one!","Je ne me soumets à personne !"
+ETHBK_INTRO_N4,"Reddish veins crawl up your arms. Letting go is impossible.","Des veines rougeâtres remontent le long de vos bras. Impossible de lâcher prise."
+ETHBK_INTRO_D6,"Let go of me!","Lâche-moi !"
+ETHBK_INTRO_N5,"You fall to your knees.","Vous tombez à genoux."
+ETHBK_INTRO_D7,"[tornade][tremble]From now on, YOU shall be my weapon.[/tremble][/tornade]","[tornade][tremble]Désormais, TU seras mon arme.[/tremble][/tornade]"
+ETHBK_INTRO_D8,"… Whom must I slaughter, master?","… Qui dois-je massacrer, maître ?"
+ETHBK_INTRO_D9,"[tornade][tremble]Everything. Absolutely everything. Leave nothing alive![/tremble][/tornade]","[tornade][tremble]Tout. Absolument tout. Ne laisse rien en vie ![/tremble][/tornade]"
+ETHBK_INTRO_D10,"[tornade][tremble]FeEeEeEd MeEeEeE!!![/tremble][/tornade]","[tornade][tremble]NoUrRiIiIiS-mOiIiIi !!![/tremble][/tornade]"

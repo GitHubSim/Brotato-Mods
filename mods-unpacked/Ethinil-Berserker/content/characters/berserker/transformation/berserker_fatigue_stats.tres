@@ -6,5 +6,5 @@
 script = ExtResource( 1 )
 human_form_stats = [  ]
 human_form_values = [  ]
-transformed_stats = [ "stat_speed", "stat_attack_speed", "stat_dodge", "stat_armor" ]
-transformed_values = [ -10, -20, -20, -10 ]
+transformed_stats = [ "stat_speed", "stat_attack_speed", "stat_dodge", "ethbk_stat_figee_ajustement" ]
+transformed_values = [ -10, -20, -20, -5 ]

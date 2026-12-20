@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/ethbk_effet_stat_figee.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = "gain_stat_armor"
+text_key = "EFFECT_ETHBK_STAT_FIGEE_PAR_VAGUE"
+value = -100
+custom_key = ""
+storage_method = 0
+effect_sign = 3
+custom_args = [  ]
+stat_figee = "stat_armor"
+valeur_figee = 0
+par_vague = -1
+ajustement = "ethbk_stat_figee_ajustement"

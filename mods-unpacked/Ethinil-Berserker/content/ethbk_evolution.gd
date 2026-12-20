@@ -33,14 +33,14 @@ const STADES = [
 # 238 / 406, arrondis à la dizaine (nombres ronds, choix d'Ethinil).
 # Visée : stades 2, 3, 4, 5 vers les vagues 6, 10, 14, 18 (mesuré : 8 âmes
 # fin vague 3, 29 fin vague 5, avec 10 % de vol de vie).
-const SEUILS_AMES = [40, 140, 270, 460]   # 28/11 midi : chaque écart +20 après le T2 (avant 40 / 120 / 230 / 400 : T5 dès la vague 12)
+const SEUILS_AMES = [66, 166, 1066, 2066]   # 19/12 soir : 66 / 166 / 1066 / 2066 (avant 66 / 166 / 666 / 1666 : T5 dès la vague 17). 28/11 : 40 / 140 / 270 / 460
 # VERSION DE TEST : tant que c'est vrai, l'évolution est possible même sans
 # assez d'âmes (le bouton affiche « 12 / 50 » mais reste utilisable), pour
 # tester les stades. Mettre à false pour exiger les âmes.
 const TEST_SANS_AMES = false
 # Prix de l'évolution en PV max, payé comptant (indice = stade actuel - 1).
 # VALEURS DE TEST, à équilibrer.
-const PRIX_PV_MAX = [20, 30, 40, 50]   # 27/11 : 20 / 30 / 40 / 50 (avant 10 / 20 / 30 / 40)
+const PRIX_PV_MAX = [26, 36, 56, 66]   # 19/12 : 26 / 36 / 56 / 66 (avant 20 / 30 / 40 / 50)
 
 # MALÉDICTION (27/11) : la hache-démon est une VRAIE arme maudite du DLC
 # du stade 1 au stade 4, et elle est APAISÉE au stade 5 (plus maudite :
@@ -234,8 +234,8 @@ static func etat(player_index: int) -> Dictionary:
 	e.paye_ames = int(min(e.surplus, e.prix))
 	e.total = e.prix - e.paye_ames + e.manque
 	# Dans la boutique après la vague N, la prochaine vague est N + 1 et la
-	# morsure prend le numéro de la vague (extensions/main.gd)
-	e.prochaine = 0 if s + 1 >= STADE_APAISE else RunData.current_wave + 1
+	# morsure se calcule avec le stade APRÈS l'évolution (extensions/main.gd)
+	e.prochaine = prix_morsure(RunData.current_wave + 1, s + 1)
 	var pv = RunData.get_player_max_health(player_index)
 	e.mortel = e.total >= pv
 	# 28/11 : plus de « prudence » (la prochaine morsure n'est plus comptée) :
@@ -251,6 +251,41 @@ static func texte(e: Dictionary) -> String:
 	if e.pret or e.dernier:
 		return TranslationServer.translate("ETHBK_EVOLUTION")
 	return str(e.ames) + " / " + str(e.seuil)
+
+
+# CE QU'ON VOIT = CE QU'ON PERD (19/12, choix d'Ethinil).
+# Le jeu calcule les PV Max affichés = PV Max « de base » × le gain de PV Max
+# (RunData.get_stat : effets × get_stat_gain ; le Berserker a +x % de gain
+# par vague). Retirer 161 « de base » avec +50 % de gain fait perdre 241 PV
+# Max affichés : on mangeait le capital ET ses intérêts.
+# On divise donc par le gain : pour perdre 161 affichés, on retire
+# 161 / 1,5 ≈ 107 de base. Sert à la morsure et au prix de l'évolution.
+static func pv_max_de_base(player_index: int, montant: int) -> int:
+	if montant <= 0:
+		return 0
+	var gain = RunData.get_stat_gain(Keys.stat_max_hp_hash, player_index)
+	if gain <= 0.01:
+		return montant
+	return int(max(1, round(montant / gain)))
+
+
+# LA MORSURE de fin de vague (20/12, 6e essai) : vague × un
+# multiplicateur par stade, arrondi au-dessus.
+#   T1 : ×0,75   T2 : ×1   T3 : ×2,25   T4 : ×3   (apaisée : 0)
+# Ex. vague 20 : 15 / 20 / 45 / 60.
+# Essais d'avant : [3, 4, 8, 10] (19/12 soir : T3 ×2, T4 ×2,5), puis
+# [4, 5, 7, 8] (vague 20 : 20 / 25 / 35 / 40), puis
+# vague × (1 + stade/4), vague × stade (trop violent), vague × 1,stade.
+# Les multiplicateurs sont en QUARTS (3 = ×0,75, 4 = ×1…) pour calculer en
+# entiers : arrondi au-dessus de a / 4 = (a + 3) / 4.
+const MORSURE_QUARTS = [3, 4, 9, 12]
+
+
+static func prix_morsure(vague: int, s: int) -> int:
+	if s >= STADE_APAISE or s < 1:
+		return 0
+	var quarts = MORSURE_QUARTS[min(s, MORSURE_QUARTS.size()) - 1]
+	return (vague * quarts + 3) / 4
 
 
 # Remplace la hache du joueur par celle du stade suivant. Même méthode que
@@ -280,11 +315,10 @@ static func evoluer(boutique, player_index: int):
 	# celles qui dépassent le prix restent, pour le stade suivant
 	if e.paye_ames > 0:
 		ajouter_ames(player_index, -e.paye_ames)
-	# STADES[s] = fiche du stade suivant (la liste commence à 0)
-	var fiche = load(DOSSIER + STADES[s])
-	# Stades 2 à 4 : maudite comme une arme du DLC ; stade 5 : apaisée
-	if s + 1 < STADE_APAISE:
-		fiche = maudire(fiche, player_index)
+	# La fiche du stade suivant, maudite avec le MÊME tirage que celui
+	# affiché dans la fenêtre (PV restants)
+	var fiche = fiche_preparee(player_index, s)
+	oublier_fiche_preparee(player_index)
 
 	# 1) Les données de la partie (RunData) : effets et classes recalculés
 	#    par remove_weapon / add_weapon
@@ -298,7 +332,7 @@ static func evoluer(boutique, player_index: int):
 	# (RunData.remove_currency du jeu fait pareil avec hp_shop). Rien si les
 	# âmes en trop ont tout payé.
 	if e.total > 0:
-		RunData.remove_stat(Keys.stat_max_hp_hash, e.total, player_index)
+		RunData.remove_stat(Keys.stat_max_hp_hash, pv_max_de_base(player_index, e.total), player_index)
 
 	# 2) L'affichage de la boutique de CE joueur
 	var elements = boutique._get_gear_container(player_index).weapons_container._elements
@@ -312,6 +346,131 @@ static func evoluer(boutique, player_index: int):
 	if s + 1 == STADE_APAISE:
 		ETHBK_QUETES.accomplir(player_index, boutique)
 	return nouvelle
+
+
+# -----------------------------------------------------------------------------
+#  LA FICHE DU STADE SUIVANT, TIRÉE UNE SEULE FOIS
+#  La malédiction est tirée au hasard (des classes en plus, parfois des PV).
+#  Pour annoncer les PV restants AVANT d'évoluer, la fenêtre a besoin de la
+#  vraie fiche : on la tire une fois, on la garde (méta de RunData), et
+#  evoluer() utilise ensuite la même.
+# -----------------------------------------------------------------------------
+
+const META_FICHES = "ethbk_fiches_preparees"
+
+
+# s = le stade ACTUEL ; STADES[s] = la fiche du suivant (la liste commence à 0)
+static func fiche_preparee(player_index: int, s: int):
+	var t = RunData.get_meta(META_FICHES) if RunData.has_meta(META_FICHES) else {}
+	var deja = t.get(player_index)
+	if deja != null and deja[0] == s:
+		return deja[1]
+	var fiche = load(DOSSIER + STADES[s])
+	# Stades 2 à 4 : maudite comme une arme du DLC ; stade 5 : apaisée
+	if s + 1 < STADE_APAISE:
+		fiche = maudire(fiche, player_index)
+	t[player_index] = [s, fiche]
+	RunData.set_meta(META_FICHES, t)
+	return fiche
+
+
+static func oublier_fiche_preparee(player_index: int) -> void:
+	if RunData.has_meta(META_FICHES):
+		RunData.get_meta(META_FICHES).erase(player_index)
+
+
+# -----------------------------------------------------------------------------
+#  LES PV MAX APRÈS L'ÉVOLUTION, tout compris : le prix, les classes de la
+#  nouvelle hache (et leurs bonus), le prêt de Légendaire, le % de gain de
+#  PV max, nos bonus par vague (comptés pour la PROCHAINE vague)…
+#  Plutôt que de refaire tous les calculs du jeu (et de se tromper), on
+#  ESSAIE pour de vrai : on échange les deux haches dans les données, on
+#  paie, on lit les PV max comme le jeu, puis on remet TOUT comme avant.
+#  Rien n'est affiché entre les deux : tout se passe dans la même image.
+#  (Unity : comme sauvegarder un état, simuler, puis le restaurer.)
+# -----------------------------------------------------------------------------
+
+static func pv_apres_evolution(player_index: int, e: Dictionary) -> int:
+	var i = indice_hache(player_index)
+	var pd = RunData.players_data[player_index]
+	if i < 0:
+		return RunData.get_player_max_health(player_index)
+	var armes = pd.weapons
+	var ancienne = armes[i]
+	var s = stade(ancienne)
+	if s < 1 or s >= STADES.size():
+		return RunData.get_player_max_health(player_index)
+	# Ce que fait add_weapon (extensions/run_data.gd) à la hache
+	var nouvelle = avec_pret_exact(fiche_preparee(player_index, s))
+
+	# 1) La photo de tout ce qui va bouger
+	var effets: Dictionary = pd.effects
+	var photo = _photo(effets)
+	var sets = pd.active_sets.duplicate()
+	var listes = {}
+	for nom in ["active_set_effects", "unique_effects", "additional_weapon_effects", "tier_iv_weapon_effects", "tier_i_weapon_effects"]:
+		listes[nom] = pd.get(nom).duplicate()
+
+	# 2) L'essai : mêmes étapes que remove_weapon + add_weapon du jeu, puis
+	#    le prix (sans les signaux ni les compteurs d'objets)
+	RunData.unapply_item_effects(ancienne, player_index)
+	armes[i] = nouvelle
+	RunData.apply_item_effects(nouvelle, player_index)
+	RunData.update_sets(player_index)
+	RunData.update_item_related_effects(player_index)
+	LinkedStats.reset_player(player_index)
+	effets[Keys.stat_max_hp_hash] -= pv_max_de_base(player_index, e.total)
+	# Au début de la PROCHAINE vague : dans la boutique après la vague N,
+	# current_wave vaut encore N. Les bonus « par vague » (gain de PV max)
+	# auront grimpé d'un cran.
+	var vague = RunData.current_wave
+	RunData.current_wave = vague + 1
+	Utils.reset_stat_cache(player_index)
+	var pv = RunData.get_player_max_health(player_index)
+	RunData.current_wave = vague
+
+	# 3) Tout remettre comme avant
+	armes[i] = ancienne
+	_remettre(effets, photo)
+	pd.active_sets.clear()
+	for cle in sets:
+		pd.active_sets[cle] = sets[cle]
+	for nom in listes:
+		var liste = pd.get(nom)
+		liste.clear()
+		liste.append_array(listes[nom])
+	LinkedStats.reset_player(player_index)
+	Utils.reset_stat_cache(player_index)
+	return pv
+
+
+# Les effets du joueur : un dictionnaire dont certaines valeurs sont des
+# listes ou des dictionnaires, modifiés SUR PLACE par les effets. On garde
+# les originaux (d'autres objets peuvent les tenir) ET une copie profonde de
+# leur contenu, pour les remplir à nouveau à l'identique.
+static func _photo(d: Dictionary) -> Array:
+	return [d.duplicate(), d.duplicate(true)]
+
+
+static func _remettre(d: Dictionary, photo: Array) -> void:
+	var originaux = photo[0]
+	var copies = photo[1]
+	for cle in d.keys():
+		if not originaux.has(cle):
+			d.erase(cle)
+	for cle in originaux:
+		var v = originaux[cle]
+		if v is Array:
+			v.clear()
+			v.append_array(copies[cle])
+			d[cle] = v
+		elif v is Dictionary:
+			v.clear()
+			for k in copies[cle]:
+				v[k] = copies[cle][k]
+			d[cle] = v
+		else:
+			d[cle] = copies[cle]
 
 
 # Maudit une fiche de la hache-démon avec la vraie fonction du DLC, réglages

@@ -1,0 +1,194 @@
+[gd_resource type="Resource" load_steps=40 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/intro/ethbk_intro.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_cinematique.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_dialogue.gd" type="Script" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_replique.gd" type="Script" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_changer_filtre.gd" type="Script" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/filtres/ethbk_filtre_stade_1.tres" type="Resource" id=14]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/intro/ethbk_etape_yeux.gd" type="Script" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/morsure/ethbk_croc_1.png" type="Texture" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/morsure/ethbk_rire.mp3" type="AudioStream" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_fondu.gd" type="Script" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_marche.gd" type="Script" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_toucher.gd" type="Script" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_objet.gd" type="Script" id=12]
+[ext_resource path="res://mods-unpacked/Ethinil-Berserker/content/weapons/soulreaver/ethbk_soulreaver_1_sol.png" type="Texture" id=13]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 12 )
+map_point = Vector2( 0.5, 0.15 )
+image = ExtResource( 13 )
+height = 55.0
+radius = 35.0
+weapon_id = "weapon_ethbk_soulreaver"
+cursed = true
+curse_point = Vector2( 0.82, 0.45 )
+outline_color = Color( 0.85, 0.05, 0.1, 1 )
+pulse_seconds = 1.4
+pulse_color = Color( 1, 0.25, 0.2, 1 )
+
+[sub_resource type="Resource" id=2]
+script = ExtResource( 9 )
+freeze_game = false
+play_with_next = true
+fade = 0
+seconds = 1.5
+
+[sub_resource type="Resource" id=3]
+script = ExtResource( 2 )
+texts = [ "ETHBK_INTRO_N1", "ETHBK_INTRO_N2" ]
+seconds_per_text = 5.0
+
+[sub_resource type="Resource" id=4]
+script = ExtResource( 10 )
+map_point = Vector2( 0.5, 0.15 )
+stop_distance = 100.0
+max_seconds = 8.0
+speed_factor = 0.45
+camera_zoom = 0.0
+camera_seconds = 0.0
+
+[sub_resource type="Resource" id=5]
+script = ExtResource( 4 )
+speaker = 1
+text = "ETHBK_INTRO_D1"
+side = 0
+
+[sub_resource type="Resource" id=6]
+script = ExtResource( 3 )
+lines = [ SubResource( 5 ) ]
+
+[sub_resource type="Resource" id=7]
+script = ExtResource( 2 )
+freeze_game = false
+play_with_next = true
+texts = [ "ETHBK_INTRO_N3" ]
+seconds_per_text = 3.5
+
+[sub_resource type="Resource" id=8]
+script = ExtResource( 10 )
+play_with_next = true
+map_point = Vector2( 0.5, 0.15 )
+stop_distance = 0.0
+
+[sub_resource type="Resource" id=9]
+script = ExtResource( 11 )
+objects = [ SubResource( 1 ) ]
+pick_up = true
+hold_up = false
+
+[sub_resource type="Resource" id=10]
+script = ExtResource( 4 )
+speaker = 2
+custom_name = "WEAPON_ETHBK_SOULREAVER"
+portrait = ExtResource( 7 )
+text = "ETHBK_INTRO_D2"
+side = 1
+name_color = Color( 0.75, 0.02, 0.06, 1 )
+sound = ExtResource( 8 )
+
+[sub_resource type="Resource" id=11]
+script = ExtResource( 4 )
+speaker = 1
+text = "ETHBK_INTRO_D3"
+side = 0
+
+[sub_resource type="Resource" id=12]
+script = ExtResource( 4 )
+speaker = 2
+custom_name = "WEAPON_ETHBK_SOULREAVER"
+portrait = ExtResource( 7 )
+text = "ETHBK_INTRO_D4"
+side = 1
+name_color = Color( 0.75, 0.02, 0.06, 1 )
+
+[sub_resource type="Resource" id=13]
+script = ExtResource( 4 )
+speaker = 1
+text = "ETHBK_INTRO_D5"
+side = 0
+
+[sub_resource type="Resource" id=14]
+script = ExtResource( 3 )
+lines = [ SubResource( 10 ), SubResource( 11 ), SubResource( 12 ), SubResource( 13 ) ]
+
+[sub_resource type="Resource" id=15]
+script = ExtResource( 5 )
+play_with_next = true
+filter = ExtResource( 14 )
+seconds = 4.0
+keep_after_interlude = true
+
+[sub_resource type="Resource" id=16]
+script = ExtResource( 2 )
+texts = [ "ETHBK_INTRO_N4" ]
+seconds_per_text = 5.0
+
+[sub_resource type="Resource" id=17]
+script = ExtResource( 4 )
+speaker = 1
+text = "ETHBK_INTRO_D6"
+side = 0
+
+[sub_resource type="Resource" id=18]
+script = ExtResource( 3 )
+lines = [ SubResource( 17 ) ]
+
+[sub_resource type="Resource" id=19]
+script = ExtResource( 6 )
+play_with_next = true
+dark_eyes = Color( 0.08, 0.08, 0.08, 1 )
+seconds = 0.6
+
+[sub_resource type="Resource" id=20]
+script = ExtResource( 2 )
+texts = [ "ETHBK_INTRO_N5" ]
+seconds_per_text = 3.5
+
+[sub_resource type="Resource" id=21]
+script = ExtResource( 4 )
+speaker = 2
+custom_name = "WEAPON_ETHBK_SOULREAVER"
+portrait = ExtResource( 7 )
+text = "ETHBK_INTRO_D7"
+side = 1
+name_color = Color( 0.75, 0.02, 0.06, 1 )
+
+[sub_resource type="Resource" id=22]
+script = ExtResource( 4 )
+speaker = 1
+text = "ETHBK_INTRO_D8"
+side = 0
+
+[sub_resource type="Resource" id=23]
+script = ExtResource( 4 )
+speaker = 2
+custom_name = "WEAPON_ETHBK_SOULREAVER"
+portrait = ExtResource( 7 )
+text = "ETHBK_INTRO_D9"
+side = 1
+name_color = Color( 0.75, 0.02, 0.06, 1 )
+
+[sub_resource type="Resource" id=24]
+script = ExtResource( 4 )
+speaker = 2
+custom_name = "WEAPON_ETHBK_SOULREAVER"
+portrait = ExtResource( 7 )
+text = "ETHBK_INTRO_D10"
+side = 1
+name_color = Color( 0.75, 0.02, 0.06, 1 )
+
+[sub_resource type="Resource" id=25]
+script = ExtResource( 3 )
+lines = [ SubResource( 21 ), SubResource( 22 ), SubResource( 23 ), SubResource( 24 ) ]
+
+[resource]
+script = ExtResource( 1 )
+before_wave = 1
+counts_as_wave = false
+start_delay = 0.0
+skip_landing = true
+replay_on_retry = false
+only_speaker_visible = true
+steps = [ SubResource( 2 ), SubResource( 4 ), SubResource( 3 ), SubResource( 6 ), SubResource( 7 ), SubResource( 8 ), SubResource( 9 ), SubResource( 14 ), SubResource( 15 ), SubResource( 16 ), SubResource( 18 ), SubResource( 19 ), SubResource( 20 ), SubResource( 25 ) ]

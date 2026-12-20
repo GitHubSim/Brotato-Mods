@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource( 1 )
-key = "stat_curse"
-text_key = ""
-value = 20
+key = ""
+text_key = "ETHBK_NOT_MECHANIZABLE"
+value = 0
 custom_key = ""
 storage_method = 0
 effect_sign = 3

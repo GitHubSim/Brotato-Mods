@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource( 1 )
-key = "dodge_cap"
-text_key = "effect_dodge_cap"
-value = 6
+key = ""
+text_key = "EFFECT_ETHBK_ARMES_ANIMEES"
+value = 0
 custom_key = ""
-storage_method = 2
+storage_method = 0
 effect_sign = 1
 custom_args = [  ]

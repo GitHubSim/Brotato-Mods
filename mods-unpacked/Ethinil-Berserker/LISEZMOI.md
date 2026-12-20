@@ -1,29 +1,71 @@
-# Berserker (Ethinil) — en cours de construction
+# Berserker (Ethinil)
 
-Entre en rage en tuant des ennemis, puis s'épuise. Ne vit que par sa hache démoniaque, le Soulreaver.
+Un personnage de mêlée qui entre en rage en tuant des ennemis, puis s'épuise.
+Et une quête épique, **Hache-démon** : la Faucheuse d'âmes, une hache maudite
+qui se nourrit d'âmes, évolue sur 5 stades et se paie en PV Max.
 
-Dépend de **Ethinil-Transformations** et **Ethinil-CompactClasses**. Préfixe : `ethbk_`.
+Préfixe : `ethbk_`. Dépend de **Ethinil-Transformations** (rage et fatigue),
+**Ethinil-BrotatoTweakSuite** (couleurs des textes, panneau des classes),
+**Ethinil-Quests** (la quête) et **Ethinil-Interlude** (intro de la quête et
+filtre rouge), et des DLC Abyssal Terrors et Primal Dread. Jouable en coop.
 
-## Fichiers de base
-- `mod_main.gd` : ajoute le perso avec les patates du jeu et le déverrouille (même méthode que la Magical Girl et le Loup-garou).
-- `content/characters/berserker/berserker_data.tres` : la fiche (Soulreaver stade 1 au départ, effet Rage).
-- `extensions/weapon_selection.gd` : ses armes de départ sont toujours choisissables, même verrouillées dans la sauvegarde.
-- `content/characters/berserker/berserker_icon.png` : icône **provisoire** (la patate du jeu avec une aura).
-- `translations/bk.csv` : le nom du perso, le texte de la Rage et le nom de la hache (EN / FR).
+Le perso et la quête sont **séparés** : le Berserker peut jouer normalement
+(armes de mêlée), et la quête peut être prise par la plupart des persos. Tout
+ce qui touche à la hache (évolution, morsure, jauge des âmes, filtre) vaut pour
+**tout porteur** de la hache.
 
-## Rage (lot 1, 25/11) — `content/characters/berserker/transformation/`
-Cycle : forme humaine → **Rage** → **Fatigue** → forme humaine… (2 paliers de Transformations qu'on quitte).
-- `berserker_effect_transformation.tres` : l'effet posé sur la fiche (paliers Rage + Fatigue, indicateur).
-- `berserker_palier_rage.tres` : Trigger = `berserker_rage_jauge.tres` (jauge de kills, 30 kills pour tester, redescend de 5 %/s après 2 s sans kill) ; Return Trigger = `berserker_rage_duree.tres` (jauge de kills en Drain : se vide en 8 s, +5 % par kill) ; Then Tier = 2 ; effets : `berserker_rage_stats.tres` (+30 % dégâts, +30 % vitesse d'attaque, valeurs de test).
-- `berserker_palier_fatigue.tres` : Return Trigger = `berserker_fatigue_duree.tres` (5 s) ; Then Tier = 0 ; effets : `berserker_fatigue_stats.tres` (−20 % vitesse, −20 % vitesse d'attaque, −10 % esquive, −3 armure, valeurs de test).
-- `berserker_indicateur.tres` : un rond qui se remplit (image placeholder de Transformations), rouge en rage, gris en fatigue, qui se vide pendant ces deux paliers.
+Conception complète et valeurs d'équilibrage : doc projet `claude/berserker.md`.
 
-## Le Soulreaver (25/11) — `content/weapons/soulreaver/`
-Hache à 5 stades, jamais en boutique (« Can Be Looted » décoché), rangée avec les armes du jeu par `mod_main.gd`.
-- Images : `ethbk_soulreaver_1.png` → `_5.png` (en jeu) et `…_icon.png` (icônes 96×96).
-- Scènes : `ethbk_soulreaver_1.tscn` → `_5.tscn` (copiées de la hachette du jeu : attaque en **balayage**). Le nœud Sprite a un **Offset** qui place le milieu des deux mains sur la poignée ; la zone de coups (Sprite/Hitbox/Collision) couvre de la poignée au bout des lames.
-- Fiches : `N/ethbk_soulreaver_N_data.tres` (nom, icône, 11 classes, tier) et `N/ethbk_soulreaver_N_stats.tres` (dégâts, vitesse, portée : **valeurs de test**).
-- **Traînée de sang** (stades 2 à 5) : nœud `TraineeSang` de chaque scène, script `ethbk_trainee_sang.gd`. Les rubans suivent les positions passées du tranchant pendant que la hache frappe. Réglages : **Bands** (une `ethbk_bande_trainee.gd` par bande : Center, Half Width, Life, Wave…), **Lifetime**, **Blade Start / Blade End** (bouts du tranchant depuis le centre de l'image), **Colors** (dégradé selon l'âge), **Edge …** (liseré), **Drop …** (gouttes). T2 : 1 petite bande ; T3 : 2 petites ; T4 : 2 petites + la moyenne ; T5 : les 4.
+## Le personnage — `content/characters/berserker/`
 
-## À faire
-Perte de contrôle, tourbillon, insensibilité à la douleur, Soulreaver (âmes, effets par stade, malédiction), évolution dans la boutique, prêt et part de l'Insatiable, stats de base, apparence. Conception complète : `claude/berserker.md` (projet claude.ai).
+| Quoi | Où |
+|---|---|
+| Fiche du perso (effets, armes de départ, apparence) | `berserker_data.tres` |
+| +5 % Vitesse, +5 % Critique | `ethbk_vitesse.tres`, `ethbk_critique.tres` |
+| Armure figée à 0, −1 par vague, les objets ne comptent pas | `ethbk_armure_figee.tres` (script `content/ethbk_effet_stat_figee.gd`) |
+| Gains de PV Max augmentés à chaque vague | `ethbk_gain_pv_par_vague.tres` (`content/ethbk_effet_gain_par_vague.gd`) |
+| +1 Régénération par vague | `ethbk_regen_par_vague.tres` (`content/ethbk_effet_stat_par_vague.gd`) |
+| Toutes les armes sont aussi des Lames | `ethbk_classe_lame.tres` (`content/ethbk_effet_classe_ajoutee.gd`, affiché par `extensions/synergy_container.gd`) |
+| Pas de Fléau, de Fouet, ni d'armes « à frappe animée » | `ethbk_bannir.tres` (`banned_behaviors`, mod Transformations) + texte `ethbk_armes_animees.tres` |
+| Départ avec Folie et Cicatrice | `ethbk_depart_insanity.tres`, `ethbk_depart_scar.tres` |
+| Citation | `ethbk_citation.tres` |
+
+### Rage et fatigue — `transformation/`
+Deux paliers du mod Transformations, enchaînés : forme normale → **Rage** →
+**Fatigue** → forme normale.
+- `berserker_rage_jauge.tres` : jauge de kills (40 à 120 selon le critique) ;
+  un ennemi compte selon sa valeur (max 3), une élite pour 10.
+- `berserker_palier_rage.tres` / `berserker_palier_fatigue.tres` : stats et
+  durées (`berserker_rage_duree.tres`, `berserker_fatigue_duree.tres`).
+- Le **tourbillon** : en rage, toutes les armes de mêlée du Berserker tournoient
+  autour de lui (`extensions/melee_weapon.gd`, `content/rage/`).
+- Ambiance : matériaux, arbres, fruits et caisses rouge sang
+  (`extensions/gold.gd`, `neutral.gd`, `consumable.gd`, `content/zone/`) ; en
+  coop, une part selon le nombre de Berserker.
+
+## La quête Hache-démon — `content/quete_hache/`
+
+| Quoi | Où |
+|---|---|
+| Fiche de la quête (épique, persos exclus, conditions) | `ethbk_quete_hache_data.tres` |
+| Intro avant la vague 1 (mod Interlude) | `content/intro/ethbk_intro.tres` |
+| Filtre rouge selon le stade, retiré au stade 5 | `content/filtres/ethbk_filtre_stade_1..4.tres`, posé par `extensions/main.gd` |
+| La hache (5 stades : fiches, stats, scènes, images) | `content/weapons/soulreaver/` |
+| Âmes, évolution, morsure, dette de sang | `content/ethbk_evolution.gd` (seuils et prix en haut du fichier) |
+| Fenêtre et bouton d'évolution (solo et coop) | `content/ui/`, `extensions/shop.gd`, `coop_shop.gd`, `coop_item_popup.gd` |
+| Cinématique d'évolution | `content/evolution/` |
+| Animation de la morsure de fin de vague | `content/morsure/` |
+| Jauge des âmes | `content/characters/berserker/jauge_ames/` + `transformation/berserker_jauge_ames.tres` |
+| Ennemis dévorés par la hache | `content/devoration/` |
+| Prêt caché qui annule le malus Légendaire | `soulreaver/N/ethbk_soulreaver_N_pret.tres` + `extensions/run_data.gd` |
+
+## Objet
+
+**Médaillon maudit** (`content/items/medaillon_maudit/`) : l'inverse de la
+Médaille, pour toutes les patates.
+
+## Textes
+
+`translations/bk.csv` (EN / FR). Godot recrée les `.translation` à
+l'ouverture de l'éditeur. Les couleurs viennent du module Signature de Brotato
+Tweak Suite (`signature_palette.tres`).

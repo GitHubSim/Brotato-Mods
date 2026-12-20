@@ -6,8 +6,9 @@ extends Node
 #  morsure, sa dette, son évolution), que n'importe quelle patate peut
 #  prendre (lot B, 28/11).
 #
-#  Dépend de Transformations, Compact Classes, Signature et Quests (voir
-#  manifest.json).
+#  Dépend de Transformations (rage et fatigue), Brotato Tweak Suite (couleurs
+#  des textes, panneau des classes), Quests (la quête) et Interlude (l'intro
+#  de la quête et le filtre rouge) : voir manifest.json.
 #
 #  Préfixe « ethbk_ » pour tout ce qui est ajouté au jeu (ids, clés de
 #  traduction, futures fonctions dans les extensions).
@@ -46,11 +47,16 @@ const ARMES = [
 ]
 
 
+# L'intro de la quête de la hache-démon (mod Interlude), avant la vague 1
+const ETHIN_API_BK = preload("res://mods-unpacked/Ethinil-Interlude/content/ethin.gd")
+
+
 func _init() -> void:
 	dir = ModLoaderMod.get_unpacked_dir() + MOD_ID + "/"
-	# Écran du choix de l'arme : les armes de départ du Berserker toujours
-	# choisissables (même verrouillées dans la sauvegarde du joueur)
-	ModLoaderMod.install_script_extension(dir + "extensions/weapon_selection.gd")
+	# Rage : TOUTES les armes de mêlée du Berserker tournoient autour de lui
+	# (la hache-démon garde son propre cyclone). En premier : la hache
+	# « extends » melee_weapon.gd, l'extension doit exister avant elle.
+	ModLoaderMod.install_script_extension(dir + "extensions/melee_weapon.gd")
 	# Choix du perso en coop : la patate décalée à gauche de ses objets de départ
 	ModLoaderMod.install_script_extension(dir + "extensions/character_panel_ui.gd")
 	# Boutique (solo) : bouton « Évolution » de la hache, à côté de la hache
@@ -59,6 +65,8 @@ func _init() -> void:
 	# dans la fiche de l'arme
 	ModLoaderMod.install_script_extension(dir + "extensions/inventory_element.gd")
 	ModLoaderMod.install_script_extension(dir + "extensions/item_description.gd")
+	# Classe ajoutée (Lame) : affichée aussi dans les panneaux de classes
+	ModLoaderMod.install_script_extension(dir + "extensions/synergy_container.gd")
 	# Hache : ni Combiner, ni Recycler, ni Mécaniser (pas de boutons)
 	ModLoaderMod.install_script_extension(dir + "extensions/item_popup.gd")
 	# Boutique coop : bouton Évolution dans la fiche de la hache
@@ -98,6 +106,9 @@ func _ready() -> void:
 	# sur « Édition » : Godot importe le CSV et crée ces deux fichiers)
 	ModLoaderMod.add_translation(dir + "translations/bk.en.translation")
 	ModLoaderMod.add_translation(dir + "translations/bk.fr.translation")
+
+	# Quête de la hache-démon : l'intro avant la vague 1 (mod Interlude)
+	ETHIN_API_BK.ajouter_interlude(dir + "content/intro/ethbk_intro.tres")
 
 	# Même méthode que la Magical Girl et le Loup-garou : on range le perso avec les patates
 	# du jeu de base (en mémoire seulement), puis on le déverrouille nous-mêmes

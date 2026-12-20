@@ -5,8 +5,9 @@ extends "res://main.gd"
 #
 #  Quand le chrono tombe à 0, le jeu appelle _on_WaveTimer_timeout. C'est
 #  là, AVANT que le jeu décide si la partie est gagnée ou perdue
-#  (clean_up_room -> _set_run_states), que la hache-démon se paie : N PV Max
-#  à la vague N. Elle peut donc tuer même à la vague 20, avant la victoire.
+#  (clean_up_room -> _set_run_states), que la hache-démon se paie en PV Max :
+#  vague × 1,stade, arrondi au-dessus (ETHBK_EVOLUTION.prix_morsure). Elle
+#  peut donc tuer même à la vague 20, avant la victoire.
 #
 #  1. On liste les Berserker vivants dont la hache-démon n'est pas encore
 #     apaisée (stade 5 = plus de morsure). En coop, tous en même temps.
@@ -49,6 +50,57 @@ const ETHBK_JAUGE_AMES = "res://mods-unpacked/Ethinil-Berserker/content/characte
 # les joueurs et l'interface sont prêts.
 func _ready() -> void:
 	call_deferred("ethbk_creer_jauges_ames")
+	call_deferred("ethbk_poser_filtre")
+
+
+# ------------------------------------------------------------ LE FILTRE ---
+# Un filtre rouge sur le terrain, comme au cinéma, avec des TACHES DE SANG sur
+# les bords de l'écran, de plus en plus forts selon le stade de la
+# hache-démon. Hache apaisée (stade 5) : plus de filtre.
+#
+# C'est le mod Interlude qui dessine (son filtre plein écran : la teinte TINT
+# + l'effet Blood, voir Ethinil-Interlude/content/ethin_filtre.gd). Nous, on
+# choisit juste QUEL filtre : un .tres par stade dans content/filtres/, à
+# régler dans l'Inspecteur (couleur, force des taches…).
+# Le filtre est gardé d'une vague à l'autre par Interlude ; on le repose
+# quand même à chaque vague : le stade a pu changer dans la boutique, et un
+# « Continuer » le perd.
+# En coop : le porteur le plus maudit décide.
+
+const ETHBK_ETHIN = preload("res://mods-unpacked/Ethinil-Interlude/content/ethin.gd")
+const ETHBK_DOSSIER_FILTRES = "res://mods-unpacked/Ethinil-Berserker/content/filtres/"
+const ETHBK_INTRO = "res://mods-unpacked/Ethinil-Berserker/content/intro/ethbk_intro.tres"
+
+
+func ethbk_poser_filtre() -> void:
+	var avec_hache = false
+	var stade_max = 0
+	for p in RunData.get_player_count():
+		var arme = ETHBK_EVOLUTION.hache(p)
+		if arme == null:
+			continue
+		avec_hache = true
+		var s = ETHBK_EVOLUTION.stade(arme)
+		if s < ETHBK_EVOLUTION.STADE_APAISE:
+			stade_max = int(max(stade_max, s))
+	# Personne n'a la hache : ce n'est pas notre partie, on ne touche à rien
+	if not avec_hache:
+		return
+	# L'intro de la hache va se jouer : c'est elle qui fait monter le filtre
+	# (étape « changer de filtre », Keep After Interlude coché)
+	for interlude in ETHBK_ETHIN.a_jouer(RunData.current_wave, RunData.retries):
+		if interlude.resource_path == ETHBK_INTRO:
+			return
+	if stade_max <= 0:
+		# Toutes les haches apaisées : on retire le filtre, s'il est à nous
+		var actuel = ETHBK_ETHIN.filtre_actuel()
+		if actuel != null and actuel.resource_path.begins_with(ETHBK_DOSSIER_FILTRES):
+			ETHBK_ETHIN.retirer_filtre(1.0)
+		return
+	var filtre = load(ETHBK_DOSSIER_FILTRES + "ethbk_filtre_stade_%d.tres" % min(stade_max, 4))
+	# Déjà le bon (remis par Interlude au début de la vague) : rien à faire
+	if ETHBK_ETHIN.filtre_actuel() != filtre:
+		ETHBK_ETHIN.poser_filtre(filtre, 0.0)
 
 
 func ethbk_creer_jauges_ames() -> void:
@@ -120,9 +172,10 @@ func ethbk_victimes() -> Array:
 		if ETHBK_EVOLUTION.etat(p).dernier:
 			continue
 		var avant = joueur.max_stats.health
-		# Vague N : N PV Max, plus la DETTE DE SANG de la vague (les coups
-		# mortels absorbés, extensions/player.gd)
-		var prix = RunData.current_wave + ETHBK_EVOLUTION.dette(p)
+		# La morsure (vague × 1,stade), plus la DETTE DE SANG de la vague (les
+		# coups mortels absorbés, extensions/player.gd)
+		var stade = ETHBK_EVOLUTION.stade(ETHBK_EVOLUTION.hache(p))
+		var prix = ETHBK_EVOLUTION.prix_morsure(RunData.current_wave, stade) + ETHBK_EVOLUTION.dette(p)
 		liste.append({
 			"p": p,
 			"player": joueur,

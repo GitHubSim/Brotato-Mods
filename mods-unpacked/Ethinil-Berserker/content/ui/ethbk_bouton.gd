@@ -20,8 +20,47 @@ export(Color) var text_color = Color(0.98, 0.91, 0.84)
 export(Color) var text_color_hover = Color(1.0, 0.97, 0.9)
 export(Color) var text_color_pressed = Color(0.85, 0.78, 0.72)
 export(Color) var text_color_disabled = Color(0.55, 0.53, 0.52)
+# Coché : quand il est cliquable, le bouton pulse (s'éclaire et grossit un
+# peu) pour attirer l'œil. Ex. Évolution, dès qu'on peut changer de stade.
+export(bool) var pulse_when_enabled = false
+# Durée d'un battement, en secondes
+export(float, 0.3, 5.0) var pulse_seconds = 1.2
+
+# Survolé (souris) ou sélectionné (clavier, manette) : le bouton grossit
+# un peu, pour bien voir où on est. 1 = pas d'effet.
+export(float, 1.0, 1.5) var hover_scale = 1.1
+
+var _pulse_temps := 0.0
+var _zoom := 1.0   # le grossissement du survol, qui glisse vers sa cible
 
 onready var _label: Label = $Label
+
+
+# On utilise modulate (tout le bouton, mot compris) et pas self_modulate,
+# que la ligne du dessous remet à blanc à chaque image pour la coop.
+# rect_scale grossit autour de rect_pivot_offset : on le met au centre.
+# (Unity : transform.localScale d'un RectTransform, pivot au milieu.)
+# rect_scale ne change pas la mise en page : les voisins ne bougent pas, le
+# bouton déborde juste un peu par-dessus.
+func _animer(delta: float) -> void:
+	var actif = not disabled and is_visible_in_tree()
+	# 1) Le survol : vers hover_scale, en douceur (un lerp à chaque image :
+	#    on parcourt une part de l'écart restant, ça ralentit en arrivant)
+	var survole = actif and (has_focus() or get_draw_mode() == DRAW_HOVER or get_draw_mode() == DRAW_HOVER_PRESSED)
+	var cible = hover_scale if survole else 1.0
+	_zoom = lerp(_zoom, cible, min(1.0, delta * 15.0))
+	# 2) La pulsation : 0 -> 1 -> 0 en douceur, une fois par battement
+	var f = 0.0
+	if pulse_when_enabled and actif:
+		_pulse_temps += delta
+		f = 0.5 - 0.5 * cos(_pulse_temps / pulse_seconds * TAU)
+	else:
+		_pulse_temps = 0.0
+	# Au-dessus de 1, la couleur éclaircit : un éclat chaud, un peu rouge
+	modulate = Color(1.0 + 0.4 * f, 1.0 + 0.22 * f, 1.0 + 0.15 * f)
+	rect_pivot_offset = rect_size / 2.0
+	# Les deux se multiplient : survolé ET en train de pulser = un peu plus gros
+	rect_scale = Vector2.ONE * _zoom * (1.0 + 0.05 * f)
 
 
 func _ready() -> void:
@@ -78,9 +117,10 @@ func _ajuster_taille_texte() -> void:
 # toute l'image vire au vert. On annule la teinte : la sélection reste
 # visible grâce à l'image « survol », que l'émulateur met à la place de
 # l'image normale.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if self_modulate != Color.white:
 		self_modulate = Color.white
+	_animer(delta)
 	match get_draw_mode():
 		DRAW_DISABLED:
 			_label.modulate = text_color_disabled

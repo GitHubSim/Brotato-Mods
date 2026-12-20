@@ -43,6 +43,8 @@ func ethbk_creer_bouton(player_index: int) -> void:
 	var zone = _get_gear_container(player_index).weapons_container
 	var bouton = load(ETHBK_SCENE_BOUTON).instance()
 	bouton.text_key = "ETHBK_EVOLUTION"
+	# Il pulse dès qu'on peut évoluer (assez d'âmes, ou en complétant)
+	bouton.pulse_when_enabled = true
 	# À la manette, c'est A sur la hache qui ouvre la fenêtre : pas de focus
 	bouton.focus_mode = Control.FOCUS_NONE
 	# ScrollSizeContainer est un simple Control : ses enfants se placent
@@ -89,7 +91,7 @@ func ethbk_placer_bouton(player_index: int) -> void:
 	var cadre: Control = zone._scroll_size_container
 	var ecart = zone._elements.get_constant("hseparation")
 	var gauche = r.position.x - cadre.rect_global_position.x + r.size.x + ecart
-	var dispo = cadre.rect_size.x - gauche
+	var dispo = ETHBK_PRIX.largeur_visible(cadre, gauche)
 	if dispo <= 0.0:
 		return
 	# Le bouton et son prix, l'un sous l'autre, dans la hauteur de la case de

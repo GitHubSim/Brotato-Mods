@@ -68,6 +68,13 @@ var ethbk_zone = null             # la CollisionShape2D de la zone de coups
 var ethbk_zone_forme_avant = null
 var ethbk_zone_position_avant = Vector2.ZERO
 var ethbk_rayon_actuel = ETHBK_RAYON_MIN
+# Un ennemi qui reste DANS la zone de coups (collé au Berserker, au
+# centre du tourbillon) n'est touché qu'une fois : le jeu ne frappe qu'à
+# l'ENTRÉE dans la zone (le signal area_entered de la Hurtbox ennemie).
+# Vider ignored_objects ne suffit pas. À chaque nouveau tour, on éteint
+# donc la zone une image, puis on la rallume : les ennemis dedans y
+# « entrent » à nouveau et sont frappés.
+var ethbk_reactiver = false
 
 
 func on_killed_something(thing_killed: Node, hitbox: Hitbox) -> void:
@@ -137,6 +144,7 @@ func ethbk_commencer_orbite() -> void:
 
 func ethbk_finir_orbite() -> void:
 	ethbk_orbite = false
+	ethbk_reactiver = false
 	disable_hitbox()
 	set_shooting(false)
 	if ethbk_zone != null and is_instance_valid(ethbk_zone):
@@ -150,6 +158,10 @@ func ethbk_finir_orbite() -> void:
 func ethbk_tourner(delta: float) -> void:
 	if not is_instance_valid(_parent):
 		return
+	# La zone éteinte au début du tour (image précédente) se rallume
+	if ethbk_reactiver:
+		ethbk_reactiver = false
+		_hitbox.enable()
 	var duree_tour = clamp(current_stats.cooldown / 60.0, ETHBK_TOUR_MIN, ETHBK_TOUR_MAX)
 	ethbk_angle += TAU / duree_tour * delta
 	var tours = int(floor(ethbk_angle / TAU))
@@ -169,6 +181,8 @@ func ethbk_tourner(delta: float) -> void:
 # content/rage/ethbk_tourbillon.gd)
 func ethbk_nouveau_tour() -> void:
 	_hitbox.ignored_objects.clear()
+	_hitbox.disable()
+	ethbk_reactiver = true
 	if _shooting_behavior != null and _shooting_behavior.has_method("_get_next_attack_id"):
 		_hitbox.player_attack_id = _shooting_behavior._get_next_attack_id()
 

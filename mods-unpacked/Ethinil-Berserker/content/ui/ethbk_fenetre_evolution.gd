@@ -67,6 +67,8 @@ var _prix_ligne: HBoxContainer = null
 var _prix_valeur: Label = null
 # Sous le prix, une ligne d'ambiance : « À vos risques et périls… »
 var _risque: Label = null
+# Et dessous : « Si vous évoluez maintenant, il vous restera X PV Max »
+var _reste: Label = null
 
 
 func _ready() -> void:
@@ -99,6 +101,11 @@ func _ready() -> void:
 	if police != null:
 		_risque.add_font_override("font", police)
 	_prix.get_parent().add_child_below_node(_prix_ligne, _risque)
+	_reste = Label.new()
+	_reste.align = Label.ALIGN_CENTER
+	if police != null:
+		_reste.add_font_override("font", police)
+	_prix.get_parent().add_child_below_node(_risque, _reste)
 	# Navigation manette : gauche / droite entre les deux boutons, et on ne
 	# sort pas de la fenêtre (haut / bas restent sur place)
 	for b in [_annuler, _confirmer]:
@@ -171,6 +178,12 @@ func ouvrir(p_player_index: int, en_colonne: bool) -> void:
 	# dit pourquoi en une ligne
 	_alerte.text = tr("ETHBK_EVOLUTION_LETHAL" if e.mortel else "ETHBK_EVOLUTION_BLOCKED").format([nom_pv])
 	_alerte.visible = not e.possible
+	# Les PV max à la fin, tout compris (voir pv_apres_evolution). Inutile
+	# si on ne peut pas payer : l'alerte le dit déjà.
+	_reste.visible = e.possible
+	if e.possible:
+		var reste = ETHBK_EVOLUTION.pv_apres_evolution(player_index, e)
+		_reste.text = tr("ETHBK_EVOLUTION_HP_LEFT").format([reste, nom_pv])
 	_confirmer.text_key = "ETHBK_EVOLUTION_COMPLETE" if e.manque > 0 else "ETHBK_CONFIRM"
 	_confirmer.disabled = not e.possible
 
@@ -218,6 +231,7 @@ func jouer_cinematique(nouvelle) -> void:
 	_fiches.columns = 1 if _en_colonne else 3
 	_ames_ligne.hide()
 	_risque.hide()
+	_reste.hide()
 	_prix_ligne.hide()
 	_alerte.hide()
 	_revelee = true
