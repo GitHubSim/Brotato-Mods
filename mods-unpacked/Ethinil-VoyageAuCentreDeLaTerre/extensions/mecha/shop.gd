@@ -32,7 +32,7 @@ var ethmc_fenetre = null
 func _ready() -> void:
 	if RunData.get_player_count() != 1:
 		return
-	if not ETHMC_PIECES_BOUTIQUE.est_le_perso(0):
+	if not ETHMC_PIECES_BOUTIQUE.a_le_mecha(0):
 		return
 
 	var zone = _get_gear_container(0).weapons_container
@@ -122,6 +122,19 @@ func ethmc_lancer_cinematique(player_index: int) -> void:
 	var _e = cinematique.connect("terminee", self, "ethmc_fin_cinematique")
 
 
+# Quête 8R0-DR1LL : le mecha vient d'être assemblé au MK4 ? Alors la quête
+# est accomplie (objectif « Custom » : c'est à nous de le dire au mod
+# Quests). On le fait APRÈS la cinématique, pour que l'annonce s'affiche
+# par-dessus la boutique et pas sous le film. Sans effet si c'est déjà fait.
+const ETHMC_QUESTS_API = preload("res://mods-unpacked/Ethinil-Quests/content/ethq.gd")
+const ETHMC_STADES_QUETE = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_stades.gd")
+
+
+func ethmc_verifier_quete(player_index: int) -> void:
+	if ETHMC_STADES_QUETE.stade(player_index) >= ETHMC_STADES_QUETE.SEUILS.size():
+		ETHMC_QUESTS_API.accomplir(player_index, self)
+
+
 func ethmc_fin_cinematique(player_index: int) -> void:
 	var equipement = _get_gear_container(player_index)
 	equipement.set_items_data(RunData.get_player_items(player_index))
@@ -129,6 +142,7 @@ func ethmc_fin_cinematique(player_index: int) -> void:
 	_update_stats(player_index)
 	_get_shop_items_container(player_index).reload_shop_items()
 	ethmc_ouvrir_fenetre()
+	ethmc_verifier_quete(player_index)
 
 
 func ethmc_fermer_fenetre(player_index: int) -> void:

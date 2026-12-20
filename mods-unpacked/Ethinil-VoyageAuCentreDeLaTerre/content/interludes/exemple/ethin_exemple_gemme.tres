@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_toucher.gd" type="Script" id=1]
+[ext_resource path="res://resources/sounds/level_up.wav" type="AudioStream" id=2]
+
+[resource]
+script = ExtResource( 1 )
+show_bars = true
+play_with_next = false
+can_skip = true
+objective = "ETHIN_EXEMPLE_GEMME"
+success_sound = ExtResource( 2 )
+objects = [  ]
+include_dropped = true
+pick_up = true
+hold_up = true

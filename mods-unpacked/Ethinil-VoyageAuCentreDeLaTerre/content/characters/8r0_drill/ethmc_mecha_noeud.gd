@@ -185,6 +185,16 @@ func _suivre_patate() -> void:
 	voulu.y -= bosse * STADES.PAS_HAUTEUR[s] * _pas_force
 	_sprite_mk.position = (voulu - anim.position) / echelle_anim
 	_sprite_mk.rotation = patate.rotation * a + deg2rad(balancier * STADES.PAS_INCLINAISON * _pas_force)
+	# VICTOIRE (fin de la vague 20) : le jeu joue l'animation « won » du
+	# joueur. Elle ne bouge pas le nœud « Animation » (que l'on suit
+	# ci-dessus) mais la PATATE elle-même (Animation/Sprite) : un petit saut
+	# écrasé, puis elle monte à -823 px, aspirée par le rayon du vaisseau.
+	# Notre mecha est un frère de la patate, pas son enfant : il restait au
+	# sol. Pendant « won », on lui ajoute donc la position et l'écrasement
+	# de la patate (les armes suivent : elles sont posées sur le canon).
+	if _joueur._animation_player.current_animation == "won":
+		_sprite_mk.position += patate.position
+		_sprite_mk.scale *= Vector2(abs(patate.scale.x), abs(patate.scale.y))
 	_sprite_mk.modulate = patate.modulate
 	_sprite_mk.material = patate.material
 

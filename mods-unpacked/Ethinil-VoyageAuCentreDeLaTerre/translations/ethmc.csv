@@ -1,7 +1,7 @@
 keys,en,fr
 CHARACTER_ETHMC_8R0_DRILL,8R0-DR1LL,8R0-DR1LL
 WEAPON_ETHMC_SPARKY,Sparky,Sparky
-ETHMC_EPAVE,"[c=mecha]Rust Bucket:[/c] You start on foot with Sparky, your little laser blaster. In the shop, install items into the 6 parts of your mining mecha, 8R0-DR1LL (white items repair 1 point, blue 2, purple 3, red 4). Installing costs a bit more than buying, but also repairs the mecha.","[c=mecha]Tas de rouille :[/c] Vous commencez à pied, avec Sparky, votre petit flingue laser. En boutique, installez des objets dans les 6 pièces de votre mecha de minage, 8R0-DR1LL (un objet blanc répare 1 point, bleu 2, violet 3, rouge 4). Installer coûte un peu plus cher qu'acheter, mais répare aussi le mecha."
+ETHMC_EPAVE,"[c=mecha]Rust Bucket:[/c] You start on foot with Sparky, your little laser blaster. In the shop, install items into the 6 slots of 8R0-DR1LL your mining mecha (white items repair 1 point, blue 2, purple 3, red 4). If you decide to install an item into the mecha, it will cost more than buying it the usual way for your inventory.","[c=mecha]Tas de rouille :[/c] Vous commencez à pied, avec Sparky, votre petit flingue laser. En boutique, installez des objets dans les 6 emplacements de 8R0-DR1LL votre mecha de minage (un objet blanc répare 1 point, bleu 2, violet 3, rouge 4). Si vous décidez d'installer un objet pour le mecha, ça coûtera plus cher que de l'acheter de manière classique pour votre inventaire."
 ETHMC_INSTALLER,Install ({0} +{2}) {1},Installer ({0} +{2}) {1}
 ETHMC_PIECE_BLINDAGE,Armor,Blindage
 ETHMC_PIECE_COCKPIT,Cockpit,Cockpit
@@ -15,10 +15,10 @@ WEAPON_ETHMC_SCORCH,Matter Melter MK3,Matter Melter MK3
 WEAPON_ETHMC_INFERNO,Doom Drill MK4,Doom Drill MK4
 ETHMC_INSTALLER_CAISSE,Install ({0} +{1}),Installer ({0} +{1})
 ETHMC_FENETRE_REPARATION,Repair: {0}%,Réparation : {0} %
-ETHMC_FENETRE_PROCHAIN,"Next stage: {0} at {1}%, {2} [ING], {3} [MECA]","Prochain stade : {0} à {1} %, {2} [ING], {3} [MECA]"
+ETHMC_FENETRE_PROCHAIN,"Requirements for {0}: {1} repaired, {2} [ING], {3} [MECA]","Prérequis pour {0} : {1} de réparation, {2} [ING], {3} [MECA]"
 ETHMC_FENETRE_COMPLET,Mecha fully repaired!,Mecha entièrement réparé !
 ETHMC_STADE_PILOTE,Pilot,Pilote
-ETHMC_FENETRE_REGLE,"Hover a ring to see what is installed in it; click it to pick it, then ""Patch up"" adds 1 point for meca parts.","Survolez un anneau pour voir ce qui y est installé ; cliquez dessus pour le choisir, puis « Rafistoler » lui ajoute 1 point contre des pièces mécas."
+ETHMC_FENETRE_REGLE,"Hover to inspect, click to pick, patch up to add 1 point. Costs 1 [MECA] per MK stage.","Survolez pour inspecter, cliquez pour choisir, rafistolez pour ajouter 1 point. Coût : 1 [MECA] par stade MK."
 ETHMC_FENETRE_REGLE_FINI,Hover a ring to see what is installed in it.,Survolez un anneau pour voir ce qui y est installé.
 ETHMC_PIECE_REPAREE,Repaired!,Réparée !
 ETHMC_PIECE_POINTS,{0} / {1} points,{0} / {1} points
@@ -32,21 +32,26 @@ ETHMC_INSTALLER_COURT,Install,Installer
 ETHMC_JOKER_COURT,Patch up,Rafistoler
 ETHMC_BONUS_ACTIF,Bonus: {0},Bonus : {0}
 ETHMC_BONUS_A_VENIR,{0} per repair,{0} par réparation
-ETHMC_KIT,"[quote]“Alright kid, you haul this wreck off my lot and these 3 meca parts are yours!”[/quote]","[quote]« Ok gamin, si tu me débarrasses de cette épave, je te file ces 3 pièces mécas ! »[/quote]"
+ETHMC_KIT,"[quote]“Alright kid, you haul this wreck off my lot and these 3 [img=20x20]res://items/materials/meca_part_ui.png[/img] are yours!”[/quote]","[quote]« Ok gamin, si tu me débarrasses de cette épave, je te file ces 3 [img=20x20]res://items/materials/meca_part_ui.png[/img] ! »[/quote]"
 ETHMC_ASSEMBLER,Assemble the {0},Assembler le {0}
 ETHMC_MK_PRET,{0} ready!,{0} prêt !
-ETHMC_MK_PRET_COUT,{0} ready! Costs {1} [MECA],{0} prêt ! Coûte {1} [MECA]
-ETHMC_ASSEMBLER_PIECES,"{0}: needs {1} [MECA], you have {2}","{0} : il faut {1} [MECA], vous en avez {2}"
-ETHMC_ASSEMBLER_INGE,"{0}: needs {1} [ING], you have {2}","{0} : il faut {1} [ING], vous en avez {2}"
 ETHMC_CINE_PASSER,Click to skip,Cliquez pour passer
 ETHMC_INSPECTER,Inspect,Inspecter
-ETHMC_ARME_DECHARGE,"On overheating, the cannon releases its heat in an explosion.","En surchauffe, le canon relâche sa chaleur dans une explosion."
+ETHMC_ARME_DECHARGE,"Out of ammo, the cannon overheats and releases its heat in an explosion.","À court de munitions, le canon surchauffe et relâche sa chaleur dans une explosion."
 ITEM_ETHMC_PISTON,Piston,Piston
 ETHMC_INSTALLER_RACCOURCI,Install,Installer
 ETHMC_DEMONTER_RACCOURCI,Dismantle,Démonter
 ETHMC_INSTALLER_BOUTON,Install {0},Installer {0}
 ETHMC_COOP_INSTALLER_HINT,Press {0} to install the item: {1},Appuyez sur {0} pour installer l'objet : {1}
 ETHMC_QUETE_DROIDES,Scrap Hunter,Chasseur de ferraille
-ETHMC_QUETE_DROIDES_CITATION,"[quote]""These ARE the droids we're looking for.""[/quote]","[quote]« These ARE the droids we're looking for. »[/quote]"
+ETHMC_QUETE_DROIDES_CITATION,"[quote]""These ARE the droids we're looking for.""[/quote]",[quote]« These ARE the droids we're looking for. »[/quote]
 ETHMC_QUETE_DROIDES_OBJECTIF,Kill {0} mecha enemies.,Éliminez {0} ennemis mécas.
 ETHMC_QUETE_DROIDES_RECOMPENSE,+4 [img=20x20]res://items/materials/meca_part_ui.png[/img],+4 [img=20x20]res://items/materials/meca_part_ui.png[/img]
+ETHMC_TITANE_INSTALLER,Install surcharge: {0},Surcoût pour Installer : {0}
+CHARACTER_ETHMC_PILOTE,Pilot,Pilote
+ETHMC_NON_MECANISABLE,[color=#9a9a9a]Cannot be mechanized[/color],[color=#9a9a9a]Non mécanisable[/color]
+ETHMC_MECANISABLE,[color=#5ae65a]Can be mechanized[/color],[color=#5ae65a]Mécanisable[/color]
+ETHMC_QUETE_MECHA,8R0-DR1LL,8R0-DR1LL
+ETHMC_QUETE_MECHA_OBJECTIF,"Repair the mecha wreck, serial number 8R0-DR1LL.",Réparez l'épave de mecha n° de série 8R0-DR1LL.
+ETHMC_QUETE_MECHA_RECOMPENSE,A fully operational mining mecha.,Un mecha de minage entièrement opérationnel.
+WEAPON_ETHMC_DRONE,Drone,Drone

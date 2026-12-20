@@ -15,7 +15,7 @@ const ETHMC_TAS_FIN = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTer
 
 
 func _ready() -> void:
-	if not ETHMC_PIECES_FIN.est_le_perso(0):
+	if not ETHMC_PIECES_FIN.a_le_mecha(0):
 		return
 	var objets = ETHMC_TAS_FIN.liste_affichee(0, RunData.get_player_items(0))
 	_items_container.set_data("ITEMS", Category.ITEM, objets, true, true)

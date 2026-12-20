@@ -13,6 +13,6 @@ name = "ITEM_SET_VACDLT"
 item_set = ExtResource( 3 )
 update_type = 1
 icon = ExtResource( 2 )
-color = Color( 0.878431, 0.698039, 0.0823529, 1 )
+color = Color( 0.972549, 0.439216, 0.0627451, 1 )
 baner_logo = ExtResource( 4 )
 baner_illu = ExtResource( 5 )

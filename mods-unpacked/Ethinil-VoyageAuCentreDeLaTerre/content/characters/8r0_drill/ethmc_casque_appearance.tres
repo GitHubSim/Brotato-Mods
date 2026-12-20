@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource( 1 )
 sprite = ExtResource( 2 )
-position = 0
+position = 4
 display_priority = 0
 depth = 700.0
 is_character_appearance = true

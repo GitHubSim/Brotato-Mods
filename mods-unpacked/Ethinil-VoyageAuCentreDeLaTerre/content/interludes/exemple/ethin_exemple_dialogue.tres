@@ -1,0 +1,36 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_dialogue.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_replique.gd" type="Script" id=2]
+[ext_resource path="res://items/characters/explorer/explorer_data.tres" type="Resource" id=3]
+[ext_resource path="res://items/characters/archaeologist/archaeologist_data.tres" type="Resource" id=4]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+speaker = 0
+character = ExtResource( 3 )
+text = "ETHIN_EXEMPLE_DIALOGUE_1"
+side = 0
+
+[sub_resource type="Resource" id=2]
+script = ExtResource( 2 )
+speaker = 0
+character = ExtResource( 4 )
+text = "ETHIN_EXEMPLE_DIALOGUE_2"
+side = 1
+
+[sub_resource type="Resource" id=3]
+script = ExtResource( 2 )
+speaker = 1
+text = "ETHIN_EXEMPLE_DIALOGUE_3"
+side = 0
+
+[resource]
+script = ExtResource( 1 )
+freeze_game = true
+show_bars = true
+play_with_next = false
+can_skip = true
+lines = [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ) ]
+letters_per_second = 45.0
+auto_seconds = 0.0

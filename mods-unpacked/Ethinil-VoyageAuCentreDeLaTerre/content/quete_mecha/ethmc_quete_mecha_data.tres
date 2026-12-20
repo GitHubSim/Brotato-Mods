@@ -1,0 +1,44 @@
+[gd_resource type="Resource" load_steps=15 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Quests/content/ethq_quete.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/icones/ethmc_icone_mecha.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_citation.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_objectif.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_regles.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_montre_vitesse.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_montre_boutique.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_recompense.tres" type="Resource" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_statut.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_arme_imposee.tres" type="Resource" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/quete_mecha/ethmc_quete_mecha_depart_sparky.tres" type="Resource" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_effet_gain_vitesse.tres" type="Resource" id=12]
+[ext_resource path="res://items/characters/survivor/survivor_effect_no_weapon_in_shop.tres" type="Resource" id=13]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_ethmc_quete_mecha"
+unlocked_by_default = true
+can_be_looted = false
+icon = ExtResource( 2 )
+name = "ETHMC_QUETE_MECHA"
+tier = 0
+value = 1
+effects = [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 9 ) ]
+tracking_text = ""
+is_lockable = false
+unlock_codex_descr_after_get_it = 1
+is_cursed = false
+curse_factor = 0.0
+is_meca = false
+is_mutant = false
+max_nb = 1
+item_appearances = [  ]
+tags = [  ]
+minimum_difficulty = 0
+excluded_characters = [ "character_variant", "character_arms_dealer", "character_pacifist", "character_arsonist", "character_artificer", "character_droid" ]
+owner_characters = [ "character_ethmc_8r0_drill" ]
+required_weapon = 2
+skip_weapon_selection = true
+epic = true
+completed_icon = null
+conditions = [ ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 13 ) ]

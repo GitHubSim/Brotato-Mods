@@ -1,16 +1,29 @@
-[gd_resource type="Resource" load_steps=12 format=2]
+[gd_resource type="Resource" load_steps=25 format=2]
 
 [ext_resource path="res://items/characters/character_data.gd" type="Script" id=1]
 [ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_icon.png" type="Texture" id=2]
-[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/flingue_laser/1/ethmc_flingue_laser_data.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/drone_sparky/ethmc_drone_1_data.tres" type="Resource" id=3]
 [ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_casque_appearance.tres" type="Resource" id=4]
-[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_visage_appearance.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_yeux_appearance.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_bouche_appearance.tres" type="Resource" id=28]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_cicatrice_appearance.tres" type="Resource" id=29]
 [ext_resource path="res://items/characters/droid/droid_effect_meca_only.tres" type="Resource" id=6]
-[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_texte_epave.tres" type="Resource" id=7]
-[ext_resource path="res://items/characters/survivor/survivor_effect_no_weapon_in_shop.tres" type="Resource" id=8]
-[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_texte_kit.tres" type="Resource" id=9]
-[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_effet_gain_vitesse.tres" type="Resource" id=10]
-[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_effet_pas_melee.tres" type="Resource" id=11]
+[ext_resource path="res://items/characters/ranger/ranger_effect_5.tres" type="Resource" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/pilote/ethmc_pilote_degats_par_arme.tres" type="Resource" id=21]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/pilote/ethmc_pilote_portee.tres" type="Resource" id=22]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/pilote/ethmc_pilote_gains_ingenierie.tres" type="Resource" id=23]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/pilote/ethmc_pilote_armure.tres" type="Resource" id=24]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/pilote/ethmc_pilote_vitesse.tres" type="Resource" id=25]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/pilote/ethmc_pilote_gains_distance.tres" type="Resource" id=27]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_radiocommande_appearance.tres" type="Resource" id=12]
+[ext_resource path="res://weapons/ranged/pistol/1/pistol_data.tres" type="Resource" id=13]
+[ext_resource path="res://weapons/ranged/smg/1/smg_data.tres" type="Resource" id=14]
+[ext_resource path="res://weapons/ranged/revolver/1/revolver_data.tres" type="Resource" id=15]
+[ext_resource path="res://weapons/ranged/double_barrel_shotgun/1/double_barrel_shotgun_data.tres" type="Resource" id=16]
+[ext_resource path="res://weapons/ranged/shredder/1/shredder_data.tres" type="Resource" id=17]
+[ext_resource path="res://weapons/ranged/laser_gun/1/laser_gun_data.tres" type="Resource" id=18]
+[ext_resource path="res://weapons/ranged/machinegun/1/machinegun_data.tres" type="Resource" id=19]
+[ext_resource path="res://weapons/ranged/rail_gun/1/rail_gun_1_data.tres" type="Resource" id=20]
 
 [resource]
 script = ExtResource( 1 )
@@ -18,10 +31,10 @@ my_id = "character_ethmc_8r0_drill"
 unlocked_by_default = true
 can_be_looted = true
 icon = ExtResource( 2 )
-name = "CHARACTER_ETHMC_8R0_DRILL"
+name = "CHARACTER_ETHMC_PILOTE"
 tier = 0
 value = 1
-effects = [ ExtResource( 7 ), ExtResource( 6 ), ExtResource( 11 ), ExtResource( 8 ), ExtResource( 10 ), ExtResource( 9 ) ]
+effects = [ ExtResource( 6 ), ExtResource( 11 ), ExtResource( 21 ), ExtResource( 22 ), ExtResource( 23 ), ExtResource( 24 ), ExtResource( 25 ), ExtResource( 27 ) ]
 tracking_text = ""
 is_lockable = true
 unlock_codex_descr_after_get_it = 1
@@ -30,7 +43,7 @@ curse_factor = 0.0
 is_meca = false
 is_mutant = false
 max_nb = -1
-item_appearances = [ ExtResource( 4 ), ExtResource( 5 ) ]
+item_appearances = [ ExtResource( 4 ), ExtResource( 5 ), ExtResource( 28 ), ExtResource( 29 ), ExtResource( 12 ) ]
 tags = [  ]
 minimum_difficulty = 0
 wanted_tags = [  ]
@@ -38,6 +51,6 @@ banned_item_groups = [  ]
 banned_items = [  ]
 banned_upgrades = [  ]
 banned_meca_stats = [  ]
-starting_weapons = [ ExtResource( 3 ) ]
+starting_weapons = [ ExtResource( 3 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ), ExtResource( 17 ), ExtResource( 18 ), ExtResource( 19 ), ExtResource( 20 ) ]
 starting_items = [  ]
 required_item_set = "primal_dread"

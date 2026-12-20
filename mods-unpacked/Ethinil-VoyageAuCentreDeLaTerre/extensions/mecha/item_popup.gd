@@ -19,6 +19,8 @@ const ETHMC_STADES = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerr
 
 func _update_button_visibilities() -> void:
 	._update_button_visibilities()
+	# Sparky et la MK-Gun font partie du mecha (quête 8R0-DR1LL). Le
+	# Contrôleur de drone du Pilote, lui, est une arme normale.
 	if _item_data is WeaponData and ETHMC_STADES.IDS_ARMES_MECHA.has(_item_data.weapon_id):
 		_combine_button.hide()
 		_discard_button.hide()

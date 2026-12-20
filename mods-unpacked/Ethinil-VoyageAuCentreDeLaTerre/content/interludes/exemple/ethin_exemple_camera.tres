@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_mouvement_camera.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+freeze_game = true
+show_bars = true
+play_with_next = true
+can_skip = true
+movement = 0
+map_point = Vector2( 0.45, 0.7 )
+zoom = 1.4
+seconds = 2.5

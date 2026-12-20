@@ -16,7 +16,7 @@ const ETHMC_TAS = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/c
 
 
 func set_items_data(items: Array) -> void:
-	if ETHMC_PIECES_INVENTAIRE.est_le_perso(player_index):
+	if ETHMC_PIECES_INVENTAIRE.a_le_mecha(player_index):
 		items = ETHMC_TAS.liste_affichee(player_index, items)
 	.set_items_data(items)
 
@@ -27,5 +27,5 @@ func set_items_data(items: Array) -> void:
 # soit plus grand (voir extensions/coop_shop.gd).
 func _resize_weapons_container(nb_of_weapons: int) -> void:
 	._resize_weapons_container(nb_of_weapons)
-	if RunData.is_coop_run and ETHMC_PIECES_INVENTAIRE.est_le_perso(player_index):
+	if RunData.is_coop_run and ETHMC_PIECES_INVENTAIRE.a_le_mecha(player_index):
 		weapons_container.reserve_row_count = 2

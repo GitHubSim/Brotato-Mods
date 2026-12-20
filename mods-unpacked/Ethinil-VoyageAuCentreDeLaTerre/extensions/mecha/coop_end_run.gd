@@ -20,7 +20,7 @@ const ETHMC_TAS_FIN_COOP = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDe
 func _ready() -> void:
 	var a_refaire = []
 	for player_index in RunData.get_player_count():
-		if not ETHMC_PIECES_FIN_COOP.est_le_perso(player_index):
+		if not ETHMC_PIECES_FIN_COOP.a_le_mecha(player_index):
 			continue
 		var colonne = player_containers[player_index]
 		var objets = ETHMC_TAS_FIN_COOP.liste_affichee(player_index, RunData.get_player_items(player_index))

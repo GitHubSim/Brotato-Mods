@@ -1,0 +1,65 @@
+[gd_resource type="Resource" load_steps=20 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_puzzle_lumiere.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_statue.gd" type="Script" id=2]
+[ext_resource path="res://resources/sounds/metal_small_movement_03.wav" type="AudioStream" id=3]
+[ext_resource path="res://resources/sounds/level_up.wav" type="AudioStream" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_haut.png" type="Texture" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_haut_droite.png" type="Texture" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_droite.png" type="Texture" id=12]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_bas_droite.png" type="Texture" id=13]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_bas.png" type="Texture" id=14]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_bas_gauche.png" type="Texture" id=15]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_gauche.png" type="Texture" id=16]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_statue_haut_gauche.png" type="Texture" id=17]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_gemme_eteinte.png" type="Texture" id=20]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_gemme_allumee.png" type="Texture" id=21]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_dalle.png" type="Texture" id=22]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_lumiere.png" type="Texture" id=23]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+map_point = Vector2( 0.2, 0.35 )
+facing = 1
+can_turn = true
+
+[sub_resource type="Resource" id=2]
+script = ExtResource( 2 )
+map_point = Vector2( 0.75, 0.35 )
+facing = 1
+can_turn = true
+
+[sub_resource type="Resource" id=3]
+script = ExtResource( 2 )
+map_point = Vector2( 0.88, 0.75 )
+facing = 3
+can_turn = false
+can_push = true
+push_to = Vector2( 0.75, 0.75 )
+
+[resource]
+script = ExtResource( 1 )
+show_bars = false
+play_with_next = false
+can_skip = true
+objective = "ETHIN_EXEMPLE_PUZZLE"
+time_limit = 0.0
+reward_materials = 10
+success_sound = ExtResource( 4 )
+light_point = Vector2( 0.2, 0 )
+light_direction = 2
+light_color = Color( 1, 0.88, 0.45, 1 )
+statues = [ SubResource( 1 ), SubResource( 2 ), SubResource( 3 ) ]
+random_start = true
+target_point = Vector2( 0.45, 0.75 )
+statue_height = 220.0
+target_height = 300.0
+reset_plate = true
+reset_point = Vector2( 0.5, 0.92 )
+radius = 55.0
+turn_sound = ExtResource( 3 )
+statue_images = [ ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 16 ), ExtResource( 17 ) ]
+target_off = ExtResource( 20 )
+target_on = ExtResource( 21 )
+reset_image = ExtResource( 22 )
+light_image = ExtResource( 23 )

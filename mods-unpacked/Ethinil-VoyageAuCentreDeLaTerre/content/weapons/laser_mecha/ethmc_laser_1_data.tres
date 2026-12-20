@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=13 format=2]
+[gd_resource type="Resource" load_steps=14 format=2]
 
 [ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
 [ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/laser_mecha/ethmc_laser_icone_1.png" type="Texture" id=2]
@@ -12,6 +12,7 @@
 [ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/laser_mecha/ethmc_laser_1_effet_classes.tres" type="Resource" id=10]
 [ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/flingue_laser/ethmc_texte_decharge.tres" type="Resource" id=11]
 [ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/classes/fructueuse/vacdlt_fructueuse_set_data.tres" type="Resource" id=12]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/flingue_laser/ethmc_texte_non_mecanisable.tres" type="Resource" id=13]
 
 [resource]
 script = ExtResource( 1 )
@@ -22,7 +23,7 @@ icon = ExtResource( 2 )
 name = "WEAPON_ETHMC_EMBER"
 tier = 0
 value = 15
-effects = [ ExtResource( 7 ), ExtResource( 8 ), ExtResource( 10 ), ExtResource( 11 ) ]
+effects = [ ExtResource( 7 ), ExtResource( 8 ), ExtResource( 10 ), ExtResource( 11 ), ExtResource( 13 ) ]
 tracking_text = "MATERIALS_GAINED"
 is_lockable = true
 unlock_codex_descr_after_get_it = 1

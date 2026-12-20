@@ -1,6 +1,8 @@
 keys,en,fr
 CHARACTER_VACDLT_MINEUR,Miner,Mineur
+CHARACTER_VACDLT_COMMANDANT,Commander,Commandant
 WEAPON_VACDLT_PIOCHE,Pickaxe,Pioche
+WEAPON_VACDLT_RADIO_TACTIQUE,Tactical Radio,Radio tactique
 ITEM_VACDLT_LAMPE_FRONTALE,Headlamp,Lampe frontale
 ITEM_VACDLT_CASQUE_MINEUR,Hard Hat,Casque de chantier
 ITEM_SET_VACDLT,Journey to the Center of the Earth,Voyage au Centre de la Terre

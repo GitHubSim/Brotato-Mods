@@ -39,7 +39,7 @@ var ethmc_cinematiques = {}
 # puis le nôtre, sans avoir besoin d'écrire « ._ready() »
 func _ready() -> void:
 	for player_index in RunData.get_player_count():
-		if ETHMC_PIECES_COOP.est_le_perso(player_index):
+		if ETHMC_PIECES_COOP.a_le_mecha(player_index):
 			ethmc_creer_bouton(player_index)
 
 
@@ -170,12 +170,26 @@ func ethmc_lancer_cinematique(player_index: int) -> void:
 	cinematique.lancer(player_index)
 
 
+# Quête 8R0-DR1LL : le mecha vient d'être assemblé au MK4 ? Alors la quête
+# est accomplie (objectif « Custom » : c'est à nous de le dire au mod
+# Quests). On le fait APRÈS la cinématique, pour que l'annonce s'affiche
+# par-dessus la boutique et pas sous le film. Sans effet si c'est déjà fait.
+const ETHMC_QUESTS_API_COOP = preload("res://mods-unpacked/Ethinil-Quests/content/ethq.gd")
+const ETHMC_STADES_QUETE_COOP = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_stades.gd")
+
+
+func ethmc_verifier_quete(player_index: int) -> void:
+	if ETHMC_STADES_QUETE_COOP.stade(player_index) >= ETHMC_STADES_QUETE_COOP.SEUILS.size():
+		ETHMC_QUESTS_API_COOP.accomplir(player_index, self)
+
+
 # À la fin : on rafraîchit la colonne et on rouvre la fenêtre du mecha,
 # pour voir le nouveau MK
 func ethmc_fin_cinematique(player_index: int) -> void:
 	ethmc_cinematiques.erase(player_index)
 	ethmc_rafraichir(player_index)
 	ethmc_ouvrir_fenetre(player_index)
+	ethmc_verifier_quete(player_index)
 
 
 # ---------------------------------------------------------------------------

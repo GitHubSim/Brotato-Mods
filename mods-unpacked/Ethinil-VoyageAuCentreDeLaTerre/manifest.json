@@ -1,8 +1,8 @@
 {
 	"name": "VoyageAuCentreDeLaTerre",
 	"namespace": "Ethinil",
-	"version_number": "0.1.0",
-	"description": "[EN] Journey to the Center of the Earth - early preview (work in progress): the Miner and 8R0-DR1LL (a mining mecha to repair), the Pickaxe, the Hard Hat and the Headlamp. Requires the Abyssal Terrors and Primal Dread DLCs. A new zone and more characters, weapons and items are coming. [FR] Voyage au Centre de la Terre - avant-première (en cours de développement) : le Mineur et 8R0-DR1LL (un mecha de minage à réparer), la Pioche, le Casque de chantier et la Lampe frontale. Nécessite les DLC Abyssal Terrors et Primal Dread. Une nouvelle zone et d'autres personnages, armes et objets arrivent.",
+	"version_number": "0.2.0",
+	"description": "[EN] Journey to the Center of the Earth - early preview (work in progress): two characters, the Miner and the Pilot. The Pilot fights on foot with Sparky (a laser blaster) and the Drone, and can take on the epic quest 8R0-DR1LL: repair a rusty mining mecha piece by piece in the shop. Also: the Pickaxe, the Hard Hat, the Headlamp, the Piston, the Fruitful weapon class and the Scrap Hunter quest. Requires the Abyssal Terrors and Primal Dread DLCs, Brotato Tweak Suite and Quests. [FR] Voyage au Centre de la Terre - avant-première (en cours de développement) : deux personnages, le Mineur et le Pilote. Le Pilote se bat à pied avec Sparky (un flingue laser) et le Drone, et peut se lancer dans la quête épique 8R0-DR1LL : réparer pièce par pièce un mecha de minage rouillé en boutique. Aussi : la Pioche, le Casque de chantier, la Lampe frontale, le Piston, la classe d'armes Fructueuse et la quête Chasseur de ferraille. Nécessite les DLC Abyssal Terrors et Primal Dread, Brotato Tweak Suite et Quests.",
 	"website_url": "",
 	"dependencies": [
 		"Ethinil-BrotatoTweakSuite",

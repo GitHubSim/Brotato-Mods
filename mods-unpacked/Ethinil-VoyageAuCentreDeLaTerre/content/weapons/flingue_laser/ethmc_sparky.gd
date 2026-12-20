@@ -92,6 +92,7 @@ var _ethmc_additif: CanvasItemMaterial
 
 var _ethmc_depuis_tir: = 99.0
 var _ethmc_dernier_point = null   # Vector2 : dernier endroit visé (ou null)
+var _ethmc_age_point: = 99.0      # secondes depuis qu'on a vu un ennemi VIVANT à viser
 var _ethmc_intensite: = 0.0      # 0 = éteint, 1 = allumé (pour le fondu)
 var _ethmc_bout: = Vector2.ZERO   # bout du rayon (position dans le monde)
 var _ethmc_muzzle_origine = null
@@ -138,9 +139,12 @@ func _ready() -> void:
 		ligne.width_curve = evase
 
 	# Lueur et étincelles au point d'impact
-	_ethmc_impact = _ethmc_nouveau_rond(Color(1.0, 0.6, 0.3, 1.0))
+	# (couleurs tirées de celles du rayon : un drone bleu fait des étincelles bleues)
+	_ethmc_impact = _ethmc_nouveau_rond(couleur_rayon.lightened(0.3))
+	var fin_etincelles = couleur_rayon
+	fin_etincelles.a = 0.0
 	_ethmc_etincelles = _ethmc_nouvelles_particules(
-		Color(1.0, 0.85, 0.4, 1.0), Color(1.0, 0.3, 0.1, 0.0), 30, 0.35, 180.0, 160.0, 0.25)
+		couleur_coeur, fin_etincelles, 30, 0.35, 180.0, 160.0, 0.25)
 
 	# Surchauffe : grand halo rouge + petit cœur clair, et fumée
 	_ethmc_chaleur = _ethmc_nouveau_rond(Color(1, 1, 1, 1))
@@ -392,6 +396,12 @@ func _process(delta: float) -> void:
 	_ethmc_maj_chaleur()
 
 
+# Temps (s) pendant lequel le rayon reste sur l'endroit où sa cible est
+# morte, avant de s'éteindre. Et marge (px) au-delà de la portée.
+const ETHMC_SUIVI_MORT = 0.12
+const ETHMC_MARGE_PORTEE = 60.0
+
+
 func _ethmc_maj_rayon(delta: float) -> void:
 	_ethmc_depuis_tir += delta
 	var depart = muzzle.global_position
@@ -406,19 +416,37 @@ func _ethmc_maj_rayon(delta: float) -> void:
 	var ecart_tirs = current_stats.cooldown / 60.0 + 0.15
 	var allume = _ethmc_depuis_tir < ecart_tirs
 
+	# Le bout va sur la CIBLE verrouillée (le projectile apparaît sur elle,
+	# c'est donc elle qui prend les coups). On retient où elle était : si
+	# elle meurt (souvent dès le 1er tir), le rayon finit quand même son
+	# trajet jusqu'à l'endroit où elle est morte.
+	_ethmc_age_point += delta
+	var vise_noeud = cible if a_une_cible else _ethmc_premier_touche()
+	if vise_noeud != null:
+		_ethmc_dernier_point = ethmc_point_vise(vise_noeud, depart)
+		_ethmc_age_point = 0.0
+	# BUG du 18/12 (rayons « dans le sol » ou « très loin sans raison », surtout
+	# avec 6 drones qui se volent les kills) : l'ancien code gardait le rayon
+	# allumé ~0,35 s après la mort de la cible, pointé sur son cadavre ; et
+	# le dernier point n'était JAMAIS oublié, donc au rallumage le rayon
+	# pouvait partir vers un vieil endroit à l'autre bout de l'écran.
+	#  - plus rien de VIVANT à viser depuis un instant : on éteint (fondu) ;
+	#  - un point trop loin du canon (au-delà de la portée) n'est jamais visé.
+	if _ethmc_age_point > ETHMC_SUIVI_MORT:
+		allume = false
+	if _ethmc_dernier_point != null and depart.distance_to(_ethmc_dernier_point) > get_max_range() + ETHMC_MARGE_PORTEE:
+		_ethmc_dernier_point = null
+		allume = false
+
 	# Fondu : l'intensité monte ou descend en douceur
 	var visee = 1.0 if allume else 0.0
 	var etait_eteint = _ethmc_intensite <= 0.01
 	_ethmc_intensite = move_toward(_ethmc_intensite, visee, delta * vitesse_fondu)
+	# Complètement éteint : on OUBLIE l'ancien point et les anciens touchés
+	if _ethmc_intensite <= 0.01 and not allume:
+		_ethmc_dernier_point = null
+		_ethmc_touches = []
 
-	# Le bout va sur la CIBLE verrouillée (le projectile apparaît sur elle,
-	# c'est donc elle qui prend les coups). On retient où elle était : si
-	# elle meurt (souvent dès le 1er tir au début), le rayon finit quand même
-	# son trajet jusqu'à l'endroit où elle est morte, au lieu de rester
-	# planté devant le canon (« tir dans le sol »).
-	var vise_noeud = cible if a_une_cible else _ethmc_premier_touche()
-	if vise_noeud != null:
-		_ethmc_dernier_point = ethmc_point_vise(vise_noeud, depart)
 	# À l'ALLUMAGE, le bout est posé DIRECTEMENT sur la cible : le 1er tir
 	# touche tout de suite, le rayon doit déjà y être. Ensuite il GLISSE
 	# d'une cible à l'autre (et ne fait pas de dégâts avant d'arriver :

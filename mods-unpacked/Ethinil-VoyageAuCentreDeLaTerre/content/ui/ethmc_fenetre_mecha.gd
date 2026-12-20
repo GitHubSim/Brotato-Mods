@@ -108,7 +108,20 @@ onready var _prochain: RichTextLabel = $"%Prochain"
 # écrit [ING] et [MECA] ; _avec_icones les remplace par l'image du jeu.
 const ICONE_INGENIERIE = "res://items/stats/engineering.png"
 const ICONE_PIECE_MECA = "res://items/materials/meca_part_ui.png"
-const TAILLE_ICONE = 28
+# Godot 3 pose le BAS d'une image sur la ligne de base du texte (on ne peut
+# pas la centrer) : une icône à peu près de la hauteur des chiffres paraît
+# centrée, une plus grande dépasse vers le haut.
+const TAILLE_ICONE = 20
+
+
+# Un nombre en vert si la condition est remplie, en rouge sinon (BBCode).
+# On ne colore que le nombre : les icônes gardent leurs couleurs.
+const VERT_OK = "#5ae65a"
+const ROUGE_MANQUE = "#ff5a5a"
+
+
+func _colorer(texte: String, ok: bool) -> String:
+	return "[color=%s]%s[/color]" % [VERT_OK if ok else ROUGE_MANQUE, texte]
 
 
 func _avec_icones(texte: String) -> String:
@@ -120,7 +133,7 @@ onready var _fermer: Button = $"%Fermer"
 onready var _joker: Button = $"%Joker"
 onready var _assembler: Button = $"%Assembler"
 onready var _infobulle: PanelContainer = $"%Infobulle"
-onready var _regle: Label = $"%Regle"
+onready var _regle: RichTextLabel = $"%Regle"
 onready var _info_colonne: VBoxContainer = $"%InfoColonne"
 
 
@@ -334,20 +347,17 @@ func _rafraichir() -> void:
 	var suivant = "MK%d" % (stade + 1)
 	_assembler.visible = STADES.assemblage_pret(player_index)
 	if _assembler.visible:
-		# Le % ET l'Ingénierie sont là : on peut assembler
 		_assembler.text = tr("ETHMC_ASSEMBLER").format([suivant])
-		_prochain.bbcode_text = _avec_icones(tr("ETHMC_MK_PRET_COUT").format([suivant, STADES.pieces_mecas_requises(player_index)]))
-	elif STADES.stade_suivant_atteint(player_index):
-		# Le % est là, mais il manque de l'Ingénierie et / ou des pièces
-		# mécas : une ligne par chose qui manque
-		var manques = []
-		if not STADES.ingenierie_ok(player_index):
-			manques.append(tr("ETHMC_ASSEMBLER_INGE").format([suivant, STADES.INGENIERIE_REQUISE[stade + 1], STADES.ingenierie(player_index)]))
-		if not STADES.pieces_mecas_ok(player_index):
-			manques.append(tr("ETHMC_ASSEMBLER_PIECES").format([suivant, STADES.pieces_mecas_requises(player_index), RunData.get_player_meca_parts(player_index)]))
-		_prochain.bbcode_text = _avec_icones(PoolStringArray(manques).join("\n"))
-	elif stade < STADES.SEUILS.size():
-		_prochain.bbcode_text = _avec_icones(tr("ETHMC_FENETRE_PROCHAIN").format([suivant, STADES.SEUILS[stade], STADES.INGENIERIE_REQUISE[stade + 1], STADES.pieces_mecas_requises(player_index)]))
+	if stade < STADES.SEUILS.size():
+		# Les conditions du prochain MK sont TOUJOURS affichées, chaque
+		# nombre en vert (on l'a) ou en rouge (pas encore) :
+		#   ligne 1 : le % et l'Ingénierie
+		#   ligne 2 : le coût en pièces mécas et combien on en a, pour
+		#             qu'on pense à les garder au lieu de tout Rafistoler
+		_prochain.bbcode_text = _avec_icones(tr("ETHMC_FENETRE_PROCHAIN").format([suivant,
+			_colorer("%d %%" % STADES.SEUILS[stade], STADES.stade_suivant_atteint(player_index)),
+			_colorer(str(STADES.INGENIERIE_REQUISE[stade + 1]), STADES.ingenierie_ok(player_index)),
+			_colorer(str(STADES.pieces_mecas_requises(player_index)), STADES.pieces_mecas_ok(player_index))]))
 	else:
 		_prochain.bbcode_text = _avec_icones(tr("ETHMC_FENETRE_COMPLET"))
 	_maj_focus_assembler()
@@ -420,7 +430,8 @@ func _maj_joker() -> void:
 	var fini = PIECES.total(player_index) >= PIECES.POINTS_PAR_PIECE * PIECES.PIECES.size()
 	# Mecha fini : « Rafistoler » ne sert plus à rien, on le retire, ainsi
 	# que la fin de la règle qui en parle. Le focus est recâblé sans lui.
-	_regle.text = tr("ETHMC_FENETRE_REGLE_FINI" if fini else "ETHMC_FENETRE_REGLE")
+	# (RichTextLabel, pour l'icône de pièce méca ; [center] = centré)
+	_regle.bbcode_text = "[center]" + _avec_icones(tr("ETHMC_FENETRE_REGLE_FINI" if fini else "ETHMC_FENETRE_REGLE")) + "[/center]"
 	if fini:
 		if _joker.visible:
 			if _joker.has_focus():

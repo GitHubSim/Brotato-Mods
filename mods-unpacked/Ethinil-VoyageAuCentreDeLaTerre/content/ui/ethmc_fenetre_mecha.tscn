@@ -124,14 +124,16 @@ unique_name_in_owner = true
 rect_min_size = Vector2( 820, 480 )
 mouse_filter = 2
 
-[node name="Regle" type="Label" parent="Centre/Cadre/Marge/Colonne"]
+[node name="Regle" type="RichTextLabel" parent="Centre/Cadre/Marge/Colonne"]
 unique_name_in_owner = true
 rect_min_size = Vector2( 820, 0 )
-custom_colors/font_color = Color( 0.75, 0.75, 0.75, 1 )
-custom_fonts/font = ExtResource( 7 )
+custom_colors/default_color = Color( 0.75, 0.75, 0.75, 1 )
+custom_fonts/normal_font = ExtResource( 7 )
+bbcode_enabled = true
+bbcode_text = "ETHMC_FENETRE_REGLE"
 text = "ETHMC_FENETRE_REGLE"
-align = 1
-autowrap = true
+fit_content_height = true
+scroll_active = false
 
 [node name="Boutons" type="HBoxContainer" parent="Centre/Cadre/Marge/Colonne"]
 custom_constants/separation = 20

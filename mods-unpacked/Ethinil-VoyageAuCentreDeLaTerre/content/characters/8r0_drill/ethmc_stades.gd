@@ -62,9 +62,10 @@ const CANON_MAX = 70.0
 # Angle du canon au repos (pas de cible)
 const CANON_REPOS = -15.0
 
-# L'ARME du mecha change avec le stade : Sparky (à pied) puis Ember, Blaze,
-# Scorch, Inferno (MK1 à MK4). Elles font toutes partie du mecha : jamais en
-# boutique, échangées automatiquement à chaque changement de stade.
+# L'ARME du mecha change avec le stade : Sparky, le petit flingue laser (à
+# pied), puis Ember, Blaze, Scorch, Inferno (MK1 à MK4), échangées
+# automatiquement à chaque changement de stade. Sparky n'existe que dans la
+# quête 8R0-DR1LL (le Pilote, lui, a le Contrôleur de drone).
 const ARMES_PAR_STADE = [
 	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/flingue_laser/1/ethmc_flingue_laser_data.tres",
 	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/laser_mecha/ethmc_laser_1_data.tres",
@@ -72,7 +73,11 @@ const ARMES_PAR_STADE = [
 	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/laser_mecha/ethmc_laser_3_data.tres",
 	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/laser_mecha/ethmc_laser_4_data.tres",
 ]
+# Les armes PROPRES au mecha (Sparky et la MK-Gun) : ni recyclables, ni
+# combinables, ni mécanisables avant le MK4
 const IDS_ARMES_MECHA = ["weapon_ethmc_sparky", "weapon_ethmc_laser"]
+# Les armes que le mecha REMPLACE quand il change de stade (les mêmes)
+const IDS_ARMES_REMPLACEES = IDS_ARMES_MECHA
 
 # Taille du rayon de Sparky par stade (pilote, MK1… MK4)
 const ECHELLE_RAYON = [1.0, 1.5, 2.0, 2.6, 3.3]
@@ -230,14 +235,14 @@ static func changer_arme(player_index: int, joueur = null) -> void:
 	var armes: Array = RunData.get_player_weapons_ref(player_index)
 	for i in armes.size():
 		var arme = armes[i]
-		if not IDS_ARMES_MECHA.has(arme.weapon_id) or arme.my_id == voulue.my_id:
+		if not IDS_ARMES_REMPLACEES.has(arme.weapon_id) or arme.my_id == voulue.my_id:
 			continue
 		RunData.remove_weapon_by_index(i, player_index)
 		var nouvelle = RunData.add_weapon(voulue, player_index)
 		# En combat : on remplace aussi le nœud de l'arme sur le joueur
 		if joueur != null and is_instance_valid(joueur):
 			for noeud in joueur.current_weapons.duplicate():
-				if is_instance_valid(noeud) and IDS_ARMES_MECHA.has(noeud.weapon_id):
+				if is_instance_valid(noeud) and IDS_ARMES_REMPLACEES.has(noeud.weapon_id):
 					joueur.current_weapons.erase(noeud)
 					noeud.queue_free()
 			joueur.add_weapon(nouvelle, RunData.get_player_weapons_ref(player_index).size() - 1)

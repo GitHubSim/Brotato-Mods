@@ -1,0 +1,28 @@
+[gd_resource type="Resource" load_steps=16 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/ethin_interlude.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_camera.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_cinematique.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_dialogue.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_retour.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_puzzle.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_secousse.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_eveil.tres" type="Resource" id=8]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_fondu.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_flash.tres" type="Resource" id=10]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_boss.tres" type="Resource" id=11]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_animation.tres" type="Resource" id=12]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_gemme.tres" type="Resource" id=13]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_zoom.tres" type="Resource" id=14]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/exemple/ethin_exemple_beaute.tres" type="Resource" id=15]
+
+[resource]
+script = ExtResource( 1 )
+before_wave = 2
+counts_as_wave = true
+shop_after = true
+start_delay = 0.2
+replay_on_retry = false
+bar_height = 0.14
+bar_seconds = 0.7
+steps = [ ExtResource( 9 ), ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 2 ), ExtResource( 10 ), ExtResource( 7 ), ExtResource( 8 ), ExtResource( 12 ), ExtResource( 11 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ) ]

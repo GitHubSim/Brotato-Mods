@@ -22,7 +22,7 @@ extends Reference
 
 const PIECES = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_pieces.gd")
 const EFFET_TAS = preload("res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_effet_tas.gd")
-const IMAGES = "res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/tas/ethmc_tas_%s.png"
+const IMAGES = "res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/tas/ethmc_tas_%s_icone.png"
 
 # Début de l'identifiant des tas (« ethmc_tas_blindage »…) : sert à les
 # reconnaître (clic dans l'inventaire)

@@ -1,14 +1,58 @@
-# 8R0-DR1LL (personnage de Voyage au Centre de la Terre)
+# Le Pilote et la quête 8R0-DR1LL (Voyage au Centre de la Terre)
 
-> Depuis le 12/12/2026, 8R0-DR1LL fait partie du mod Ethinil-VoyageAuCentreDeLaTerre
-> (avant : mod séparé « Ethinil-Mecha »). Ses fichiers ont gardé le préfixe ethmc_.
-> Les extensions de script sont dans extensions/mecha/, le reste dans content/
-> (characters/8r0_drill, weapons/flingue_laser, weapons/laser_mecha, items/piston,
-> ui, cinematique, quete_droides). Le code de chargement est dans le mod_main.gd de VACDLT.
+> 8R0-DR1LL vient de l'ancien mod séparé « Ethinil-Mecha », intégré à
+> Ethinil-VoyageAuCentreDeLaTerre le 12/12/2026. Ses fichiers gardent le préfixe
+> `ethmc_`. Extensions de script : `extensions/mecha/` ; le reste : `content/`.
+> Le code de chargement est dans le `mod_main.gd` de VACDLT (`_ethmc_preparer`).
+>
+> **Depuis le 15-17/12/2026, 8R0-DR1LL n'est plus un personnage mais une quête.**
+> Le perso s'appelle le **Pilote** et se bat avec des drones. La section
+> « État actuel » ci-dessous fait foi ; les sections « Lot… » plus bas sont
+> l'historique (le perso 8R0-DR1LL y monte encore dans son mecha).
 
-Le personnage **8R0-DR1LL** : un pilote qui retape un mecha de minage rouillé, pièce par pièce, au fil des boutiques. Conception complète : doc projet `claude/mecha.md`.
+Dépend, comme tout VACDLT, de **Ethinil-BrotatoTweakSuite** (module Signature :
+couleur `mecha` dans les descriptions ; module Compact Classes : classes des
+armes du mecha) et de **Ethinil-Quests** (les quêtes 8R0-DR1LL et Chasseur de
+ferraille). Exige les 2 DLC (« méca uniquement » vient de Primal Dread).
 
-Préfixe : `ethmc_`. Dépend de **Signature** (couleur `mecha` dans les descriptions). Exige les 2 DLC (« méca uniquement » vient de Primal Dread).
+## État actuel (18/12/2026)
+
+### Le Pilote (le personnage)
+
+| Quoi | Où |
+|---|---|
+| Fiche du perso (`my_id` `character_ethmc_8r0_drill` gardé pour les sauvegardes, nom `CHARACTER_ETHMC_PILOTE`) | `content/characters/8r0_drill/ethmc_8r0_drill_data.tres` |
+| Ses stats (pas de mêlée, +3 % dégâts par arme, +25 Portée, +15 % gains d'Ingénierie, −3 Armure, −10 % Vitesse, −25 % gains de PV, −50 % gains de Dégâts à distance) | `content/characters/8r0_drill/pilote/` |
+| Son arme : le **Drone** (4 rangs), des drones laser qui flottent autour de lui, une couleur de rayon par rang, ciblage normal du jeu | `content/weapons/drone_sparky/` |
+| Armes de départ : le Drone + les armes à distance de base du jeu | fiche du perso (`starting_weapons`) |
+| Défi « gagner une partie avec le Pilote » : débloque le Drone pour tous | `content/characters/8r0_drill/ethmc_chal_pilote.tres` + `_ethmc_defi_pilote()` dans `mod_main.gd` |
+| Tant que le défi n'est pas réussi, le Drone apparaît quand même dans la boutique du Pilote | `extensions/mecha/item_service.gd` (`update_pools`) |
+
+### La quête épique 8R0-DR1LL (le mecha)
+
+| Quoi | Où |
+|---|---|
+| Fiche de la quête (`epic = true`, quête favorite du Pilote, arme à distance obligatoire) | `content/quete_mecha/ethmc_quete_mecha_data.tres` |
+| Persos exclus : Variant, Marchand d'armes, Pacifiste, Pyromane, Artificier (pas de pièces mécas possibles) et Droïde (trop facile) | même fiche, `excluded_characters` |
+| Départ : Sparky le flingue imposé, pas d'armes en boutique, kit de 3 pièces mécas | conditions de la quête |
+| Tout le mecha (pièces, Installer, MK-Gun, tas, cinématique) se déclenche si le joueur **possède l'objet de quête** | `ETHMC_PIECES.a_le_mecha(p)` dans `content/characters/8r0_drill/ethmc_pieces.gd` |
+| Boutique solo : « Installer » prend la case de « Bannir » | `extensions/mecha/shop_item.gd` |
+| Objectif accompli quand le dernier MK est assemblé (après la cinématique) | `ethmc_verifier_quete` dans `shop.gd` / `coop_shop.gd` |
+| Roi, Renégat, Curieux : les objets installés ne comptent pas | `extensions/mecha/run_data.gd` |
+
+### Sparky, les MK et les drones
+
+Un seul script de rayon pour tous : `content/weapons/flingue_laser/ethmc_sparky.gd`.
+Sur le nœud racine de chaque scène : `decharge_active` (explosion à court de
+munitions, seulement les MK), `alarme_active` (bip de surchauffe), couleurs du
+rayon (`couleur_rayon`, `couleur_halo`, `couleur_coeur`).
+
+### La quête Chasseur de ferraille
+
+`content/quete_droides/` : tuer des ennemis mécas rapporte des pièces mécas.
+Elle n'a plus de perso propriétaire.
+
+# Historique
 
 ## Lot 1 (07/12/2026) : le pilote à pied (« MK0 »)
 
@@ -144,6 +188,6 @@ Même scène et même script que Sparky (rayon, cible verrouillée, surchauffe),
 - Le bouton du mecha en boutique « respire » et affiche « MK2 prêt ! » quand on peut assembler.
 - **Cinématique** (`content/cinematique/ethmc_cinematique.gd`, images `ethmc_cine_mk1..4.png`) : silhouette noire, coups (étincelles, secousse, son), flash blanc, révélation en couleurs (c'est là que le stade change), « MK2 ! » et le nom de l'arme. Clic / A / Échap pour passer. Ligne de temps réglable en haut du fichier. À la fin, la boutique se rafraîchit et la fenêtre du mecha se rouvre.
 
-## À venir
+## À venir (note du 11/12, avant le Pilote)
 
 Lot 4.3 : remplacé par les 6 tas de ferraille. Coop (boutons Installer et fenêtre). Boutique qui favorise les pièces incomplètes. Cinématique : version 2 avec les dessins du pilote au travail et des sons dédiés.

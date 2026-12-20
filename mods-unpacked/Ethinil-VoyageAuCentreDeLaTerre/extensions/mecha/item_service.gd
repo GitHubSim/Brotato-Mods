@@ -63,3 +63,50 @@ func ethmc_stade_du_proprietaire(weapon) -> int:
 func apply_item_effect_modifications(item: ItemParentData, player_index: int) -> ItemParentData:
 	item = .apply_item_effect_modifications(item, player_index)
 	return ETHMC_PIECES.marquer_demontable(item, player_index)
+
+
+# =============================================================================
+#  Sparky le drone dans la BOUTIQUE DU PILOTE, même avant de l'avoir débloqué.
+#
+#  Le jeu ne met en boutique que les armes débloquées (init_unlocked_pool).
+#  Sparky se débloque pour tout le monde en gagnant avec le Pilote… mais le
+#  Pilote, lui, doit pouvoir en racheter dès sa première partie (pour en
+#  avoir plusieurs et les combiner).
+#
+#  update_pools est appelée par le jeu à CHAQUE tirage d'un article, pour
+#  CE joueur et CE tier : le jeu s'en sert déjà pour ajouter les objets
+#  mécas / mutants de Primal Dread. On fait pareil : si ce joueur est le
+#  Pilote et que Sparky n'est pas débloqué, on ajoute le Sparky de ce tier.
+#  (En coop, les autres joueurs ne le voient donc pas.)
+# =============================================================================
+
+# ATTENTION : PAS de preload() ici. Ce script est installé par le ModLoader
+# au tout début, avant que le jeu ait créé ses singletons (Utils, Keys…).
+# Un preload charge le fichier TOUT DE SUITE : la fiche du drone charge
+# ses stats, dont le _init() appelle Utils… qui n'existe pas encore →
+# « Nonexistent function 'convert_to_hash_array' in base 'Nil' ».
+# On charge donc les fiches avec load(), la première fois qu'on en a besoin
+# (en pleine partie, tout est prêt).
+const ETHMC_CHEMINS_DRONES = [
+	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/drone_sparky/ethmc_drone_1_data.tres",
+	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/drone_sparky/ethmc_drone_2_data.tres",
+	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/drone_sparky/ethmc_drone_3_data.tres",
+	"res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/drone_sparky/ethmc_drone_4_data.tres",
+]
+var _ethmc_drones = []
+
+
+func update_pools(pool: Array, backup_pool: Array, player_index: int, item_tier: int, type: int) -> void:
+	.update_pools(pool, backup_pool, player_index, item_tier, type)
+	if type != TierData.WEAPONS or not ETHMC_PIECES.est_le_pilote(player_index):
+		return
+	# Déjà débloqué : il est déjà dans la boutique, comme toute arme
+	if ProgressData.weapons_unlocked.has(Keys.generate_hash("weapon_ethmc_drone")):
+		return
+	if _ethmc_drones.empty():
+		for chemin in ETHMC_CHEMINS_DRONES:
+			_ethmc_drones.push_back(load(chemin))
+	for drone in _ethmc_drones:
+		if drone.tier == item_tier:
+			pool.push_back(drone)
+			backup_pool.push_back(drone)

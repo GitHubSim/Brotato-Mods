@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/drone_sparky/ethmc_drone_1.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/weapons/drone_sparky/ethmc_drone_3.png" type="Texture" id=2]
+
+[node name="Sparky" instance=ExtResource( 1 )]
+couleur_rayon = Color( 0.75, 0.35, 1.0, 1 )
+couleur_halo = Color( 0.65, 0.25, 1.0, 0.35 )
+couleur_coeur = Color( 0.95, 0.8, 1.0, 1 )
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource( 2 )
+
+[node name="Muzzle" parent="Sprite" index="1"]
+position = Vector2( 21, -2 )

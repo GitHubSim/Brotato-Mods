@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_dialogue.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_replique.gd" type="Script" id=2]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 2 )
+speaker = 1
+text = "ETHIN_EXEMPLE_BEAUTE"
+side = 0
+
+[resource]
+script = ExtResource( 1 )
+freeze_game = true
+show_bars = true
+play_with_next = false
+can_skip = true
+lines = [ SubResource( 1 ) ]
+letters_per_second = 25.0
+auto_seconds = 0.0

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=8 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_boss.gd" type="Script" id=1]
+[ext_resource path="res://entities/units/enemies/crash_zone/elites/colossus/colossus.tscn" type="PackedScene" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_gardien.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_gardien_socle.png" type="Texture" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/etapes/ethin_objet.gd" type="Script" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/interludes/images/ethin_gemme_jaune.png" type="Texture" id=6]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 5 )
+image = ExtResource( 6 )
+height = 80.0
+radius = 70.0
+
+[resource]
+script = ExtResource( 1 )
+show_bars = false
+play_with_next = false
+objective = "ETHIN_EXEMPLE_BOSS"
+time_limit = 0.0
+reward_materials = 0
+boss_scene = ExtResource( 2 )
+map_point = Vector2( 0.45, 0.75 )
+health_percent = 200
+contact_damage_percent = 200
+look = ExtResource( 3 )
+look_height = 270.0
+leftover_image = ExtResource( 4 )
+drop_crate = false
+dropped_object = SubResource( 1 )
+clear_map = true

@@ -2,8 +2,11 @@ extends "res://ui/menus/ingame/character_panel_ui.gd"
 
 # =============================================================================
 #  Grand panneau du personnage (écran de sélection du perso et de l'arme) :
-#  pour 8R0-DR1LL, on montre la GRANDE IMAGE (le pilote devant son épave) au
-#  lieu de la patate dessinée en direct.
+#  pour le PILOTE qui a pris la quête 8R0-DR1LL, on montre la GRANDE IMAGE
+#  (le pilote devant son épave) au lieu de la patate dessinée en direct.
+#  17/12 : le Pilote est un perso « normal » ; sur l'écran du choix du perso
+#  (et du choix de la quête, avant de l'accepter) on voit sa patate comme
+#  les autres. L'épave n'arrive qu'une fois la quête acceptée.
 #
 #  Le jeu dessine la patate avec des nœuds 2D (« CharacterAnimation ») posés
 #  sur un petit sol (« TileMap »). On garde le sol et son cadre, on cache la
@@ -18,6 +21,10 @@ extends "res://ui/menus/ingame/character_panel_ui.gd"
 #  autres persos.
 # =============================================================================
 
+const ETHMC_QUETES = preload("res://mods-unpacked/Ethinil-Quests/content/ethq.gd")
+# La quête qui fait venir l'épave
+const ETHMC_QUETE_MECHA = "item_ethmc_quete_mecha"
+
 # Id du perso -> image à afficher (on pourra en ajouter d'autres)
 const ETHMC_PORTRAITS = {
 	"character_ethmc_8r0_drill": "res://mods-unpacked/Ethinil-VoyageAuCentreDeLaTerre/content/characters/8r0_drill/ethmc_portrait.png",
@@ -30,11 +37,13 @@ const ETHMC_TAILLE = Vector2(212, 234)
 var _ethmc_portrait: TextureRect = null
 # Le perso affiché (pour refaire l'affichage quand la mise en page change)
 var _ethmc_donnees = null
+var _ethmc_joueur = 0
 
 
 func set_data(p_item_data: ItemParentData, _player_index: int) -> void:
 	# D'abord le panneau normal du jeu, puis notre retouche
 	.set_data(p_item_data, _player_index)
+	_ethmc_joueur = _player_index
 	_ethmc_maj_portrait(p_item_data)
 
 
@@ -58,7 +67,7 @@ func _ethmc_maj_portrait(donnees) -> void:
 	var chemin = ""
 	# Mise en page étroite (coop) : une seule colonne. Pas de grande image.
 	var etroit = _character_infos_container.columns == 1
-	if donnees != null and ETHMC_PORTRAITS.has(donnees.my_id) and not etroit:
+	if donnees != null and ETHMC_PORTRAITS.has(donnees.my_id) and not etroit and _ethmc_quete_prise():
 		chemin = ETHMC_PORTRAITS[donnees.my_id]
 
 	# Pas notre perso : on remet la patate du jeu
@@ -81,3 +90,44 @@ func _ethmc_maj_portrait(donnees) -> void:
 	_ethmc_portrait.texture = load(chemin)
 	_ethmc_portrait.visible = true
 	_characterAnimation.visible = false
+
+
+# Ce joueur a-t-il ACCEPTÉ la quête 8R0-DR1LL ? Jamais sur l'écran du choix
+# du perso : si on y revient avec « Retour », la quête de la partie
+# précédente est peut-être encore notée (elle n'est retirée qu'en
+# rouvrant l'écran des quêtes).
+func _ethmc_quete_prise() -> bool:
+	var scene = get_tree().current_scene if is_inside_tree() else null
+	if scene != null and scene.filename == MenuData.character_selection_scene:
+		return false
+	return ETHMC_QUETES.a_la_quete(_ethmc_joueur, ETHMC_QUETE_MECHA)
+
+
+
+# =============================================================================
+#  La radiocommande du Pilote, dans ce panneau aussi : visible seulement si
+#  la liste affichée contient au moins un Sparky. Sur l'écran de choix du
+#  perso, il n'y a pas encore d'arme : elle n'apparaît donc pas.
+#  apply_objects_display reçoit les armes ET les objets ; il ne passe que
+#  les objets à apply_items_appearance. On note donc s'il y a un drone avant.
+# =============================================================================
+
+var _ethmc_avec_drone = false
+
+
+func apply_objects_display(all_objects: Array, character: ItemParentData) -> void:
+	_ethmc_avec_drone = false
+	for objet in all_objects:
+		if objet is WeaponData and objet.weapon_id == "weapon_ethmc_drone":
+			_ethmc_avec_drone = true
+			break
+	.apply_objects_display(all_objects, character)
+	_ethmc_avec_drone = false
+
+
+func apply_items_appearance(all_items: Array) -> void:
+	.apply_items_appearance(all_items)
+	for sprite in all_sprites_appearance:
+		if is_instance_valid(sprite) and sprite.texture != null \
+				and sprite.texture.resource_path.ends_with("ethmc_radiocommande.png"):
+			sprite.visible = _ethmc_avec_drone

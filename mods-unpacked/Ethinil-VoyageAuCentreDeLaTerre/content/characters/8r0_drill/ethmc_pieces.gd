@@ -126,7 +126,29 @@ static func icone(piece: int) -> Texture:
 	return load(ICONES % PIECES[piece]) as Texture
 
 
-static func est_le_perso(player_index: int) -> bool:
+# Ce joueur a-t-il le MECHA 8R0-DR1LL ? C'est LA question que se posent
+# toutes les mécaniques du mecha (bouton en boutique, Installer, tas de
+# ferraille, fenêtre, cinématique, mecha en combat).
+# Depuis le 17/12, le Pilote est un perso CLASSIQUE (6 emplacements
+# d'armes, Sparky) et le mecha est une QUÊTE (content/quete_mecha/), que
+# tout le monde peut prendre (c'est la quête prévue pour le Pilote).
+# On regarde si la quête est dans les OBJETS du joueur, plutôt que de
+# demander au mod Quests (ETHQ.a_la_quete) : le suivi du mod Quests n'est
+# pas sauvegardé (une partie reprise l'oublierait), les objets si.
+const ID_QUETE = "item_ethmc_quete_mecha"
+
+
+static func a_le_mecha(player_index: int) -> bool:
+	if player_index < 0 or player_index >= RunData.players_data.size():
+		return false
+	for objet in RunData.players_data[player_index].items:
+		if objet != null and objet.my_id == ID_QUETE:
+			return true
+	return false
+
+
+# Ce joueur joue-t-il le Pilote (le personnage) ?
+static func est_le_pilote(player_index: int) -> bool:
 	if player_index < 0 or player_index >= RunData.players_data.size():
 		return false
 	var perso = RunData.get_player_character(player_index)
@@ -216,7 +238,7 @@ static func points_objet(item) -> int:
 
 # Le bouton « Installer » doit-il apparaître pour cet objet ?
 static func peut_installer(item, player_index: int) -> bool:
-	if not est_le_perso(player_index):
+	if not a_le_mecha(player_index):
 		return false
 	var piece = piece_de(item, player_index)
 	return (piece >= 0 and not est_reparee(player_index, piece)
@@ -404,7 +426,7 @@ const META_DEMONTABLE = "ethmc_demontable"
 static func marquer_demontable(item, player_index: int):
 	if not (item is ItemData) or item is WeaponData:
 		return item
-	if not est_le_perso(player_index) or not dans_la_liste(item):
+	if not a_le_mecha(player_index) or not dans_la_liste(item):
 		return item
 	if randf() >= CHANCE_DEMONTABLE:
 		return item
