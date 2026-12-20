@@ -8,8 +8,8 @@
 script = ExtResource( 1 )
 soft_loop = ExtResource( 2 )
 strong_loop = ExtResource( 3 )
-volume_min = -5.0
-volume_max = 4.0
+volume_min = -7.0
+volume_max = 1.0
 pitch_min = 0.95
 pitch_max = 1.1
 fade_time = 0.15

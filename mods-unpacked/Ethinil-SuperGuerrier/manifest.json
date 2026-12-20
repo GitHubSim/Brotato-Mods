@@ -1,7 +1,7 @@
 {
 	"name": "SuperGuerrier",
 	"namespace": "Ethinil",
-	"version_number": "0.1.0",
+	"version_number": "0.1.1",
 	"description": "[EN] Super Warrior: an unarmed fighter who powers up by standing still. Fill your gauge to climb 6 tiers that you never lose, and teleport to safety when you dodge. Requires the Abyssal Terrors and Primal Dread DLCs. [FR] Super Guerrier : un combattant à mains nues qui monte en puissance en restant immobile. Remplissez votre jauge pour gravir 6 paliers que vous ne perdez jamais, et téléportez-vous à l'abri quand vous esquivez. Nécessite les DLC Abyssal Terrors et Primal Dread.",
 	"website_url": "",
 	"dependencies": [
