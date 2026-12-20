@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/content/ethin_interlude.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/exemple/ethin_exemple_fondu.tres" type="Resource" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/exemple/ethin_exemple_camera.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/exemple/ethin_exemple_cinematique.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/exemple/ethin_exemple_dialogue.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Ethinil-Interlude/exemple/ethin_exemple_retour.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+before_wave = 2
+counts_as_wave = false
+shop_after = false
+start_delay = 0.2
+replay_on_retry = false
+bar_height = 0.14
+bar_seconds = 0.7
+steps = [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ) ]

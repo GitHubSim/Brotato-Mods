@@ -1,0 +1,30 @@
+{
+	"name": "Interlude",
+	"namespace": "Ethinil",
+	"version_number": "0.1.0",
+	"description": "[EN] Library for modders: plays a special moment just before a chosen wave, or as a bonus wave. Cutscenes, dialogues with portraits, camera moves, fades, screen shake, screen filters (black and white, old film, sepia, night, glitch, underwater, rain, snow, blood...), small playable steps (pick up objects, light puzzle with statues, boss fight). Set up in the Godot Inspector. Adds no content on its own. [FR] Bibliothèque pour moddeurs : joue un moment spécial juste avant une vague choisie, ou en vague bonus. Cinématiques, dialogues avec portraits, mouvements de caméra, fondus, tremblements, filtres d'écran (noir et blanc, vieux film, sépia, nuit, glitch, sous l'eau, pluie, neige, sang...), petites étapes jouables (ramasser des objets, puzzle de lumière avec des statues, combat de boss). Se règle dans l'Inspecteur de Godot. N'ajoute aucun contenu à elle seule.",
+	"website_url": "",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": [
+				"Ethinil"
+			],
+			"optional_dependencies": [],
+			"compatible_game_version": [
+				"1.2.0.3"
+			],
+			"compatible_mod_loader_version": [
+				"6.3.0"
+			],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": [
+				"Library"
+			],
+			"config_schema": {},
+			"description_rich": "",
+			"image": null
+		}
+	}
+}
