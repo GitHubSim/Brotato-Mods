@@ -13,3 +13,4 @@ effect_sign = 3
 custom_args = [  ]
 banned_weapons = [  ]
 banned_effect_keys = [ "break_on_hit" ]
+banned_classes = [ "set_ethereal" ]

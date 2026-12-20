@@ -1,7 +1,7 @@
 {
 	"name": "LoupGarou",
 	"namespace": "Ethinil",
-	"version_number": "0.1.0",
+	"version_number": "0.1.1",
 	"description": "[EN] Werewolf: a weakened character who turns into a werewolf at each full moon, until the end of the wave. Weaknesses become strengths, weapons fuse into 2 Bestial Claws, and every full moon makes you stronger for good. Requires the Abyssal Terrors and Primal Dread DLCs. [FR] Loup-garou : un personnage affaibli qui se transforme en loup-garou à chaque pleine lune, jusqu'à la fin de la vague. Ses malus deviennent des bonus, ses armes fusionnent en 2 Griffes Bestiales, et chaque pleine lune le renforce pour de bon. Nécessite les DLC Abyssal Terrors et Primal Dread.",
 	"website_url": "",
 	"dependencies": [

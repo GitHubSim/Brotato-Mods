@@ -22,7 +22,6 @@
 [ext_resource path="res://weapons/melee/fighting_stick/1/fighting_stick_data.tres" type="Resource" id=12]
 [ext_resource path="res://weapons/melee/cactus_mace/1/cactus_mace_data.tres" type="Resource" id=13]
 [ext_resource path="res://weapons/melee/spiky_shield/1/spiky_shield_data.tres" type="Resource" id=14]
-[ext_resource path="res://weapons/melee/ghost_flint/1/ghost_flint_data.tres" type="Resource" id=15]
 [ext_resource path="res://weapons/melee/whip/1/whip_data.tres" type="Resource" id=17]
 [ext_resource path="res://weapons/melee/awl/1/awl_data.tres" type="Resource" id=18]
 [ext_resource path="res://weapons/melee/shovel/1/shovel_data.tres" type="Resource" id=19]
@@ -51,6 +50,7 @@
 [ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_lunes_vitesse_attaque.tres" type="Resource" id=54]
 [ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_ingenierie.tres" type="Resource" id=55]
 [ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_classes_affichage.tres" type="Resource" id=56]
+[ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_texte_ethere.tres" type="Resource" id=62]
 [ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_lunes_pv.tres" type="Resource" id=57]
 [ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_lunes_regen.tres" type="Resource" id=58]
 [ext_resource path="res://mods-unpacked/Ethinil-LoupGarou/content/characters/loup_garou/loup_garou_lunes_critique.tres" type="Resource" id=59]
@@ -68,7 +68,7 @@ icon = ExtResource( 2 )
 name = "CHARACTER_ETHLG_LOUP_GAROU"
 tier = 0
 value = 1
-effects = [ ExtResource( 29 ), ExtResource( 20 ), ExtResource( 39 ), ExtResource( 55 ), ExtResource( 22 ), ExtResource( 23 ), ExtResource( 24 ), ExtResource( 25 ), ExtResource( 26 ), ExtResource( 30 ), ExtResource( 31 ), ExtResource( 32 ), ExtResource( 21 ), ExtResource( 27 ), ExtResource( 56 ), ExtResource( 51 ), ExtResource( 52 ), ExtResource( 53 ), ExtResource( 54 ), ExtResource( 57 ), ExtResource( 58 ), ExtResource( 59 ), ExtResource( 33 ), ExtResource( 50 ), ExtResource( 38 ), ExtResource( 37 ), ExtResource( 34 ), ExtResource( 35 ) ]
+effects = [ ExtResource( 29 ), ExtResource( 20 ), ExtResource( 62 ), ExtResource( 39 ), ExtResource( 55 ), ExtResource( 22 ), ExtResource( 23 ), ExtResource( 24 ), ExtResource( 25 ), ExtResource( 26 ), ExtResource( 30 ), ExtResource( 31 ), ExtResource( 32 ), ExtResource( 21 ), ExtResource( 27 ), ExtResource( 56 ), ExtResource( 51 ), ExtResource( 52 ), ExtResource( 53 ), ExtResource( 54 ), ExtResource( 57 ), ExtResource( 58 ), ExtResource( 59 ), ExtResource( 33 ), ExtResource( 50 ), ExtResource( 38 ), ExtResource( 37 ), ExtResource( 34 ), ExtResource( 35 ) ]
 tracking_text = ""
 is_lockable = true
 unlock_codex_descr_after_get_it = 1
@@ -85,6 +85,6 @@ banned_item_groups = [  ]
 banned_items = [  ]
 banned_upgrades = [  ]
 banned_meca_stats = [  ]
-starting_weapons = [ ExtResource( 7 ), ExtResource( 40 ), ExtResource( 41 ), ExtResource( 42 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 15 ), ExtResource( 17 ), ExtResource( 18 ), ExtResource( 19 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 45 ), ExtResource( 46 ), ExtResource( 47 ), ExtResource( 48 ), ExtResource( 49 ), ExtResource( 60 ), ExtResource( 61 ) ]
+starting_weapons = [ ExtResource( 7 ), ExtResource( 40 ), ExtResource( 41 ), ExtResource( 42 ), ExtResource( 8 ), ExtResource( 9 ), ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 13 ), ExtResource( 14 ), ExtResource( 17 ), ExtResource( 18 ), ExtResource( 19 ), ExtResource( 43 ), ExtResource( 44 ), ExtResource( 45 ), ExtResource( 46 ), ExtResource( 47 ), ExtResource( 48 ), ExtResource( 49 ), ExtResource( 60 ), ExtResource( 61 ) ]
 starting_items = [  ]
 required_item_set = ""
