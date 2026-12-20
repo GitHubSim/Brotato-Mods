@@ -1,7 +1,7 @@
 {
 	"name": "Quests",
 	"namespace": "Ethinil",
-	"version_number": "0.1.0",
+	"version_number": "0.2.0",
 	"description": "[EN] Quests: after choosing your character, accept a quest (an objective and its reward). Requires the Abyssal Terrors and Primal Dread DLCs. [FR] Quêtes : après le choix du perso, acceptez une quête (un objectif et sa récompense). Nécessite les DLC Abyssal Terrors et Primal Dread.",
 	"website_url": "",
 	"dependencies": [

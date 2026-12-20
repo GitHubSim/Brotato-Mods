@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://global/update_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Ethinil-BrotatoTweakSuite/roster/vanilla/ethro_vanilla_icone.png" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Ethinil-BrotatoTweakSuite/roster/vanilla/ethro_vanilla_logo.png" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Ethinil-BrotatoTweakSuite/roster/vanilla/ethro_vanilla_banniere.png" type="Texture" id=4]
+
+[resource]
+script = ExtResource( 1 )
+id = "ethro_vanilla"
+name = "ETHRO_VANILLA"
+update_type = 1
+icon = ExtResource( 2 )
+color = Color( 1, 0.941176, 0.784314, 1 )
+baner_logo = ExtResource( 3 )
+baner_illu = ExtResource( 4 )

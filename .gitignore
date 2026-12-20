@@ -25,6 +25,9 @@
 /mods-unpacked/*
 !/mods-unpacked/Ethinil-*/
 
+#    ...SAUF nos outils de test, qui ne doivent pas être publiés
+/mods-unpacked/Ethinil-Debug/
+
 # 4. Fichiers parasites de Windows, même dans nos mods
 Thumbs.db
 desktop.ini
