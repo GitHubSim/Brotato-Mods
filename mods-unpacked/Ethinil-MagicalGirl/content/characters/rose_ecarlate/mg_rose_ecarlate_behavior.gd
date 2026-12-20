@@ -2,7 +2,8 @@ extends PlayerEffectBehavior
 
 # =============================================================================
 #  Rose Écarlate : ce qui se passe quand elle ESQUIVE un coup.
-#    - Riposte écarlate : une rose part vers l'ennemi le plus proche ;
+#    - Riposte écarlate : sa meilleure arme frappe aussitôt l'ennemi le
+#      plus proche (un coup en plus, sans toucher à sa recharge) ;
 #    - Pas de danse : +10 % de vitesse pendant 2 s (une nouvelle esquive
 #      relance les 2 s, sans cumuler). Pendant ce temps, il sème quelques
 #      pétales derrière lui, qui restent au sol et s'effacent doucement.
@@ -24,9 +25,7 @@ const PETALE_TENUE = 0.5         # temps où le pétale reste bien visible
 const PETALE_FONDU = 0.9         # puis temps pour s'effacer
 
 var _effet = null
-var _stats_rose = null          # stats de la rose calculées pour CE joueur
 var _vitesse_active: bool = false
-var _args_tir = WeaponServiceSpawnProjectileArgs.new()
 var _compteur_petale: float = 0.0
 var _dernier_petale: Vector2 = Vector2.INF
 
@@ -41,11 +40,6 @@ func _ready() -> void:
 	_effet = _trouver_effet()
 	if _effet == null:
 		return
-	# Comme le Sabre laser pour ses tirs renvoyés : les stats de la rose sont
-	# calculées une fois par vague avec les stats du joueur (dégâts à distance,
-	# critique…). « true » = tir spécial, pas une arme tenue en main.
-	if _effet.stats_riposte != null:
-		_stats_rose = WeaponService.init_ranged_stats(_effet.stats_riposte, _player_index, true)
 	_parent.connect("took_damage", self, "_sur_coup_recu")
 	_minuteur.connect("timeout", self, "_fin_pas_de_danse")
 
@@ -60,20 +54,49 @@ func _sur_coup_recu(_unit, _value, _knockback, _is_crit, is_dodge, _is_protected
 
 
 # --- Riposte écarlate ---------------------------------------------------------
+# RIPOSTE = UN COUP DE SA MEILLEURE ARME (14/12). Au lieu d'un projectile à
+# part, on fait attaquer une de ses VRAIES armes, comme si elle avait trouvé
+# une cible : épée qui balaie, rose qui part avec ses épines, etc. Tout ce
+# que fait l'arme (effets, perçage du couple…) marche donc tout seul.
+# On est au milieu d'un coup reçu : on attaque juste après (call_deferred).
 func _riposte() -> void:
-	if _stats_rose == null:
+	call_deferred("_riposte_differee")
+
+
+func _riposte_differee() -> void:
+	if _parent == null or _parent.dead:
 		return
 	var cible = _ennemi_le_plus_proche()
 	if cible == null:
 		return
-	var depart = _parent.global_position
-	var direction = (cible.global_position - depart).angle()
-	_args_tir.deferred = true           # on est au milieu d'un coup reçu : on tire juste après
-	_args_tir.effects = []
-	_args_tir.from_player_index = _player_index
-	_args_tir.knockback_direction = Vector2(cos(direction), sin(direction))
-	# « from » = la patate : c'est elle que le jeu crédite des dégâts
-	var _rose = WeaponService.spawn_projectile(depart, _stats_rose, direction, _parent, _args_tir)
+	var arme = _meilleure_arme_libre()
+	if arme == null:
+		return
+	var distance = arme.global_position.distance_to(cible.global_position)
+	# Ce que fait weapon.gd quand il décide de tirer (_physics_process) :
+	# une cible, l'arme tournée vers elle, « en train d'attaquer », puis shoot()
+	arme._current_target = [cible, distance]
+	arme.rotation = (cible.global_position - arme.global_position).angle()
+	# shoot() relance la recharge de l'arme : on la remet comme avant, pour
+	# que la riposte soit un coup EN PLUS et pas un coup avancé
+	var recharge = arme._current_cooldown
+	arme._is_shooting = true
+	arme.shoot()
+	arme._current_cooldown = recharge
+
+
+# Sa meilleure arme : le plus haut tier, puis les plus gros dégâts. On ne
+# prend que les armes qui ne sont pas déjà en pleine attaque (une arme ne
+# peut faire qu'un coup à la fois).
+func _meilleure_arme_libre():
+	var meilleure = null
+	for arme in _parent.current_weapons:
+		if not is_instance_valid(arme) or arme._is_shooting:
+			continue
+		if meilleure == null or arme.tier > meilleure.tier \
+				or (arme.tier == meilleure.tier and arme.current_stats.damage > meilleure.current_stats.damage):
+			meilleure = arme
+	return meilleure
 
 
 func _ennemi_le_plus_proche():

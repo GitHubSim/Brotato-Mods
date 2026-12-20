@@ -30,7 +30,6 @@ const PERSOS = [
 # Défis du mod (gagner avec la Magical Girl débloque la Rose Écarlate)
 const DEFIS = [
 	"content/challenges/chal_mg_magical_girl.tres",
-	"content/challenges/chal_mg_transformations.tres",
 ]
 
 # Armes du mod (une fiche par tier, comme le jeu de base)
@@ -71,8 +70,9 @@ func _init() -> void:
 
 	# Transformation à mi-vague : reprend _on_HalfWaveTimer_timeout() du jeu
 	ModLoaderMod.install_script_extension(dir + "extensions/main.gd")
-	# Charme des ennemis : aussi actif quand on joue la Rose Écarlate
-	ModLoaderMod.install_script_extension(dir + "extensions/charm_enemy_effect_behavior.gd")
+	# Écran de choix du perso : débloque la Rose Écarlate si le défi de la
+	# Magical Girl est réussi (la sauvegarde est rechargée après nos _ready)
+	ModLoaderMod.install_script_extension(dir + "extensions/character_selection.gd")
 
 
 func _ready() -> void:
@@ -182,12 +182,6 @@ func _ready() -> void:
 	ItemService.invalidate_items_cache()
 	ItemService.invalidate_weapons_cache()
 	ItemService.invalidate_characters_cache()
-
-	# Défi « Cœur d'héroïne » : affiche la progression dans le menu des défis,
-	# et le valide tout de suite si le compteur a déjà atteint l'objectif
-	# (APRÈS avoir ajouté nos objets : le jeu doit trouver la Montre pour la
-	# débloquer)
-	load(dir + "content/challenges/mg_compteur_transformations.gd").new().verifier()
 
 	ModLoaderLog.info("Ready", LOG_NAME)
 

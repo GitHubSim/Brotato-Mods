@@ -11,7 +11,7 @@ EFFECT_ETHMG_FARDEAU_CRISTAL,[c=character]Burden of the crystal:[/c],[c=characte
 WEAPON_ETHMG_ROSE,Rose,Rose
 EFFECT_ETHMG_ROSE_COUPLE,[c=character]Magical Girl and Scarlet Rose:[/c] roses pierce 1 enemy,[c=character]Magical Girl et Rose Écarlate :[/c] les roses transpercent 1 ennemi
 CHARACTER_ETHMG_ROSE_ECARLATE,Scarlet Rose,Rose Écarlate
-EFFECT_ETHMG_RIPOSTE_ECARLATE,"[c=character]Scarlet riposte:[/c] every time you dodge, you answer with a rose thrown at the nearest enemy.","[c=character]Riposte écarlate :[/c] à chaque esquive, vous répondez d'une rose lancée sur l'ennemi le plus proche."
+EFFECT_ETHMG_RIPOSTE_ECARLATE,"[c=character]Scarlet riposte:[/c] every time you dodge, you answer with a strike from your best weapon on the nearest enemy.","[c=character]Riposte écarlate :[/c] à chaque esquive, vous répondez d'un coup de votre meilleure arme sur l'ennemi le plus proche."
 EFFECT_ETHMG_PAS_DE_DANSE,[c=character]Dance step:[/c] each dodge gives you +10 [tr=STAT_SPEED] for 2 seconds.,[c=character]Pas de danse :[/c] chaque esquive vous donne +10 [tr=STAT_SPEED] pendant 2 secondes.
 EFFECT_ETHMG_COUP_DE_GRACE,[c=character]Coup de grâce:[/c] your critical hits have a 10% chance to charm the enemy.,[c=character]Coup de grâce :[/c] vos coups critiques ont 10 % de chance de charmer l'ennemi.
 EFFECT_ETHMG_COQUET,[c=character]Vain:[/c] you would rather lose a wave than let anyone touch your cape or your hair! (Hats and wings are invisible),[c=character]Coquet :[/c] vous préférez perdre une vague plutôt qu'on touche à votre cape ou à votre coiffure ! (Les chapeaux et les ailes sont invisibles)

@@ -10,7 +10,7 @@
 [resource]
 script = ExtResource( 1 )
 my_id = "item_ethmg_montre_coeur"
-unlocked_by_default = false
+unlocked_by_default = true
 can_be_looted = true
 icon = ExtResource( 2 )
 name = "ITEM_ETHMG_MONTRE_COEUR"

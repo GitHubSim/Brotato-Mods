@@ -8,22 +8,14 @@ extends NullEffect
 #  texte de la 1re ligne (Riposte écarlate). Le travail est fait par :
 #    - mg_rose_ecarlate_behavior.gd (comportement de joueur, comme la
 #      Purification) : Riposte écarlate + Pas de danse, à chaque esquive ;
-#    - extensions/main.gd : Coup de grâce (charme sur coup critique).
 #  « Coquet » n'a pas de code : c'est une astuce d'apparences dans la fiche.
 # =============================================================================
 
 const ID = "ethmg_rose_ecarlate"
 
-# Riposte écarlate : la rose lancée à chaque esquive (dégâts, scaling,
-# projectile… comme une petite arme, voir rose_ecarlate_riposte_stats.tres)
-export(Resource) var stats_riposte = null
-
 # Pas de danse : +X % de vitesse pendant Y secondes après une esquive
 export(int) var vitesse_bonus = 10
 export(float) var vitesse_duree = 2.0
-
-# Coup de grâce : chance (en %) de charmer l'ennemi sur un coup critique
-export(int) var charme_critique = 10
 
 
 static func get_id() -> String:

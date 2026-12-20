@@ -5,8 +5,8 @@
 [ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/rose/rose_icon.png" type="Texture" id=3]
 [ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/rose/4/rose_4_stats.tres" type="Resource" id=4]
 [ext_resource path="res://items/sets/support/support_set_data.tres" type="Resource" id=5]
-[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/rose/4/rose_4_charme.tres" type="Resource" id=6]
 [ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/rose/rose_effet_couple.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Ethinil-MagicalGirl/content/weapons/rose/4/rose_4_epines.tres" type="Resource" id=6]
 
 
 [resource]

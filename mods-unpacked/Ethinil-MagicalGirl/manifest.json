@@ -1,8 +1,8 @@
 {
 	"name": "MagicalGirl",
 	"namespace": "Ethinil",
-	"version_number": "0.1.0",
-	"description": "[EN] Magical Girl - work in progress. Requires the Abyssal Terrors and Primal Dread DLCs. [FR] Magical Girl - en cours de développement. Nécessite les DLC Abyssal Terrors et Primal Dread.",
+	"version_number": "0.2.0",
+	"description": "[EN] Magical Girl: a fragile schoolgirl who transforms halfway through each wave. Her penalties turn into bonuses until the end of the wave. With her Scepter, the Star Crystal, the Heart Watch, Astra the lucky cat, and the Scarlet Rose to unlock. Requires the Abyssal Terrors and Primal Dread DLCs. [FR] Magical Girl : une collégienne fragile qui se transforme à mi-vague. Ses malus se changent en bonus jusqu'à la fin de la vague. Avec son Sceptre, le Cristal stellaire, la Montre-cœur, Astra la chatte porte-bonheur, et la Rose Écarlate à débloquer. Nécessite les DLC Abyssal Terrors et Primal Dread.",
 	"website_url": "",
 	"dependencies": [
 		"Ethinil-Transformations",
