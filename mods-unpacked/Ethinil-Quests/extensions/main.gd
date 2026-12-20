@@ -6,7 +6,10 @@ extends "res://main.gd"
 #   - arbre abattu : voir extensions/neutral.gd ;
 #   - « une vague sans dégâts » : on écoute le signal « took_damage » de
 #     chaque joueur (une esquive ne compte pas), puis on vérifie à la fin
-#     de la vague (_on_WaveTimer_timeout).
+#     de la vague (_on_WaveTimer_timeout). Chaque vague propre fait
+#     avancer le compteur de 1 ; la quête est faite quand on atteint
+#     « Count » (14/12 : pas forcément d'affilée, une vague touchée ne
+#     remet pas le compteur à zéro).
 #  La scène « main » est recréée à chaque vague : _ethq_touche repart à zéro.
 # =============================================================================
 
@@ -50,5 +53,5 @@ func _on_WaveTimer_timeout() -> void:
 		if obj == null or obj.objective != ETHQ_OBJECTIF.Objective.WAVE_WITHOUT_DAMAGE:
 			continue
 		if not _ethq_touche[i] and is_instance_valid(_players[i]) and not _players[i].dead:
-			ETHQ_SUIVI.accomplir(i, self)
+			ETHQ_SUIVI.avancer(i, ETHQ_OBJECTIF.Objective.WAVE_WITHOUT_DAMAGE, 1, self)
 	._on_WaveTimer_timeout()

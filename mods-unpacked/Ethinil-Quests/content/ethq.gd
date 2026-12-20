@@ -20,6 +20,7 @@ const ETHQ_SUIVI = preload("res://mods-unpacked/Ethinil-Quests/content/ethq_suiv
 const ETHQ_INDISPO = preload("res://mods-unpacked/Ethinil-Quests/content/ethq_effet_indispo.gd")
 const ETHQ_PS = preload("res://mods-unpacked/Ethinil-Quests/content/ethq_effet_ps.gd")
 const ETHQ_PROPRIETAIRE = preload("res://mods-unpacked/Ethinil-Quests/content/ethq_effet_proprietaire.gd")
+const ETHQ_EPIQUE = preload("res://mods-unpacked/Ethinil-Quests/content/ethq_effet_epique.gd")
 
 
 # Ajoute une quête au jeu (un chemin vers son .tres, ou la ressource déjà
@@ -63,6 +64,13 @@ static func ajouter_quete(quete):
 		# jamais ensemble : l'une pour un perso exclu, l'autre pour un perso
 		# admis mais adapté)
 		quete.effects.insert(1, ligne_ps)
+	# Quête ÉPIQUE (case « Epic ») : « ! Cette quête modifie fortement… »
+	# en doré, en haut, juste après les lignes rouge / grise ci-dessus
+	if quete.epic and not _a_la_ligne(quete, "ethq_epique"):
+		var place = 0
+		while place < quete.effects.size() and quete.effects[place] != null and quete.effects[place].has_method("get_id") and quete.effects[place].get_id() in ["ethq_indispo", "ethq_ps"]:
+			place += 1
+		quete.effects.insert(place, ETHQ_EPIQUE.new())
 	var base_objets = ItemService.base_game_item_set.items
 	if not base_objets.has(quete):
 		base_objets.append(quete)

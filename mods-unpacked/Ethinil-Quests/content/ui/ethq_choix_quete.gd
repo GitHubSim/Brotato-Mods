@@ -25,6 +25,8 @@ extends "res://ui/menus/run/base_selection.gd"
 const ETHQ_SUIVI = preload("res://mods-unpacked/Ethinil-Quests/content/ethq_suivi.gd")
 const ETHQ_AUCUNE = preload("res://mods-unpacked/Ethinil-Quests/content/quetes/ethq_aucune.tres")
 const ETHQ_META_SUITE = "ethq_suite"   # l'écran que le jeu voulait ouvrir
+const ETHQ_CADRE_EPIQUE = preload("res://mods-unpacked/Ethinil-Quests/content/ui/ethq_cadre_epique.shader")
+const ETHQ_ETOILE = preload("res://mods-unpacked/Ethinil-Quests/content/icones/ethq_etoile.png")
 
 var _ethq_choix = [null, null, null, null]
 
@@ -68,6 +70,7 @@ func _enter_tree() -> void:
 
 
 func ethq_ranger_cartes(inventory, player_index: int) -> void:
+	ethq_encadrer_epiques(inventory)
 	ethq_marquer_personnelles(inventory, player_index)
 	ethq_griser_interdites(inventory, player_index)
 	if inventory.get_child_count() < 2:
@@ -82,33 +85,53 @@ func ethq_ranger_cartes(inventory, player_index: int) -> void:
 		Utils.call_deferred("focus_player_control", inventory.get_child(0), player_index)
 
 
-# Quête PRÉVUE pour le perso de ce joueur (« Owner Characters ») :
-# la petite icône du perso en haut à droite de la carte, comme les icônes
-# Berserker / hache-démon de la boutique. Une TextureRect posée PAR-DESSUS
-# la carte (enfant de la carte), qui ne bloque pas la souris.
-const ETHQ_TAILLE_MARQUE = 0.42   # part de la taille de la carte
+# Quête PRÉVUE pour le perso de ce joueur (« Owner Characters ») : une
+# petite ÉTOILE dorée « sa quête favorite » en haut à droite de la carte
+# (17/12 : seulement l'étoile, plus la tête du perso). Une TextureRect
+# posée PAR-DESSUS la carte (enfant de la carte), qui ne bloque pas la
+# souris.
+const ETHQ_TAILLE_ETOILE = 0.34   # part de la taille de la carte
 
 
 func ethq_marquer_personnelles(inventory, player_index: int) -> void:
 	if player_index >= RunData.get_player_count():
 		return
 	var perso = RunData.get_player_character(player_index)
-	if perso == null or perso.icon == null:
+	if perso == null:
 		return
 	for carte in inventory.get_children():
 		if not carte is InventoryElement or carte.item == null:
 			continue
 		if not ethq_pour_ce_perso(carte.item, "owner_characters", perso):
 			continue
-		var taille = inventory.element_size * ETHQ_TAILLE_MARQUE
-		var marque = TextureRect.new()
-		marque.texture = perso.icon
-		marque.expand = true
-		marque.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		marque.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		marque.rect_size = taille
-		marque.rect_position = Vector2(inventory.element_size.x - taille.x - 2, 2)
-		carte.add_child(marque)
+		var t_etoile = inventory.element_size * ETHQ_TAILLE_ETOILE
+		var etoile = TextureRect.new()
+		etoile.texture = ETHQ_ETOILE
+		etoile.expand = true
+		etoile.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		etoile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		etoile.rect_size = t_etoile
+		etoile.rect_position = Vector2(inventory.element_size.x - t_etoile.x - 2, 2)
+		carte.add_child(etoile)
+
+
+# QUÊTE ÉPIQUE (case « Epic ») : un cadre doré animé autour de la carte.
+# Un ColorRect de la taille de la carte avec un shader qui ne dessine QUE
+# le contour (ethq_cadre_epique.shader) : le fond et l'icône restent
+# visibles. Un matériau par carte (la taille est donnée au shader).
+# Seulement sur cet écran : en partie, la quête a sa case normale.
+func ethq_encadrer_epiques(inventory) -> void:
+	for carte in inventory.get_children():
+		if not carte is InventoryElement or carte.item == null or not carte.item.get("epic"):
+			continue
+		var materiau = ShaderMaterial.new()
+		materiau.shader = ETHQ_CADRE_EPIQUE
+		materiau.set_shader_param("taille", inventory.element_size)
+		var cadre = ColorRect.new()
+		cadre.material = materiau
+		cadre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cadre.rect_size = inventory.element_size
+		carte.add_child(cadre)
 
 
 # Le perso est-il dans cette liste de la quête (« owner_characters ») ? get() rend null si la carte n'est pas une

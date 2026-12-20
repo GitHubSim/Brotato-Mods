@@ -17,7 +17,8 @@ extends "res://items/global/item_data.gd"
 #   - Required Weapon : l'arme que la quête exige (mêlée, distance…). Les
 #     persos qui ne peuvent pas en porter sont exclus tout seuls ;
 #   - Skip Weapon Selection : la quête impose son arme, on saute le choix
-#     de l'arme.
+#     de l'arme ;
+#   - Epic : quête « épique » (cadre doré, ligne d'avertissement).
 #
 #   - Conditions : effets appliqués dès que la quête est prise, cachés
 #     (voir plus bas) ;
@@ -49,6 +50,11 @@ const STOCKAGE_REMPLACE = 2
 # les valeurs 0 à 3 restent les mêmes, les quêtes existantes ne bougent pas).
 export(int, "None", "Melee weapon", "Ranged weapon", "Any weapon") var required_weapon = 0
 export(bool) var skip_weapon_selection = false
+# QUÊTE ÉPIQUE : elle change vraiment la façon de jouer le perso (ex. la
+# hache-démon). Sur l'écran du choix : cadre doré animé autour de l'icône ;
+# dans la fiche : la ligne « ! Cette quête modifie fortement… », ajoutée
+# toute seule par ETHQ.ajouter_quete().
+export(bool) var epic = false
 export(Texture) var completed_icon = null
 # CONDITIONS : des effets ordinaires du jeu, appliqués dès que la quête est
 # prise, mais PAS affichés dans la fiche (ex. une arme de départ maudite,

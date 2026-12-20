@@ -32,6 +32,7 @@ This script extends the game's `ItemData`: a quest is an item with a few extra s
 | Owner Characters | `my_id`s of the characters the quest is DESIGNED for (often just one): their icon on the card, the card placed right after "No quest" and "?", and the sheet ends with "Quest designed for:" followed by their faces. These characters can always take it, even if excluded elsewhere |
 | Required Weapon | `None`, `Melee weapon`, `Ranged weapon` or `Any weapon`. Characters who cannot carry that kind of weapon (game effects "no melee weapons", "no ranged weapons", "no weapons") are excluded automatically, including modded ones. A custom rule from another mod (e.g. "unarmed weapons only") is not detected: add that character to Excluded Characters |
 | Skip Weapon Selection | checked if the quest imposes its own weapon (the player doesn't pick one) |
+| Epic | checked for a quest that really changes how the character plays: animated golden frame on the selection screen, and the line "! This quest greatly changes the way your character plays." at the top of its description (added automatically) |
 | Completed Icon | optional: the icon once completed. Empty = the icon with a green check mark, drawn automatically |
 | Effects | the DISPLAYED lines of the sheet (see below): keep them short, they set the tone |
 | Conditions | regular game effects applied as soon as the quest is taken, but HIDDEN (e.g. a cursed starting weapon, a malus) |

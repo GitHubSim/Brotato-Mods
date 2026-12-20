@@ -39,6 +39,6 @@ func get_text(player_index: int, _colored: bool = true) -> String:
 		return texte
 	if etat.faite:
 		return texte
-	if objective == Objective.KILL_ENEMIES or objective == Objective.DESTROY_TREES or objective == Objective.KILL_MECA_ENEMIES:
+	if objective == Objective.KILL_ENEMIES or objective == Objective.DESTROY_TREES or objective == Objective.KILL_MECA_ENEMIES or objective == Objective.WAVE_WITHOUT_DAMAGE:
 		return texte + " (%d / %d)" % [min(etat.compte, count), count]
 	return texte
