@@ -79,6 +79,15 @@ func retirer(player_index: int, _joueur) -> void:
 		RunData.remove_meta(cle)
 
 
+# Paliers gardés (14/12) : les stats restent pendant la boutique, pour que
+# la fiche, les dégâts affichés et la Chance (tirage des objets) soient les
+# bons. Les stats sont dans les effets du joueur, sauvegardés avec la partie.
+# Sauf les « Bonus Per Transformation » : leur multiplicateur est noté sur
+# RunData (pas sauvegardé), on garde alors l'ancien fonctionnement.
+func garde_en_boutique() -> bool:
+	return bonus_per_transformation_stats.empty()
+
+
 # Les PV max de la forme d'abord (update_player_stats), puis PV = PV max.
 # Le moteur recalcule encore après tous les effets de forme : les bonus de
 # PV max ajoutés ensuite sont donnés en plus par le jeu.

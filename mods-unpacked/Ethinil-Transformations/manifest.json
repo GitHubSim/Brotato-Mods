@@ -1,7 +1,7 @@
 {
 	"name": "Transformations",
 	"namespace": "Ethinil",
-	"version_number": "0.1.0",
+	"version_number": "0.2.0",
 	"description": "[EN] Library for modders: lets any character transform (triggers, return to normal, cutscene made of layers). Adds no content on its own. [FR] Bibliothèque pour moddeurs : permet à n'importe quel personnage de se transformer (déclencheurs, retour à la normale, cinématique en couches). N'ajoute aucun contenu à elle seule.",
 	"website_url": "",
 	"dependencies": [

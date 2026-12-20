@@ -58,13 +58,18 @@ export(Color) var aura_outline_color = Color(1, 1, 1, 0)
 export(float, 1.0, 2.0) var aura_outline_size = 1.15
 
 
-func formes_appliquer(player_index: int, joueur) -> void:
+# hors_boutique = true : seulement les effets de forme qui NE restent PAS
+# pendant la boutique (garde_en_boutique() faux). Sert aux paliers gardés
+# d'une vague à l'autre : en quittant la vague on ne retire que ceux-là, et
+# au début de la suivante on ne remet que ceux-là (les autres sont restés).
+func formes_appliquer(player_index: int, joueur, hors_boutique: bool = false) -> void:
 	for forme in form_effects:
-		if forme != null:
+		if forme != null and not (hors_boutique and forme.garde_en_boutique()):
 			forme.appliquer(player_index, joueur)
 
 
-func formes_retirer(player_index: int, joueur) -> void:
+func formes_retirer(player_index: int, joueur, hors_boutique: bool = false) -> void:
 	for i in range(form_effects.size() - 1, -1, -1):
-		if form_effects[i] != null:
-			form_effects[i].retirer(player_index, joueur)
+		var forme = form_effects[i]
+		if forme != null and not (hors_boutique and forme.garde_en_boutique()):
+			forme.retirer(player_index, joueur)

@@ -29,6 +29,13 @@ export(Mode) var mode = Mode.FILL
 export(int, 1, 10000) var kills_to_fill = 50
 # Une élite ou un boss compte pour autant de kills
 export(int, 1, 1000) var elite_kill_value = 10
+# Coché : un ennemi normal compte pour son poids dans le jeu (le champ
+# « value » de sa fiche de stats, aussi ce qu'il lâche en matériaux) :
+# 1 pour un petit, 3 pour un gros comme le Bruiser. Décoché : 1 chacun.
+export(bool) var use_enemy_value = false
+# Avec « Use Enemy Value » : jamais plus que ça. Les voleurs de butin
+# valent 8 (pour leur butin, pas leur taille) : 3 les ramène à « gros ».
+export(int, 1, 100) var max_enemy_value = 3
 # Secondes sans kill avant que la jauge redescende (0 = tout de suite)
 export(float) var decay_delay = 2.0
 # Part de la jauge perdue par seconde une fois « Decay Delay » passé
@@ -77,7 +84,11 @@ func evenement(nom: String, etat: Dictionary, contexte: Dictionary) -> bool:
 	_preparer(etat)
 	match nom:
 		"kill":
-			var nb = elite_kill_value if contexte.get("elite", false) else 1
+			var nb = 1
+			if contexte.get("elite", false):
+				nb = elite_kill_value
+			elif use_enemy_value:
+				nb = int(clamp(contexte.get("valeur", 1), 1, max_enemy_value))
 			etat.depuis_kill = 0.0
 			if mode == Mode.FILL:
 				etat.valeur = min(1.0, etat.valeur + float(nb) / _kills(contexte))

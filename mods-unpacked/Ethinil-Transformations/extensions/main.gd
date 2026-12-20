@@ -33,6 +33,10 @@ const ETHTR_POST_IT = "ethinil_transformation"
 const ETHTR_MEMOIRE = "ethtr_memoire"
 # Délai avant une transformation de début de vague (le temps que tout soit prêt)
 const ETHTR_DELAI_DEBUT = 0.6
+# Paliers gardés en boutique (14/12) : numéro du palier dont les effets de
+# forme sont DÉJÀ dans les stats du joueur. Rangé parmi ses effets, donc
+# sauvegardé avec la partie (voir ethtr_palier_en_fiche)
+const ETHTR_CLE_PALIER_FICHE = "ethtr_palier_en_fiche"
 
 # Pour CETTE vague : player_index -> { effet, memoire, transforme }
 var _ethtr_etats: Dictionary = {}
@@ -84,14 +88,22 @@ func _on_WaveTimer_timeout() -> void:
 func _exit_tree() -> void:
 	for player_index in _ethtr_etats:
 		var e = _ethtr_etats[player_index]
-		# Paliers : on retire ce que le palier atteint donne (il sera
-		# réappliqué au début de la vague suivante)
 		if e.palier_applique > 0:
 			var p = e.palier_applique
 			e.palier_applique = 0
 			if RunData.players_data.size() <= player_index or RunData.players_data[player_index] != e.partie:
 				continue
-			e.effet.tiers[p - 1].formes_retirer(player_index, _ethtr_joueur_brut(player_index))
+			var palier = e.effet.tiers[p - 1]
+			if palier.keep_between_waves:
+				# Palier gardé (14/12) : ses stats RESTENT pendant la boutique
+				# (fiche, dégâts affichés, Chance du tirage des objets). On ne
+				# retire que les effets de forme qui ne doivent pas y rester ;
+				# le numéro du palier reste noté dans la fiche du joueur.
+				palier.formes_retirer(player_index, _ethtr_joueur_brut(player_index), true)
+			else:
+				# Palier qu'on ne garde pas : tout est retiré, comme avant
+				palier.formes_retirer(player_index, _ethtr_joueur_brut(player_index))
+				ethtr_noter_palier_en_fiche(player_index, 0)
 			continue
 		if e.transforme:
 			e.transforme = false
@@ -167,6 +179,15 @@ func _ethtr_debut_vague() -> void:
 		# on recommence, le jeu en crée une neuve (voir _exit_tree).
 		if not m.has("palier"):
 			m.palier = 0
+		# La fiche du joueur dit quel palier est déjà dans ses stats (14/12).
+		# Elle est sauvegardée avec la partie, la mémoire non : après
+		# « Continuer » (partie reprise en boutique) ou « Réessayer la
+		# vague », c'est la fiche qui a raison.
+		var en_fiche = ethtr_palier_en_fiche(player_index)
+		if en_fiche > 0 and en_fiche <= effet.tiers.size() and en_fiche != m.palier:
+			m.palier = en_fiche
+			m.trigger = {}
+			m.return_trigger = {}
 		# Palier qu'on ne garde pas d'une vague à l'autre (ex. la Rage du
 		# Berserker) : la nouvelle vague commence en forme humaine. Ses
 		# effets de forme ont déjà été retirés en quittant la scène (_exit_tree).
@@ -327,7 +348,9 @@ func _ethtr_coup(_unit, value, _recul, _critique, esquive, _protege, _armure, _a
 # Un ennemi vient de mourir (fonction du jeu, branchée sur chaque ennemi).
 # S'il a été tué par un joueur, ses déclencheurs reçoivent l'événement
 # « kill » (ex. la jauge de rage du Berserker). infos : « elite » = true pour
-# un boss ou une élite.
+# un boss ou une élite ; « valeur » = le poids de l'ennemi pour le jeu (le
+# champ « value » de sa fiche de stats : 1 = petit, 3 = gros… ce qu'il lâche
+# en matériaux).
 func _on_enemy_died(enemy: Enemy, args: Entity.DieArgs) -> void:
 	._on_enemy_died(enemy, args)
 	if _cleaning_up or not args.enemy_killed_by_player:
@@ -335,7 +358,10 @@ func _on_enemy_died(enemy: Enemy, args: Entity.DieArgs) -> void:
 	var player_index = args.killed_by_player_index
 	if player_index < 0:
 		return
-	_ethtr_evenement_joueur(player_index, "kill", {"elite": enemy is Boss})
+	var valeur = 1
+	if enemy.stats != null and "value" in enemy.stats:
+		valeur = int(enemy.stats.value)
+	_ethtr_evenement_joueur(player_index, "kill", {"elite": enemy is Boss, "valeur": valeur})
 
 
 # Règle de fin de vague : trop près de la fin -> reporté à la vague suivante
@@ -378,7 +404,14 @@ func _ethtr_paliers_debut(liste: Array) -> void:
 			continue
 		var p = e.memoire.palier
 		if p > 0 and e.palier_applique == 0:
-			e.effet.tiers[p - 1].formes_appliquer(player_index, joueur)
+			if ethtr_palier_en_fiche(player_index) == p:
+				# Ses stats sont restées pendant la boutique (14/12) : on ne
+				# remet que les effets de forme qui n'y restent pas
+				e.effet.tiers[p - 1].formes_appliquer(player_index, joueur, true)
+			else:
+				# Ancienne partie (avant le 14/12) : on remet tout, comme avant
+				e.effet.tiers[p - 1].formes_appliquer(player_index, joueur)
+				ethtr_noter_palier_en_fiche(player_index, p)
 			e.palier_applique = p
 			e.effet.changement_de_palier(0, p).changer_visage(joueur._item_appearances, true)
 			_ethtr_recalculer_pv(player_index)
@@ -440,12 +473,19 @@ func _ethtr_aller_aux_paliers(liste: Array, cibles: Array, avec_cinematique: boo
 		# Color » de l'aura s'il y en a une, sinon blanc)
 		var base = e.effet.aura.base_color if e.effet.aura != null else Color(1, 1, 1, 1)
 		var couleur_avant = ethtr_couleur_actuelle(player_index, base)
+		# Cas rare : palier resté dans la fiche mais pas encore remis cette
+		# vague (patate absente au début de la vague) : on complète d'abord,
+		# pour que le retrait juste après enlève tout, sans rien oublier
+		if e.palier_applique == 0 and p > 0 and ethtr_palier_en_fiche(player_index) == p:
+			e.effet.tiers[p - 1].formes_appliquer(player_index, joueur, true)
+			e.palier_applique = p
 		if e.palier_applique > 0:
 			e.effet.tiers[e.palier_applique - 1].formes_retirer(player_index, joueur)
 		if cible > 0:
 			e.effet.tiers[cible - 1].formes_appliquer(player_index, joueur)
 		e.palier_applique = cible
 		e.memoire.palier = cible
+		ethtr_noter_palier_en_fiche(player_index, cible)
 		e.memoire.reporte = false
 		# Les jauges repartent de zéro (celle du palier suivant, et celle du
 		# « Return Trigger » du nouveau palier)
@@ -689,6 +729,29 @@ func ethtr_couleur_actuelle(player_index: int, base: Color = Color(1, 1, 1, 1)) 
 
 # La ressource du palier ATTEINT (null au palier 0 ou sans paliers).
 # Publique : l'aura y lit sa couleur et sa taille.
+# Le palier dont les effets de forme sont déjà dans les stats du joueur
+# (0 = aucun). Noté parmi ses effets (RunData.get_player_effects) : le jeu
+# sauvegarde ces effets avec la partie, et les remet tels quels en
+# « Réessayer la vague ». Ainsi les stats et ce numéro restent toujours
+# d'accord. int() : après un chargement, les nombres reviennent en décimal.
+func ethtr_palier_en_fiche(player_index: int) -> int:
+	if player_index < 0 or player_index >= RunData.players_data.size():
+		return 0
+	var effects = RunData.get_player_effects(player_index)
+	return int(effects.get(Keys.generate_hash(ETHTR_CLE_PALIER_FICHE), 0))
+
+
+func ethtr_noter_palier_en_fiche(player_index: int, palier: int) -> void:
+	if player_index < 0 or player_index >= RunData.players_data.size():
+		return
+	var effects = RunData.get_player_effects(player_index)
+	var cle = Keys.generate_hash(ETHTR_CLE_PALIER_FICHE)
+	if palier > 0:
+		effects[cle] = palier
+	else:
+		effects.erase(cle)
+
+
 func ethtr_palier_atteint(player_index: int):
 	if not _ethtr_etats.has(player_index):
 		return null

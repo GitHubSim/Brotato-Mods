@@ -41,6 +41,17 @@ func retirer(_player_index: int, _joueur) -> void:
 	pass
 
 
+# Paliers gardés d'une vague à l'autre (Keep Between Waves coché) : true =
+# cet effet RESTE appliqué pendant la boutique (14/12). Le moteur ne le
+# retire pas en quittant la vague et ne le remet pas au début de la
+# suivante. Il faut donc que tout ce qu'il change soit rangé dans les
+# données SAUVEGARDÉES de la partie (les stats du joueur, par exemple),
+# sinon il serait perdu en quittant le jeu en boutique.
+# false (par défaut) = retiré en fin de vague, remis à la suivante.
+func garde_en_boutique() -> bool:
+	return false
+
+
 # Outil commun : ajoute « sens × valeurs » aux stats du joueur.
 # stats et valeurs : deux listes par paires (la 1re stat reçoit la 1re valeur).
 # Les stats en % se comptent en points de % (-10 = -10 %).
